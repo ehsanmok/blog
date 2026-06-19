@@ -81,13 +81,9 @@ Every chapter has complete, working code. Not pseudo-code, not simplified exampl
 
 Writing this book taught me more than I expected.
 
-**Writing forces clarity.** When you have to explain something to someone else, you realize what you actually understand and what you just thought you understood. I learned Rust more deeply by teaching it.
+The biggest lesson is that writing forces clarity. When you have to explain something to another person, you find out fast what you actually understand versus what you only thought you understood. I learned Rust more deeply by teaching it.
 
-**Incremental progress works.** Some weeks I only wrote 200 words. That's fine. 200 words a week is 10,000 words a year. It adds up.
-
-**Done is better than perfect.** At some point, you have to ship. There are probably typos in the book. Some explanations could be clearer. Some examples could be more elegant. But if I waited until it was perfect, I'd never release it.
-
-**Community matters.** The people who read early drafts, opened issues on GitHub, asked questions on Discord, they kept me going. Every piece of feedback made the book better.
+I also relearned the value of small, steady progress. Some weeks I only wrote 200 words, and that's fine; 200 words a week is 10,000 words a year. And at some point you have to accept that done beats perfect. There are probably typos in the book, some explanations could be clearer, a few examples could be more elegant. But if I'd waited for perfect, I'd never have released it. What kept me going through all of that were the people who read early drafts, opened issues on GitHub, and asked questions on Discord. Every bit of that feedback made the book better.
 
 ---
 

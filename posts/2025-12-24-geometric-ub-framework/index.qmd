@@ -25,7 +25,7 @@ Alright, so I finally finished writing this up. Here's the paper if you want to 
      class="btn btn-primary"
      download="geometric-ub-kermani.pdf"
      style="background: #0d6efd; color: white; padding: 0.75rem 2rem; border-radius: 6px; text-decoration: none; display: inline-block; font-size: 1.1rem;">
-    📥 Download Paper (PDF)
+    Download Paper (PDF)
   </a>
 </div>
 ```
@@ -85,7 +85,7 @@ From the poset, you can build a simplicial complex. Vertices are states, edges a
 
 **4. Homology finds the holes**
 
-Here's where it gets cool. If there's a cycle in your state space that you can't fill in (like trying to use a reference after it's been invalidated), that shows up as nontrivial homology. Specifically, it's a loop that doesn't bound a 2-dimensional disk, which means you have a hole in $H_1$ (the first homology group).
+This is the part that hooked me. If there's a cycle in your state space that you can't fill in (like trying to use a reference after it's been invalidated), that shows up as nontrivial homology. Specifically, it's a loop that doesn't bound a 2-dimensional disk, which means you have a hole in $H_1$ (the first homology group).
 
 Undefined behavior *is* those holes.
 
@@ -158,11 +158,9 @@ This isn't a replacement for the borrow checker or sanitizers. It's a complement
 
 ## Why I Think This Matters
 
-**For language designers:** Thinking about UB geometrically gives you design principles. If you can design your type system so that certain complexes are contractible (no holes), you've ruled out whole classes of bugs by construction.
+For language designers, thinking about UB geometrically gives you design principles. If you can design a type system so that certain complexes are contractible (no holes), you've ruled out whole classes of bugs by construction. For static analysis, you get algebraic invariants (the homology groups) that are language-independent, so any tool that can already extract abstract states can plug into the framework.
 
-**For static analysis:** You get algebraic invariants (homology groups) that are language-independent. Any tool that can extract abstract states can plug into this framework.
-
-**For programmers:** It's a mental model. When you write unsafe code, you're navigating a space that has holes in it. The borrow checker is trying to keep you in the safe, contractible regions. Understanding that helps you reason about what's going on.
+And for the rest of us, it's a mental model. When you write unsafe code, you're navigating a space that has holes in it, and the borrow checker is trying to keep you in the safe, contractible regions. Knowing that is half the battle when you're reasoning about what your unsafe block is really doing.
 
 ---
 

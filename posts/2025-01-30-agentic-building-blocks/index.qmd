@@ -6,17 +6,9 @@ categories: [AI, LLM, MAX, Agents]
 description: "Learn how to build AI agents by integrating MAX Serve with OpenAI's function calling capabilities - originally published on Modular's blog."
 ---
 
-I wrote a blog post on the [Modular blog](https://www.modular.com/blog) about building AI agents using MAX Serve and OpenAI's function calling capabilities.
+I wrote a post on the Modular blog about building AI agents with MAX Serve and OpenAI-style function calling. The idea behind an agent is simple enough: give the model a set of tools it can call, and let it decide when to call them. Getting that loop to behave in production is the harder part.
 
-AI agents are becoming increasingly important in modern applications. This article provides a practical guide to creating dynamic and responsive AI agents using Modular's MAX Serve infrastructure.
+The article builds a first agent from scratch and then covers what changes once you want to actually ship it.
 
-**Key topics covered:**
-
-- Introduction to agentic AI patterns
-- Setting up MAX Serve for agent workflows
-- Integrating OpenAI function calling
-- Step-by-step guide to building your first agent
-- Best practices for production deployments
-
-**Read the full article:** [Agentic Building Blocks: Creating AI Agents with MAX Serve and OpenAI Function Calling](https://www.modular.com/blog/agentic-building-blocks-creating-ai-agents-with-max-serve-and-openai-function-calling)
+Read it here: [Agentic Building Blocks: Creating AI Agents with MAX Serve and OpenAI Function Calling](https://www.modular.com/blog/agentic-building-blocks-creating-ai-agents-with-max-serve-and-openai-function-calling).
 

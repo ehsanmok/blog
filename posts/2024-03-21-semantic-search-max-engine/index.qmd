@@ -6,17 +6,9 @@ categories: [AI, MAX, Search, Tutorial]
 description: "Building semantic search applications using MAX Engine - originally published on Modular's blog."
 ---
 
-I wrote a blog post on the [Modular blog](https://www.modular.com/blog) about building semantic search applications using MAX Engine.
+I wrote a post over on the Modular blog about building semantic search with MAX Engine. Unlike keyword matching, semantic search compares the meaning of a query against your documents, so it can find relevant results even when the exact words don't line up.
 
-Semantic search goes beyond keyword matching to understand the meaning and context of queries. This article demonstrates how to leverage MAX Engine for building powerful semantic search systems.
+The article walks through generating embeddings with MAX Engine and wiring them into a search pipeline, with working code and some notes on where the performance bottlenecks show up.
 
-**Key topics covered:**
-
-- Introduction to semantic search concepts
-- Setting up MAX Engine for embedding generation
-- Building a semantic search pipeline
-- Practical implementation examples
-- Performance considerations and best practices
-
-**Read the full article:** [Semantic Search with MAX Engine](https://www.modular.com/blog/semantic-search-with-max-engine)
+Read it here: [Semantic Search with MAX Engine](https://www.modular.com/blog/semantic-search-with-max-engine).
 

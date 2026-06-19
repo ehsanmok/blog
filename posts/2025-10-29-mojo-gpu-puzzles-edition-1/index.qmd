@@ -6,28 +6,15 @@ categories: [Mojo, GPU, Tutorial, Modular]
 description: "A hands-on guide that teaches GPU programming through 34 progressive challenges - learn by doing, not lectures."
 ---
 
-I'm excited to announce the release of **Mojo GPU Puzzles Edition 1**, a hands-on guide that teaches GPU programming through 34 progressive challenges.
+Mojo GPU Puzzles Edition 1 is out. It's a set of 34 puzzles that teach GPU programming, and the whole premise is that you write code from puzzle one instead of reading theory for three chapters first.
 
-GPU programming has become essential infrastructure, but most resources bury you in theory before you write a single line of code. Mojo GPU Puzzles flips this approach - you start coding immediately. No abstract lectures, just practical problems that build real understanding.
+## Why Mojo?
 
-## Why Mojo for GPU Programming?
+A few reasons. The syntax is close to Python but the performance is closer to C, and the type system catches a lot of the mistakes you'd normally only find at runtime. The bigger draw for me is portability: the same Mojo code runs on NVIDIA, AMD, and Apple GPUs (Apple support is still partial), so you're not rewriting kernels for every vendor. You also get direct access to GPU intrinsics when you need them, without dropping all the way down to CUDA.
 
-- Python-like syntax with systems performance
-- Zero-cost abstractions
-- Strong type system catching errors at compile time
-- Cross-hardware portability (NVIDIA, AMD, Apple GPUs)
-- Built-in tensor support
-- Direct access to GPU intrinsics
-- Safer than C/CUDA
-- Write once, run on multiple GPU vendors
+## What you'll learn
 
-## What You'll Learn
+The puzzles go in order. You start with thread indexing and work up to tensor cores, and along the way you end up understanding both why GPU code is shaped the way it is and how to write it. All 34 are live now.
 
-The same Mojo code works across NVIDIA, AMD, and Apple GPUs (partial support). Through these puzzles, you'll understand both the "why" and the "how" of GPU programming.
-
-All 34 puzzles are live and ready. Start with Puzzle 1, work through thread indexing, and build your way to tensor cores.
-
-**Learn GPU programming by actually programming GPUs.**
-
-**Start now:** [puzzles.modular.com](https://puzzles.modular.com)
+Start with puzzle 1: [puzzles.modular.com](https://puzzles.modular.com).
 
