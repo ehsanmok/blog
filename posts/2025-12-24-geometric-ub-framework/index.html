@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,6 +12,9 @@
 
 <title>A Geometric Framework for Undefined Behavior: From a 2019 Tweet to an Actual Paper – Ehsan’s Blog</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -69,19 +72,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-f1aadacce99040138bbb613f9330654f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-6b6957c917596b414ec0b78690761e87.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-0f54ebcecf29f09aa746c60f2b36b484.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-a59265f28323c50649b21528bab209e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-0f54ebcecf29f09aa746c60f2b36b484.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-867d628c25a140d20db54d04a41bd113.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-df9f85d1193fb4e87ed1aaa77e699f5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-867d628c25a140d20db54d04a41bd113.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -147,7 +149,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <link rel="alternate" type="application/rss+xml" title="Ehsan's Blog" href="https://ehsanmkermani.com/posts.xml">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -476,7 +478,7 @@ window.Quarto = {
 </div>
 <div style="text-align: center; margin: 1rem 0;">
   <a href="geometric-ub.pdf" class="btn btn-primary" download="geometric-ub-kermani.pdf" style="background: #0d6efd; color: white; padding: 0.75rem 2rem; border-radius: 6px; text-decoration: none; display: inline-block; font-size: 1.1rem;">
-    📥 Download Paper (PDF)
+    Download Paper (PDF)
   </a>
 </div>
 <hr>
@@ -523,7 +525,7 @@ window.Quarto = {
 <p><strong>3. Build a simplicial complex</strong></p>
 <p>From the poset, you can build a simplicial complex. Vertices are states, edges are safe transitions, 2-simplices are pairs of operations that commute safely, and so on. This complex describes the <em>shape</em> of the safe state space.</p>
 <p><strong>4. Homology finds the holes</strong></p>
-<p>Here’s where it gets cool. If there’s a cycle in your state space that you can’t fill in (like trying to use a reference after it’s been invalidated), that shows up as nontrivial homology. Specifically, it’s a loop that doesn’t bound a 2-dimensional disk, which means you have a hole in <span class="math inline">\(H_1\)</span> (the first homology group).</p>
+<p>This is the part that hooked me. If there’s a cycle in your state space that you can’t fill in (like trying to use a reference after it’s been invalidated), that shows up as nontrivial homology. Specifically, it’s a loop that doesn’t bound a 2-dimensional disk, which means you have a hole in <span class="math inline">\(H_1\)</span> (the first homology group).</p>
 <p>Undefined behavior <em>is</em> those holes.</p>
 <hr>
 </section>
@@ -582,9 +584,8 @@ window.Quarto = {
 </section>
 <section id="why-i-think-this-matters" class="level2">
 <h2 class="anchored" data-anchor-id="why-i-think-this-matters">Why I Think This Matters</h2>
-<p><strong>For language designers:</strong> Thinking about UB geometrically gives you design principles. If you can design your type system so that certain complexes are contractible (no holes), you’ve ruled out whole classes of bugs by construction.</p>
-<p><strong>For static analysis:</strong> You get algebraic invariants (homology groups) that are language-independent. Any tool that can extract abstract states can plug into this framework.</p>
-<p><strong>For programmers:</strong> It’s a mental model. When you write unsafe code, you’re navigating a space that has holes in it. The borrow checker is trying to keep you in the safe, contractible regions. Understanding that helps you reason about what’s going on.</p>
+<p>For language designers, thinking about UB geometrically gives you design principles. If you can design a type system so that certain complexes are contractible (no holes), you’ve ruled out whole classes of bugs by construction. For static analysis, you get algebraic invariants (the homology groups) that are language-independent, so any tool that can already extract abstract states can plug into the framework.</p>
+<p>And for the rest of us, it’s a mental model. When you write unsafe code, you’re navigating a space that has holes in it, and the borrow checker is trying to keep you in the safe, contractible regions. Knowing that is half the battle when you’re reasoning about what your unsafe block is really doing.</p>
 <hr>
 </section>
 <section id="whats-next" class="level2">

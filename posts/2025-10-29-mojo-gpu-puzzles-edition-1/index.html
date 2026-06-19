@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.27">
+<meta name="generator" content="quarto-1.9.38">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -12,6 +12,9 @@
 
 <title>Mojo GPU Puzzles Edition 1 – Ehsan’s Blog</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -34,19 +37,18 @@ ul.task-list li input[type="checkbox"] {
 <meta name="quarto:offset" content="../../">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-f1aadacce99040138bbb613f9330654f.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-8b4baf804e461d9b72633f0de59a0cac.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-6b6957c917596b414ec0b78690761e87.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-de63f62b328812d8e578a4d74e282472.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-0f54ebcecf29f09aa746c60f2b36b484.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-a59265f28323c50649b21528bab209e7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-0f54ebcecf29f09aa746c60f2b36b484.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-867d628c25a140d20db54d04a41bd113.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-df9f85d1193fb4e87ed1aaa77e699f5e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-867d628c25a140d20db54d04a41bd113.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -341,8 +343,8 @@ document.addEventListener('DOMContentLoaded', function() {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#why-mojo-for-gpu-programming" id="toc-why-mojo-for-gpu-programming" class="nav-link active" data-scroll-target="#why-mojo-for-gpu-programming">Why Mojo for GPU Programming?</a></li>
-  <li><a href="#what-youll-learn" id="toc-what-youll-learn" class="nav-link" data-scroll-target="#what-youll-learn">What You’ll Learn</a></li>
+  <li><a href="#why-mojo" id="toc-why-mojo" class="nav-link active" data-scroll-target="#why-mojo">Why Mojo?</a></li>
+  <li><a href="#what-youll-learn" id="toc-what-youll-learn" class="nav-link" data-scroll-target="#what-youll-learn">What you’ll learn</a></li>
   </ul>
 </nav>
     </div>
@@ -392,27 +394,15 @@ document.addEventListener('DOMContentLoaded', function() {
 </header>
 
 
-<p>I’m excited to announce the release of <strong>Mojo GPU Puzzles Edition 1</strong>, a hands-on guide that teaches GPU programming through 34 progressive challenges.</p>
-<p>GPU programming has become essential infrastructure, but most resources bury you in theory before you write a single line of code. Mojo GPU Puzzles flips this approach - you start coding immediately. No abstract lectures, just practical problems that build real understanding.</p>
-<section id="why-mojo-for-gpu-programming" class="level2">
-<h2 class="anchored" data-anchor-id="why-mojo-for-gpu-programming">Why Mojo for GPU Programming?</h2>
-<ul>
-<li>Python-like syntax with systems performance</li>
-<li>Zero-cost abstractions</li>
-<li>Strong type system catching errors at compile time</li>
-<li>Cross-hardware portability (NVIDIA, AMD, Apple GPUs)</li>
-<li>Built-in tensor support</li>
-<li>Direct access to GPU intrinsics</li>
-<li>Safer than C/CUDA</li>
-<li>Write once, run on multiple GPU vendors</li>
-</ul>
+<p>Mojo GPU Puzzles Edition 1 is out. It’s a set of 34 puzzles that teach GPU programming, and the whole premise is that you write code from puzzle one instead of reading theory for three chapters first.</p>
+<section id="why-mojo" class="level2">
+<h2 class="anchored" data-anchor-id="why-mojo">Why Mojo?</h2>
+<p>A few reasons. The syntax is close to Python but the performance is closer to C, and the type system catches a lot of the mistakes you’d normally only find at runtime. The bigger draw for me is portability: the same Mojo code runs on NVIDIA, AMD, and Apple GPUs (Apple support is still partial), so you’re not rewriting kernels for every vendor. You also get direct access to GPU intrinsics when you need them, without dropping all the way down to CUDA.</p>
 </section>
 <section id="what-youll-learn" class="level2">
-<h2 class="anchored" data-anchor-id="what-youll-learn">What You’ll Learn</h2>
-<p>The same Mojo code works across NVIDIA, AMD, and Apple GPUs (partial support). Through these puzzles, you’ll understand both the “why” and the “how” of GPU programming.</p>
-<p>All 34 puzzles are live and ready. Start with Puzzle 1, work through thread indexing, and build your way to tensor cores.</p>
-<p><strong>Learn GPU programming by actually programming GPUs.</strong></p>
-<p><strong>Start now:</strong> <a href="https://puzzles.modular.com">puzzles.modular.com</a></p>
+<h2 class="anchored" data-anchor-id="what-youll-learn">What you’ll learn</h2>
+<p>The puzzles go in order. You start with thread indexing and work up to tensor cores, and along the way you end up understanding both why GPU code is shaped the way it is and how to write it. All 34 are live now.</p>
+<p>Start with puzzle 1: <a href="https://puzzles.modular.com">puzzles.modular.com</a>.</p>
 
 
 </section>

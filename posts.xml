@@ -9,7 +9,7 @@
 <link>https://ehsanmkermani.com/posts.html</link>
 <atom:link href="https://ehsanmkermani.com/posts.xml" rel="self" type="application/rss+xml"/>
 <description></description>
-<generator>quarto-1.8.27</generator>
+<generator>quarto-1.9.38</generator>
 <lastBuildDate>Wed, 31 Dec 2025 00:00:00 GMT</lastBuildDate>
 <item>
   <title>createlang.rs: Six Years Later, It’s Done</title>
@@ -62,10 +62,8 @@
 <section id="what-i-learned" class="level2">
 <h2 class="anchored" data-anchor-id="what-i-learned">What I Learned</h2>
 <p>Writing this book taught me more than I expected.</p>
-<p><strong>Writing forces clarity.</strong> When you have to explain something to someone else, you realize what you actually understand and what you just thought you understood. I learned Rust more deeply by teaching it.</p>
-<p><strong>Incremental progress works.</strong> Some weeks I only wrote 200 words. That’s fine. 200 words a week is 10,000 words a year. It adds up.</p>
-<p><strong>Done is better than perfect.</strong> At some point, you have to ship. There are probably typos in the book. Some explanations could be clearer. Some examples could be more elegant. But if I waited until it was perfect, I’d never release it.</p>
-<p><strong>Community matters.</strong> The people who read early drafts, opened issues on GitHub, asked questions on Discord, they kept me going. Every piece of feedback made the book better.</p>
+<p>The biggest lesson is that writing forces clarity. When you have to explain something to another person, you find out fast what you actually understand versus what you only thought you understood. I learned Rust more deeply by teaching it.</p>
+<p>I also relearned the value of small, steady progress. Some weeks I only wrote 200 words, and that’s fine; 200 words a week is 10,000 words a year. And at some point you have to accept that done beats perfect. There are probably typos in the book, some explanations could be clearer, a few examples could be more elegant. But if I’d waited for perfect, I’d never have released it. What kept me going through all of that were the people who read early drafts, opened issues on GitHub, and asked questions on Discord. Every bit of that feedback made the book better.</p>
 <hr>
 </section>
 <section id="why-rust" class="level2">
@@ -129,7 +127,7 @@
 </div>
 <div style="text-align: center; margin: 1rem 0;">
   <a href="geometric-ub.pdf" class="btn btn-primary" download="geometric-ub-kermani.pdf" style="background: #0d6efd; color: white; padding: 0.75rem 2rem; border-radius: 6px; text-decoration: none; display: inline-block; font-size: 1.1rem;">
-    📥 Download Paper (PDF)
+    Download Paper (PDF)
   </a>
 </div>
 <hr>
@@ -176,7 +174,7 @@
 <p><strong>3. Build a simplicial complex</strong></p>
 <p>From the poset, you can build a simplicial complex. Vertices are states, edges are safe transitions, 2-simplices are pairs of operations that commute safely, and so on. This complex describes the <em>shape</em> of the safe state space.</p>
 <p><strong>4. Homology finds the holes</strong></p>
-<p>Here’s where it gets cool. If there’s a cycle in your state space that you can’t fill in (like trying to use a reference after it’s been invalidated), that shows up as nontrivial homology. Specifically, it’s a loop that doesn’t bound a 2-dimensional disk, which means you have a hole in <img src="https://latex.codecogs.com/png.latex?H_1"> (the first homology group).</p>
+<p>This is the part that hooked me. If there’s a cycle in your state space that you can’t fill in (like trying to use a reference after it’s been invalidated), that shows up as nontrivial homology. Specifically, it’s a loop that doesn’t bound a 2-dimensional disk, which means you have a hole in <img src="https://latex.codecogs.com/png.latex?H_1"> (the first homology group).</p>
 <p>Undefined behavior <em>is</em> those holes.</p>
 <hr>
 </section>
@@ -290,9 +288,8 @@ font-style: inherit;">// use-after-free</span></span></code></pre></div></div>
 </section>
 <section id="why-i-think-this-matters" class="level2">
 <h2 class="anchored" data-anchor-id="why-i-think-this-matters">Why I Think This Matters</h2>
-<p><strong>For language designers:</strong> Thinking about UB geometrically gives you design principles. If you can design your type system so that certain complexes are contractible (no holes), you’ve ruled out whole classes of bugs by construction.</p>
-<p><strong>For static analysis:</strong> You get algebraic invariants (homology groups) that are language-independent. Any tool that can extract abstract states can plug into this framework.</p>
-<p><strong>For programmers:</strong> It’s a mental model. When you write unsafe code, you’re navigating a space that has holes in it. The borrow checker is trying to keep you in the safe, contractible regions. Understanding that helps you reason about what’s going on.</p>
+<p>For language designers, thinking about UB geometrically gives you design principles. If you can design a type system so that certain complexes are contractible (no holes), you’ve ruled out whole classes of bugs by construction. For static analysis, you get algebraic invariants (the homology groups) that are language-independent, so any tool that can already extract abstract states can plug into the framework.</p>
+<p>And for the rest of us, it’s a mental model. When you write unsafe code, you’re navigating a space that has holes in it, and the borrow checker is trying to keep you in the safe, contractible regions. Knowing that is half the battle when you’re reasoning about what your unsafe block is really doing.</p>
 <hr>
 </section>
 <section id="whats-next" class="level2">
@@ -337,27 +334,15 @@ font-style: inherit;">// use-after-free</span></span></code></pre></div></div>
 
 
 
-<p>I’m excited to announce the release of <strong>Mojo GPU Puzzles Edition 1</strong>, a hands-on guide that teaches GPU programming through 34 progressive challenges.</p>
-<p>GPU programming has become essential infrastructure, but most resources bury you in theory before you write a single line of code. Mojo GPU Puzzles flips this approach - you start coding immediately. No abstract lectures, just practical problems that build real understanding.</p>
-<section id="why-mojo-for-gpu-programming" class="level2">
-<h2 class="anchored" data-anchor-id="why-mojo-for-gpu-programming">Why Mojo for GPU Programming?</h2>
-<ul>
-<li>Python-like syntax with systems performance</li>
-<li>Zero-cost abstractions</li>
-<li>Strong type system catching errors at compile time</li>
-<li>Cross-hardware portability (NVIDIA, AMD, Apple GPUs)</li>
-<li>Built-in tensor support</li>
-<li>Direct access to GPU intrinsics</li>
-<li>Safer than C/CUDA</li>
-<li>Write once, run on multiple GPU vendors</li>
-</ul>
+<p>Mojo GPU Puzzles Edition 1 is out. It’s a set of 34 puzzles that teach GPU programming, and the whole premise is that you write code from puzzle one instead of reading theory for three chapters first.</p>
+<section id="why-mojo" class="level2">
+<h2 class="anchored" data-anchor-id="why-mojo">Why Mojo?</h2>
+<p>A few reasons. The syntax is close to Python but the performance is closer to C, and the type system catches a lot of the mistakes you’d normally only find at runtime. The bigger draw for me is portability: the same Mojo code runs on NVIDIA, AMD, and Apple GPUs (Apple support is still partial), so you’re not rewriting kernels for every vendor. You also get direct access to GPU intrinsics when you need them, without dropping all the way down to CUDA.</p>
 </section>
 <section id="what-youll-learn" class="level2">
-<h2 class="anchored" data-anchor-id="what-youll-learn">What You’ll Learn</h2>
-<p>The same Mojo code works across NVIDIA, AMD, and Apple GPUs (partial support). Through these puzzles, you’ll understand both the “why” and the “how” of GPU programming.</p>
-<p>All 34 puzzles are live and ready. Start with Puzzle 1, work through thread indexing, and build your way to tensor cores.</p>
-<p><strong>Learn GPU programming by actually programming GPUs.</strong></p>
-<p><strong>Start now:</strong> <a href="https://puzzles.modular.com">puzzles.modular.com</a></p>
+<h2 class="anchored" data-anchor-id="what-youll-learn">What you’ll learn</h2>
+<p>The puzzles go in order. You start with thread indexing and work up to tensor cores, and along the way you end up understanding both why GPU code is shaped the way it is and how to write it. All 34 are live now.</p>
+<p>Start with puzzle 1: <a href="https://puzzles.modular.com">puzzles.modular.com</a>.</p>
 
 
 </section>
@@ -380,18 +365,9 @@ font-style: inherit;">// use-after-free</span></span></code></pre></div></div>
 
 
 
-<p>I wrote a blog post on the <a href="https://www.modular.com/blog">Modular blog</a> announcing the integration of Paged Attention and Prefix Caching into MAX Serve.</p>
-<p>These features bring state-of-the-art optimizations to LLM inference, significantly improving computational efficiency and memory management.</p>
-<p><strong>Key topics covered:</strong></p>
-<ul>
-<li>What is Paged Attention and why it matters</li>
-<li>How Prefix Caching improves inference performance</li>
-<li>Addressing computational challenges in Multi-Head Attention</li>
-<li>Installation and setup instructions</li>
-<li>Commands for enabling these optimizations</li>
-<li>Performance benchmarks and improvements</li>
-</ul>
-<p><strong>Read the full article:</strong> <a href="https://www.modular.com/blog/paged-attention-prefix-caching-now-available-in-max-serve">Paged Attention &amp; Prefix Caching Now Available in MAX Serve</a></p>
+<p>I wrote a post on the Modular blog about two optimizations that just landed in MAX Serve: paged attention and prefix caching. Both attack the same problem from different angles, which is that the KV cache in multi-head attention eats memory and recomputes work it doesn’t have to.</p>
+<p>In the article I explain what each one does, how to turn them on, and what the speedups look like in practice.</p>
+<p>Read it here: <a href="https://www.modular.com/blog/paged-attention-prefix-caching-now-available-in-max-serve">Paged Attention &amp; Prefix Caching Now Available in MAX Serve</a>.</p>
 
 
 
@@ -413,17 +389,9 @@ font-style: inherit;">// use-after-free</span></span></code></pre></div></div>
 
 
 
-<p>I wrote a blog post on the <a href="https://www.modular.com/blog">Modular blog</a> about building AI agents using MAX Serve and OpenAI’s function calling capabilities.</p>
-<p>AI agents are becoming increasingly important in modern applications. This article provides a practical guide to creating dynamic and responsive AI agents using Modular’s MAX Serve infrastructure.</p>
-<p><strong>Key topics covered:</strong></p>
-<ul>
-<li>Introduction to agentic AI patterns</li>
-<li>Setting up MAX Serve for agent workflows</li>
-<li>Integrating OpenAI function calling</li>
-<li>Step-by-step guide to building your first agent</li>
-<li>Best practices for production deployments</li>
-</ul>
-<p><strong>Read the full article:</strong> <a href="https://www.modular.com/blog/agentic-building-blocks-creating-ai-agents-with-max-serve-and-openai-function-calling">Agentic Building Blocks: Creating AI Agents with MAX Serve and OpenAI Function Calling</a></p>
+<p>I wrote a post on the Modular blog about building AI agents with MAX Serve and OpenAI-style function calling. The idea behind an agent is simple enough: give the model a set of tools it can call, and let it decide when to call them. Getting that loop to behave in production is the harder part.</p>
+<p>The article builds a first agent from scratch and then covers what changes once you want to actually ship it.</p>
+<p>Read it here: <a href="https://www.modular.com/blog/agentic-building-blocks-creating-ai-agents-with-max-serve-and-openai-function-calling">Agentic Building Blocks: Creating AI Agents with MAX Serve and OpenAI Function Calling</a>.</p>
 
 
 
@@ -445,17 +413,8 @@ font-style: inherit;">// use-after-free</span></span></code></pre></div></div>
 
 
 
-<p>I wrote a blog post on the <a href="https://www.modular.com/blog">Modular blog</a> exploring the new features introduced in Mojo 24.6.</p>
-<p>This release brings significant improvements to argument conventions, memory management, and reference tracking. The article provides practical examples to help developers understand and implement these enhancements.</p>
-<p><strong>Key topics covered:</strong></p>
-<ul>
-<li>New <code>mut</code> keyword for mutable arguments</li>
-<li>Origins system for reference tracking</li>
-<li>Improved memory management</li>
-<li>New collection types</li>
-<li>Practical code examples demonstrating each feature</li>
-</ul>
-<p><strong>Read the full article:</strong> <a href="https://www.modular.com/blog/hands-on-with-mojo-24-6">Hands-on with Mojo 24.6</a></p>
+<p>I wrote a hands-on post on the Modular blog about Mojo 24.6. The big changes here are around argument conventions and reference tracking: there’s a new <code>mut</code> keyword for mutable arguments and an origins system that the compiler uses to track references. There are also some new collection types. I worked through each one with code you can actually run.</p>
+<p>Read it here: <a href="https://www.modular.com/blog/hands-on-with-mojo-24-6">Hands-on with Mojo 24.6</a>.</p>
 
 
 
@@ -476,17 +435,8 @@ font-style: inherit;">// use-after-free</span></span></code></pre></div></div>
 
 
 
-<p>I wrote a blog post on the <a href="https://www.modular.com/blog">Modular blog</a> providing a comprehensive guide to building a continuous chat interface using Llama 3 and MAX Serve.</p>
-<p>This tutorial walks through the entire process of creating a responsive chat application, from initial setup to deployment.</p>
-<p><strong>Key topics covered:</strong></p>
-<ul>
-<li>Setting up MAX Serve for LLM inference</li>
-<li>Configuring Llama 3 for chat applications</li>
-<li>Building a continuous conversation interface</li>
-<li>Managing chat context and history</li>
-<li>Deployment strategies and best practices</li>
-</ul>
-<p><strong>Read the full article:</strong> <a href="https://www.modular.com/blog/build-a-continuous-chat-interface-with-llama-3-and-max-serve">Build a Continuous Chat Interface with Llama 3 and MAX Serve</a></p>
+<p>I wrote a tutorial on the Modular blog that builds a chat interface on top of Llama 3 and MAX Serve, end to end. It covers serving the model, keeping a running conversation going, and the part people usually get wrong: managing context and history as the chat grows. It finishes with how to deploy the thing.</p>
+<p>Read it here: <a href="https://www.modular.com/blog/build-a-continuous-chat-interface-with-llama-3-and-max-serve">Build a Continuous Chat Interface with Llama 3 and MAX Serve</a>.</p>
 
 
 
@@ -508,18 +458,9 @@ font-style: inherit;">// use-after-free</span></span></code></pre></div></div>
 
 
 
-<p>I wrote a blog post on the <a href="https://www.modular.com/blog">Modular blog</a> announcing the integration of Paged Attention and Prefix Caching into MAX Serve.</p>
-<p>These features bring state-of-the-art optimizations to LLM inference, significantly improving computational efficiency and memory management.</p>
-<p><strong>Key topics covered:</strong></p>
-<ul>
-<li>What is Paged Attention and why it matters</li>
-<li>How Prefix Caching improves inference performance</li>
-<li>Addressing computational challenges in Multi-Head Attention</li>
-<li>Installation and setup instructions</li>
-<li>Commands for enabling these optimizations</li>
-<li>Performance benchmarks and improvements</li>
-</ul>
-<p><strong>Read the full article:</strong> <a href="https://www.modular.com/blog/paged-attention-prefix-caching-now-available-in-max-serve">Paged Attention &amp; Prefix Caching Now Available in MAX Serve</a></p>
+<p>I wrote a post on the Modular blog about two optimizations that just landed in MAX Serve: paged attention and prefix caching. Both attack the same problem from different angles, which is that the KV cache in multi-head attention eats memory and recomputes work it doesn’t have to.</p>
+<p>In the article I explain what each one does, how to turn them on, and what the speedups look like in practice.</p>
+<p>Read it here: <a href="https://www.modular.com/blog/paged-attention-prefix-caching-now-available-in-max-serve">Paged Attention &amp; Prefix Caching Now Available in MAX Serve</a>.</p>
 
 
 
@@ -541,17 +482,8 @@ font-style: inherit;">// use-after-free</span></span></code></pre></div></div>
 
 
 
-<p>I wrote a blog post on the <a href="https://www.modular.com/blog">Modular blog</a> exploring the features introduced in Mojo 24.5.</p>
-<p>This article provides practical insights into applying the new language features in your code to improve performance and maintainability.</p>
-<p><strong>Key topics covered:</strong></p>
-<ul>
-<li>Overview of Mojo 24.5 release highlights</li>
-<li>New language features and syntax improvements</li>
-<li>Memory and performance enhancements</li>
-<li>Practical examples and best practices</li>
-<li>Migration tips from previous versions</li>
-</ul>
-<p><strong>Read the full article:</strong> <a href="https://www.modular.com/blog/hands-on-with-mojo-24-5">Hands-on with Mojo 24.5</a></p>
+<p>I wrote a hands-on post on the Modular blog about Mojo 24.5. Rather than just listing the changelog, I tried to show what the new language and syntax features actually look like in real code, what they do for performance, and how to update code written against earlier versions.</p>
+<p>Read it here: <a href="https://www.modular.com/blog/hands-on-with-mojo-24-5">Hands-on with Mojo 24.5</a>.</p>
 
 
 
@@ -572,17 +504,9 @@ font-style: inherit;">// use-after-free</span></span></code></pre></div></div>
 
 
 
-<p>I wrote a blog post on the <a href="https://www.modular.com/blog">Modular blog</a> announcing the new features in MAX 24.4.</p>
-<p>This release brings exciting capabilities including native macOS support, fast local Llama3 inference, native quantization, and GGUF format support.</p>
-<p><strong>Key topics covered:</strong></p>
-<ul>
-<li>MAX now available on macOS</li>
-<li>Fast local Llama3 inference capabilities</li>
-<li>Native quantization support for efficient model deployment</li>
-<li>GGUF format support for broader model compatibility</li>
-<li>Performance improvements and benchmarks</li>
-</ul>
-<p><strong>Read the full article:</strong> <a href="https://www.modular.com/blog/whats-new-in-max-24-4-max-on-macos-fast-local-llama3-native-quantization-and-gguf-support">What’s New in MAX 24.4?</a></p>
+<p>I wrote the MAX 24.4 release post on the Modular blog. The headline for this one is that MAX now runs on macOS, so you can do fast local Llama 3 inference right on your laptop. It also adds native quantization and GGUF support, which means a lot more models work out of the box.</p>
+<p>The article goes through each of these with benchmarks.</p>
+<p>Read it here: <a href="https://www.modular.com/blog/whats-new-in-max-24-4-max-on-macos-fast-local-llama3-native-quantization-and-gguf-support">What’s New in MAX 24.4?</a>.</p>
 
 
 
@@ -604,16 +528,9 @@ font-style: inherit;">// use-after-free</span></span></code></pre></div></div>
 
 
 
-<p>I wrote a blog post on the <a href="https://www.modular.com/blog">Modular blog</a> exploring the concept of ownership in programming languages, particularly in the context of Mojo.</p>
-<p>Ownership is one of the most important concepts in systems programming, yet it’s often misunderstood. In this article, I present a mental model approach to help developers build intuition around ownership semantics.</p>
-<p><strong>Key topics covered:</strong></p>
-<ul>
-<li>What ownership really means beyond the syntax</li>
-<li>How to think about ownership as a mental model</li>
-<li>Practical implications for writing safer code</li>
-<li>How Mojo’s ownership system relates to other languages</li>
-</ul>
-<p><strong>Read the full article:</strong> <a href="https://www.modular.com/blog/what-ownership-is-really-about-a-mental-model-approach">What Ownership is Really About: A Mental Model Approach</a></p>
+<p>I wrote a post on the Modular blog about ownership, mostly in the context of Mojo. Ownership trips a lot of people up, and I think that’s because we tend to learn the syntax before we have a mental model for what it’s actually doing.</p>
+<p>So that’s what the article is: a mental model for ownership, why it lets you write safer code, and how Mojo’s take on it compares to what you might know from Rust or C++.</p>
+<p>Read it here: <a href="https://www.modular.com/blog/what-ownership-is-really-about-a-mental-model-approach">What Ownership is Really About: A Mental Model Approach</a>.</p>
 
 
 
@@ -634,17 +551,9 @@ font-style: inherit;">// use-after-free</span></span></code></pre></div></div>
 
 
 
-<p>I wrote a blog post on the <a href="https://www.modular.com/blog">Modular blog</a> about building semantic search applications using MAX Engine.</p>
-<p>Semantic search goes beyond keyword matching to understand the meaning and context of queries. This article demonstrates how to leverage MAX Engine for building powerful semantic search systems.</p>
-<p><strong>Key topics covered:</strong></p>
-<ul>
-<li>Introduction to semantic search concepts</li>
-<li>Setting up MAX Engine for embedding generation</li>
-<li>Building a semantic search pipeline</li>
-<li>Practical implementation examples</li>
-<li>Performance considerations and best practices</li>
-</ul>
-<p><strong>Read the full article:</strong> <a href="https://www.modular.com/blog/semantic-search-with-max-engine">Semantic Search with MAX Engine</a></p>
+<p>I wrote a post over on the Modular blog about building semantic search with MAX Engine. Unlike keyword matching, semantic search compares the meaning of a query against your documents, so it can find relevant results even when the exact words don’t line up.</p>
+<p>The article walks through generating embeddings with MAX Engine and wiring them into a search pipeline, with working code and some notes on where the performance bottlenecks show up.</p>
+<p>Read it here: <a href="https://www.modular.com/blog/semantic-search-with-max-engine">Semantic Search with MAX Engine</a>.</p>
 
 
 
@@ -963,12 +872,16 @@ font-weight: bold;
 font-style: inherit;">message</span> Function {</span>
 <span id="cb9-2">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">string</span> module_name = <span class="dv" style="color: #AD0000;
+font-style: inherit;">string</span> module_name <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>;</span>
 <span id="cb9-3">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">string</span> function_name = <span class="dv" style="color: #AD0000;
+font-style: inherit;">string</span> function_name <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2</span>;</span>
 <span id="cb9-4">  <span class="kw" style="color: #003B4F;
@@ -976,17 +889,23 @@ background-color: null;
 font-weight: bold;
 font-style: inherit;">repeated</span> <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">string</span> mount_ids = <span class="dv" style="color: #AD0000;
+font-style: inherit;">string</span> mount_ids <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">3</span>;</span>
 <span id="cb9-5">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">string</span> image_id = <span class="dv" style="color: #AD0000;
+font-style: inherit;">string</span> image_id <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">4</span>;</span>
 <span id="cb9-6">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">bytes</span> function_serialized = <span class="dv" style="color: #AD0000;
+font-style: inherit;">bytes</span> function_serialized <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">6</span>;</span>
 <span id="cb9-7"></span>
@@ -994,17 +913,25 @@ font-style: inherit;">6</span>;</span>
 background-color: null;
 font-weight: bold;
 font-style: inherit;">enum</span> DefinitionType {</span>
-<span id="cb9-9">    DEFINITION_TYPE_UNSPECIFIED = <span class="dv" style="color: #AD0000;
+<span id="cb9-9">    DEFINITION_TYPE_UNSPECIFIED <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">0</span>;</span>
-<span id="cb9-10">    DEFINITION_TYPE_SERIALIZED = <span class="dv" style="color: #AD0000;
+<span id="cb9-10">    DEFINITION_TYPE_SERIALIZED <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>;</span>
-<span id="cb9-11">    DEFINITION_TYPE_FILE = <span class="dv" style="color: #AD0000;
+<span id="cb9-11">    DEFINITION_TYPE_FILE <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2</span>;</span>
 <span id="cb9-12">  }</span>
-<span id="cb9-13">  DefinitionType definition_type = <span class="dv" style="color: #AD0000;
+<span id="cb9-13">  DefinitionType definition_type <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">7</span>;</span>
 <span id="cb9-14"></span>
@@ -1012,21 +939,31 @@ font-style: inherit;">7</span>;</span>
 background-color: null;
 font-weight: bold;
 font-style: inherit;">enum</span> FunctionType {</span>
-<span id="cb9-16">    FUNCTION_TYPE_UNSPECIFIED = <span class="dv" style="color: #AD0000;
+<span id="cb9-16">    FUNCTION_TYPE_UNSPECIFIED <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">0</span>;</span>
-<span id="cb9-17">    FUNCTION_TYPE_GENERATOR = <span class="dv" style="color: #AD0000;
+<span id="cb9-17">    FUNCTION_TYPE_GENERATOR <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>;</span>
-<span id="cb9-18">    FUNCTION_TYPE_FUNCTION = <span class="dv" style="color: #AD0000;
+<span id="cb9-18">    FUNCTION_TYPE_FUNCTION <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2</span>;</span>
 <span id="cb9-19">  }</span>
-<span id="cb9-20">  FunctionType function_type = <span class="dv" style="color: #AD0000;
+<span id="cb9-20">  FunctionType function_type <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">8</span>;</span>
 <span id="cb9-21"></span>
-<span id="cb9-22">  Resources resources = <span class="dv" style="color: #AD0000;
+<span id="cb9-22">  Resources resources <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">9</span>;</span>
 <span id="cb9-23">  <span class="kw" style="color: #003B4F;
@@ -1034,21 +971,29 @@ background-color: null;
 font-weight: bold;
 font-style: inherit;">repeated</span> <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">string</span> secret_ids = <span class="dv" style="color: #AD0000;
+font-style: inherit;">string</span> secret_ids <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">10</span>;</span>
 <span id="cb9-24"></span>
-<span id="cb9-25">  RateLimit rate_limit = <span class="dv" style="color: #AD0000;
+<span id="cb9-25">  RateLimit rate_limit <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">11</span>;</span>
-<span id="cb9-26">  WebhookConfig webhook_config = <span class="dv" style="color: #AD0000;
+<span id="cb9-26">  WebhookConfig webhook_config <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">15</span>;</span>
 <span id="cb9-27"></span>
 <span id="cb9-28">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
-font-style: inherit;">repeated</span> SharedVolumeMount shared_volume_mounts = <span class="dv" style="color: #AD0000;
+font-style: inherit;">repeated</span> SharedVolumeMount shared_volume_mounts <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">16</span>;</span>
 <span id="cb9-29"></span>
@@ -1057,63 +1002,87 @@ background-color: null;
 font-weight: bold;
 font-style: inherit;">optional</span> <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">string</span> proxy_id = <span class="dv" style="color: #AD0000;
+font-style: inherit;">string</span> proxy_id <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">17</span>;</span>
 <span id="cb9-31"></span>
-<span id="cb9-32">  FunctionRetryPolicy retry_policy = <span class="dv" style="color: #AD0000;
+<span id="cb9-32">  FunctionRetryPolicy retry_policy <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">18</span>;</span>
 <span id="cb9-33"></span>
 <span id="cb9-34">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">uint32</span> concurrency_limit = <span class="dv" style="color: #AD0000;
+font-style: inherit;">uint32</span> concurrency_limit <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">19</span>;</span>
 <span id="cb9-35"></span>
 <span id="cb9-36">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">bool</span> keep_warm = <span class="dv" style="color: #AD0000;
+font-style: inherit;">bool</span> keep_warm <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">20</span>;</span>
 <span id="cb9-37"></span>
 <span id="cb9-38">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">uint32</span> timeout_secs = <span class="dv" style="color: #AD0000;
+font-style: inherit;">uint32</span> timeout_secs <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">21</span>;</span>
 <span id="cb9-39"></span>
-<span id="cb9-40">  PTYInfo pty_info = <span class="dv" style="color: #AD0000;
+<span id="cb9-40">  PTYInfo pty_info <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">22</span>;</span>
 <span id="cb9-41">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">bytes</span> class_serialized = <span class="dv" style="color: #AD0000;
+font-style: inherit;">bytes</span> class_serialized <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">23</span>;</span>
 <span id="cb9-42"></span>
 <span id="cb9-43">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">uint32</span> task_idle_timeout_secs = <span class="dv" style="color: #AD0000;
+font-style: inherit;">uint32</span> task_idle_timeout_secs <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">25</span>;</span>
 <span id="cb9-44"></span>
-<span id="cb9-45">  CloudProvider cloud_provider = <span class="dv" style="color: #AD0000;
+<span id="cb9-45">  CloudProvider cloud_provider <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">26</span>;</span>
 <span id="cb9-46"></span>
 <span id="cb9-47">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">uint32</span> warm_pool_size = <span class="dv" style="color: #AD0000;
+font-style: inherit;">uint32</span> warm_pool_size <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">27</span>;</span>
 <span id="cb9-48"></span>
 <span id="cb9-49">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">string</span> web_url = <span class="dv" style="color: #AD0000;
+font-style: inherit;">string</span> web_url <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">28</span>;</span>
-<span id="cb9-50">  WebUrlInfo web_url_info = <span class="dv" style="color: #AD0000;
+<span id="cb9-50">  WebUrlInfo web_url_info <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">29</span>;</span>
 <span id="cb9-51"></span>
@@ -1122,39 +1091,51 @@ background-color: null;
 font-style: inherit;">// If set, overrides the runtime used by the function, either "runc" or "gvisor".</span></span>
 <span id="cb9-53">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">string</span> runtime = <span class="dv" style="color: #AD0000;
+font-style: inherit;">string</span> runtime <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">30</span>;</span>
 <span id="cb9-54"></span>
 <span id="cb9-55">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">string</span> stub_name = <span class="dv" style="color: #AD0000;
+font-style: inherit;">string</span> stub_name <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">31</span>;</span>
 <span id="cb9-56"></span>
 <span id="cb9-57">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
-font-style: inherit;">repeated</span> VolumeMount volume_mounts = <span class="dv" style="color: #AD0000;
+font-style: inherit;">repeated</span> VolumeMount volume_mounts <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">33</span>;</span>
 <span id="cb9-58"></span>
 <span id="cb9-59">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">uint32</span> allow_concurrent_inputs = <span class="dv" style="color: #AD0000;
+font-style: inherit;">uint32</span> allow_concurrent_inputs <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">34</span>;</span>
 <span id="cb9-60"></span>
 <span id="cb9-61">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
-font-style: inherit;">repeated</span> CustomDomainInfo custom_domain_info = <span class="dv" style="color: #AD0000;
+font-style: inherit;">repeated</span> CustomDomainInfo custom_domain_info <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">35</span>;</span>
 <span id="cb9-62"></span>
 <span id="cb9-63">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">string</span> worker_id = <span class="dv" style="color: #AD0000;
+font-style: inherit;">string</span> worker_id <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">36</span>; <span class="co" style="color: #5E5E5E;
 background-color: null;
@@ -1162,7 +1143,9 @@ font-style: inherit;">// For internal debugging use only.</span></span>
 <span id="cb9-64"></span>
 <span id="cb9-65">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">bool</span> runtime_debug = <span class="dv" style="color: #AD0000;
+font-style: inherit;">bool</span> runtime_debug <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">37</span>; <span class="co" style="color: #5E5E5E;
 background-color: null;
@@ -1177,22 +1160,30 @@ background-color: null;
 font-style: inherit;">: combine into enum?</span></span>
 <span id="cb9-68">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">bool</span> is_builder_function = <span class="dv" style="color: #AD0000;
+font-style: inherit;">bool</span> is_builder_function <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">32</span>;</span>
 <span id="cb9-69">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">bool</span> is_auto_snapshot = <span class="dv" style="color: #AD0000;
+font-style: inherit;">bool</span> is_auto_snapshot <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">38</span>;</span>
 <span id="cb9-70">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">bool</span> is_method = <span class="dv" style="color: #AD0000;
+font-style: inherit;">bool</span> is_method <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">39</span>;</span>
 <span id="cb9-71">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">bool</span> is_checkpointing_function = <span class="dv" style="color: #AD0000;
+font-style: inherit;">bool</span> is_checkpointing_function <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">40</span>;</span>
 <span id="cb9-72"></span>
@@ -1202,7 +1193,9 @@ font-style: inherit;">// Checkpoint and restore</span></span>
 <span id="cb9-74"></span>
 <span id="cb9-75">  <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">bool</span> checkpointing_enabled = <span class="dv" style="color: #AD0000;
+font-style: inherit;">bool</span> checkpointing_enabled <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">41</span>;</span>
 <span id="cb9-76"></span>
@@ -1212,20 +1205,28 @@ font-weight: bold;
 font-style: inherit;">message</span> CheckpointInfo {</span>
 <span id="cb9-78">    <span class="dt" style="color: #AD0000;
 background-color: null;
-font-style: inherit;">string</span> checksum = <span class="dv" style="color: #AD0000;
+font-style: inherit;">string</span> checksum <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">1</span>;</span>
-<span id="cb9-79">    CheckpointStatus status = <span class="dv" style="color: #AD0000;
+<span id="cb9-79">    CheckpointStatus status <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">2</span>;</span>
 <span id="cb9-80">  }</span>
-<span id="cb9-81">  CheckpointInfo checkpoint = <span class="dv" style="color: #AD0000;
+<span id="cb9-81">  CheckpointInfo checkpoint <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">42</span>;</span>
 <span id="cb9-82">  <span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
-font-style: inherit;">repeated</span> ObjectDependency object_dependencies = <span class="dv" style="color: #AD0000;
+font-style: inherit;">repeated</span> ObjectDependency object_dependencies <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
 background-color: null;
 font-style: inherit;">43</span>;</span>
 <span id="cb9-83">}</span></code></pre></div></div>
