@@ -3,7 +3,7 @@ title: "The Last Swing of an Aging Pendulum"
 author: "Ehsan M. Kermani"
 date: "2026-12-25"
 categories: [Math, Dynamical Systems, Research]
-description: "Steven Strogatz posted a problem about springs that lose their stiffness. I gave it to Claude, and it came back with a paper, a Lean proof and a pendulum that spells out pi."
+description: "Steven Strogatz posted a problem about springs that lose their stiffness. I worked on it with Claude under a set route: examples, intuition, a differential Galois theorem, then Lean."
 image: images/hero-day.png
 ---
 
@@ -26,9 +26,9 @@ He asked for a renormalization analysis: find all the time scales, and explain h
 
 The spring here goes soft as time passes. At first it oscillates as usual. Then the swings get longer and slower, until one of them is the last. After that there's almost no force left, and the spring coasts at a constant velocity forever.
 
-I gave the problem to Claude. It went well past the original question, to pendulums as well as springs, and produced a 21-page paper, a Lean proof of one of the theorems, and code that tests the predictions numerically. You can [read the paper](last-swing.pdf) or look through [the repo](https://github.com/ehsanmok/aging-spring).
+I worked on this with Claude and set the route it had to follow: start with examples, build intuition from them, prove a theorem with differential Galois theory, and then verify it in Lean. Claude wrote the math, the code and the text of the paper within those constraints.
 
-Treat it as an experiment, though. Claude produced the math, the code and the text of the paper at my request, and apart from the statements checked in Lean, nobody has reviewed the proofs independently.
+The result covers pendulums as well as springs. There's a 21-page [paper](last-swing.pdf), and [the repo](https://github.com/ehsanmok/aging-spring) has the Lean proof and the numerical tests. Apart from the statements checked in Lean, nobody has reviewed the proofs independently.
 
 ::: {.swing}
 ![](images/hero-day.webp){.day fig-alt="Angle against time for one pendulum launched at 60 phases. The curves oscillate together, make a last swing, then fan out into straight lines. Two heavy curves level off and stop."}
@@ -39,7 +39,7 @@ One aging pendulum, launched with the same action at 60 different phases. The co
 
 ## Counting down the phase
 
-Ordinary time is a poor clock for this problem, because the period keeps growing. The paper measures time by the phase the oscillator still has ahead of it:
+The period keeps growing, so the paper measures time by the phase the oscillator still has ahead of it:
 
 $$z(t)=\int_t^T \omega\,dt', \qquad \omega=\sqrt{k},$$
 
@@ -47,7 +47,7 @@ where $k(t)$ is the fading stiffness and $T$ is the end of the oscillator's life
 
 $$x_{ss}+2\nu(s)\,x_s+e^{2s}f(x)=0, \qquad 2\nu=\frac{d}{dt}\left(\frac{z}{\omega}\right).$$
 
-The aging law now appears only through $\nu$. If the oscillator ages slowly, then by the time about one radian of phase is left, $2\nu$ has nearly settled to a constant $\xi$. The last swing depends on that number and on nothing else about how the spring aged.
+The aging law now appears only through $\nu$. If the oscillator ages slowly, then by the time about one radian of phase is left, $2\nu$ has nearly settled to a constant $\xi$. Of everything about how the spring aged, the last swing depends only on that number.
 
 ## Three kinds of last swing
 
@@ -114,7 +114,7 @@ By a 1929 theorem of Siegel, this is transcendental whenever $\varepsilon$, $x_0
 
 ## Repairing it makes it chaotic
 
-An aging pendulum left alone is orderly, since every motion ends in free flight. Now restore its stiffness every $\tau$ units of time and let it age again. For large $\tau$, you can choose the launch so that the net turns between repairs follow any sequence of integers you like, up to a bound that grows with $\tau$. Here it does the digits of $\pi$:
+An aging pendulum left alone is orderly, since every motion ends in free flight. Now restore its stiffness every $\tau$ units of time and let it age again. For large $\tau$, you can choose the launch so that the net turns between repairs follow any sequence of integers you like, up to a bound that grows with $\tau$. For example, it can follow the digits of $\pi$:
 
 ::: {.swing}
 ![](images/pi-day.webp){.day fig-alt="Net turns of a repaired pendulum. Between successive repairs it makes 3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5 and 8 turns."}
@@ -129,7 +129,7 @@ Springs do something similar. Repair one at random (Poisson) times and its motio
 
 Lean covers the theorem on closed forms, the exact change of variables, the identity that singles out the Gumbel class, the formula for a spring's final velocity, and one algebraic step in the random repair theorem. It doesn't cover the limits, the pendulum law, the geometry, the Galois groups or the chaos results. Those rest on the written proofs and numerical tests.
 
-I also can't promise that all of this is new. The literature search was limited. Parts of the spring story were already worked out by [others](https://github.com/long-mathematics/aging-oscillators) [on GitHub](https://github.com/bolverk/aging-spring-renormalisation), and the $p=1$ case is classical. The paper's introduction says what was found where. If you spot a mistake or know an earlier reference, please [open an issue](https://github.com/ehsanmok/aging-spring/issues).
+Some of this may already be known, since the literature search was limited. Parts of the spring story were already worked out by [others](https://github.com/long-mathematics/aging-oscillators) [on GitHub](https://github.com/bolverk/aging-spring-renormalisation), and the $p=1$ case is classical. The paper's introduction says what was found where. If you spot a mistake or know an earlier reference, please [open an issue](https://github.com/ehsanmok/aging-spring/issues).
 
 ## The paper
 
