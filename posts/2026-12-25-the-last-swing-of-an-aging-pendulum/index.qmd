@@ -1,0 +1,142 @@
+---
+title: "The Last Swing of an Aging Pendulum"
+author: "Ehsan M. Kermani"
+date: "2026-12-25"
+categories: [Math, Dynamical Systems, Research]
+description: "Steven Strogatz posted a problem about springs that lose their stiffness. I gave it to Claude, and it came back with a paper, a Lean proof and a pendulum that spells out pi."
+image: images/hero-day.png
+---
+
+```{=html}
+<style>
+.swing { margin: 2rem 0; text-align: center; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.swing p { margin: 0 auto; }
+.swing img { margin: 0 auto 0.6rem; width: 100%; }
+.swing.narrow img { max-width: 460px; }
+body:not(.quarto-dark) .swing img.night, body.quarto-dark .swing img.day { display: none; }
+@media (max-width: 600px) { object.paper { display: none; } }
+</style>
+```
+
+On December 25, Steven Strogatz [posted a problem](https://x.com/stevenstrogatz/status/2136292605516513556) about aging springs, the ones [Krisner and Troy](https://doi.org/10.3934/dcds.2025102) had recently studied:
+
+$$x'' + e^{-\varepsilon t^p}\,x = 0.$$
+
+He asked for a renormalization analysis: find all the time scales, and explain how the motion passes from one to the next.
+
+The spring here goes soft as time passes. At first it oscillates as usual. Then the swings get longer and slower, until one of them is the last. After that there's almost no force left, and the spring coasts at a constant velocity forever.
+
+I gave the problem to Claude. It went well past the original question, to pendulums as well as springs, and produced a 21-page paper, a Lean proof of one of the theorems, and code that tests the predictions numerically. You can [read the paper](last-swing.pdf) or look through [the repo](https://github.com/ehsanmok/aging-spring).
+
+Treat it as an experiment, though. Claude produced the math, the code and the text of the paper at my request, and apart from the statements checked in Lean, nobody has reviewed the proofs independently.
+
+::: {.swing}
+![](images/hero-day.webp){.day fig-alt="Angle against time for one pendulum launched at 60 phases. The curves oscillate together, make a last swing, then fan out into straight lines. Two heavy curves level off and stop."}
+![](images/hero-night.webp){.night fig-alt="Angle against time for one pendulum launched at 60 phases. The curves oscillate together, make a last swing, then fan out into straight lines. Two heavy curves level off and stop."}
+
+One aging pendulum, launched with the same action at 60 different phases. The color shows which way it ends up spinning, and how fast. The two heavy curves are launches that come to rest.
+:::
+
+## Counting down the phase
+
+Ordinary time is a poor clock for this problem, because the period keeps growing. The paper measures time by the phase the oscillator still has ahead of it:
+
+$$z(t)=\int_t^T \omega\,dt', \qquad \omega=\sqrt{k},$$
+
+where $k(t)$ is the fading stiffness and $T$ is the end of the oscillator's life, which is $\infty$ in Strogatz's problem. The total is finite, so $z$ counts down to zero. Set $s=\ln z$, and the equation $x''+k(t)f(x)=0$, with $f(x)=x$ for a spring and $f(x)=\sin x$ for a pendulum, becomes exactly
+
+$$x_{ss}+2\nu(s)\,x_s+e^{2s}f(x)=0, \qquad 2\nu=\frac{d}{dt}\left(\frac{z}{\omega}\right).$$
+
+The aging law now appears only through $\nu$. If the oscillator ages slowly, then by the time about one radian of phase is left, $2\nu$ has nearly settled to a constant $\xi$. The last swing depends on that number and on nothing else about how the spring aged.
+
+## Three kinds of last swing
+
+The function $2\nu$ was already known in a different subject. It's the one in von Mises' condition from extreme value theory, which sorts probability distributions by their tails. The same three classes show up here:
+
+- $\xi>0$ (Fréchet): the stiffness fades like a power law.
+- $\xi=0$ (Gumbel): it fades exponentially, or in a similar way.
+- $\xi<0$ (Weibull): it runs out at a finite time.
+
+A spring that comes to rest finishes as a Bessel function, $z^{-\xi/2}J_{\xi/2}(z)$, so its last crossing happens when the phase left equals the first zero of $J_{\xi/2}$.
+
+::: {.swing}
+![](images/classes-day.webp){.day fig-alt="Three springs coming to rest, plotted against the phase left. Their last zeros are at pi, 2.40 and 1.87 radians."}
+![](images/classes-night.webp){.night fig-alt="Three springs coming to rest, plotted against the phase left. Their last zeros are at pi, 2.40 and 1.87 radians."}
+
+The final swings of a spring that comes to rest, one for each class. The dots mark the last crossing.
+:::
+
+Every law $e^{-\varepsilon t^p}$ in the original problem is Gumbel, so as $\varepsilon\to0$ the last crossing of a spring that comes to rest moves to 2.40 radians for all of them. For $p\neq1$ it gets there very slowly, with corrections that shrink only like $1/\ln(1/\varepsilon)$. At $p=2$ and $\varepsilon=10^{-6}$, the computed value is still 2.35.
+
+## Where a pendulum ends up
+
+Gumbel is also the only class in which the pendulum's last swing is integrable. It becomes a Painlevé III equation, and a connection formula of Novokshenov turns that into a prediction for the final velocity $v_\infty$:
+
+$$\sinh^2\frac{\pi v_\infty}{4\,\omega_*}=\bigl(e^{2\pi j}-1\bigr)\sin^2\Theta.$$
+
+Here $\omega_*$ is the frequency when one radian of phase is left, $j$ is the action divided by $8\omega_*$, and $\Theta$ is the launch phase up to a shift. For purely exponential aging the formula is exact, with action and phase taken in the distant past. For the other laws in the class it holds in the limit of slow aging.
+
+::: {.swing}
+![](images/law-day.webp){.day fig-alt="Final spin against launch phase for three actions. Circles from simulated pendulums lie on the predicted curves."}
+![](images/law-night.webp){.night fig-alt="Final spin against launch phase for three actions. Circles from simulated pendulums lie on the predicted curves."}
+
+Lines are the formula and circles are simulated pendulums, with no fitted constants.
+:::
+
+A pendulum that comes to rest has to stop at an angle with $|\cos(\theta_\infty/2)|=e^{-\pi j}$. So one that starts with a lot of action, and does stop, stops almost upside down.
+
+## The surface
+
+For $k=e^{-\varepsilon t}$, the pendulums that come to rest trace out Amsler's surfaces, which have constant curvature $-1$ and contain two straight lines.
+
+::: {.swing .narrow}
+![](images/surface-day.webp){.day fig-alt="Amsler's surface, a twisted four-armed surface in two colors, with its two straight lines drawn across it."}
+![](images/surface-night.webp){.night fig-alt="Amsler's surface, a twisted four-armed surface in two colors, with its two straight lines drawn across it."}
+
+Amsler's surface and its two straight lines.
+:::
+
+Each surface carries two such pendulums, one on the blue part and one on the pink part, and their actions satisfy
+
+$$e^{-2\pi j_1}+e^{-2\pi j_2}=1.$$
+
+It looks like two probabilities adding up to one. Whether there's a direct reason for that is one of the paper's open problems.
+
+## No closed form
+
+For every $p,\varepsilon>0$, the aging spring equation has no nonzero solution in closed form, even if you allow exponentials, logs, algebraic functions and repeated integrals. Its differential Galois group is all of $\mathrm{SL}_2(\mathbb{C})$. The algebraic theorem behind this is the one verified in Lean 4.
+
+When $p=1$ the spring can be solved with Bessel functions, and its final velocity is
+
+$$v_\infty = v_0\,J_0(2/\varepsilon)-x_0\,J_1(2/\varepsilon).$$
+
+By a 1929 theorem of Siegel, this is transcendental whenever $\varepsilon$, $x_0$ and $v_0$ are algebraic and $x_0,v_0$ aren't both zero. In particular it isn't zero, so a spring launched with rational numbers never comes to rest.
+
+## Repairing it makes it chaotic
+
+An aging pendulum left alone is orderly, since every motion ends in free flight. Now restore its stiffness every $\tau$ units of time and let it age again. For large $\tau$, you can choose the launch so that the net turns between repairs follow any sequence of integers you like, up to a bound that grows with $\tau$. Here it does the digits of $\pi$:
+
+::: {.swing}
+![](images/pi-day.webp){.day fig-alt="Net turns of a repaired pendulum. Between successive repairs it makes 3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5 and 8 turns."}
+![](images/pi-night.webp){.night fig-alt="Net turns of a repaired pendulum. Between successive repairs it makes 3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5 and 8 turns."}
+
+A pendulum with stiffness $e^{-t}$, released from rest and repaired every 60 units of time.
+:::
+
+Springs do something similar. Repair one at random (Poisson) times and its motion grows exponentially on average, unless it doesn't age at all.
+
+## What has been checked
+
+Lean covers the theorem on closed forms, the exact change of variables, the identity that singles out the Gumbel class, the formula for a spring's final velocity, and one algebraic step in the random repair theorem. It doesn't cover the limits, the pendulum law, the geometry, the Galois groups or the chaos results. Those rest on the written proofs and numerical tests.
+
+I also can't promise that all of this is new. The literature search was limited. Parts of the spring story were already worked out by [others](https://github.com/long-mathematics/aging-oscillators) [on GitHub](https://github.com/bolverk/aging-spring-renormalisation), and the $p=1$ case is classical. The paper's introduction says what was found where. If you spot a mistake or know an earlier reference, please [open an issue](https://github.com/ehsanmok/aging-spring/issues).
+
+## The paper
+
+```{=html}
+<object class="paper" data="last-swing.pdf" type="application/pdf" width="100%" height="700" style="border: 1px solid var(--rule); margin: 1rem 0;">
+  <p>Your browser can't show PDFs inline.</p>
+</object>
+```
+
+[Download the paper (PDF)](last-swing.pdf)
