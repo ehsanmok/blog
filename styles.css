@@ -451,14 +451,20 @@ body.quarto-dark .navbar .navbar-toggler-icon {
 @media (min-width: 992px) {
     #quarto-content.page-layout-article {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 740px) minmax(0, 1fr);
-        column-gap: 44px;
+        grid-template-columns: minmax(150px, 1fr) minmax(0, 740px) minmax(150px, 1fr);
+        column-gap: clamp(28px, 3.4vw, 44px);
         max-width: none;
         padding: 0 24px;
     }
 
-    #quarto-content.page-layout-article > main.content {
+    /* Comments and anything else Quarto adds join the centre column; left alone
+       they would open extra grid columns and push the text off centre. */
+    #quarto-content.page-layout-article > * {
         grid-column: 2;
+        min-width: 0;
+    }
+
+    #quarto-content.page-layout-article > main.content {
         grid-row: 1;
         width: auto;
         max-width: 100%;
@@ -479,7 +485,7 @@ body.quarto-dark .navbar .navbar-toggler-icon {
 
 #quarto-content.page-layout-article > main.content,
 #quarto-content.page-layout-full > main.content:not(:has(.preprint-title)) {
-    margin-top: 118px;
+    margin-top: 134px;
 }
 
 #quarto-content > main.content:has(.preprint-title) {
