@@ -8,7 +8,7 @@
 
 <meta name="author" content="Ehsan M. Kermani">
 <meta name="dcterms.date" content="2026-12-25">
-<meta name="description" content="Steven Strogatz posted a problem about springs that lose their stiffness. I gave it to Claude, and it came back with a paper, a Lean proof and a pendulum that spells out pi.">
+<meta name="description" content="Steven Strogatz posted a problem about springs that lose their stiffness. I worked on it with Claude under a set route: examples, intuition, a differential Galois theorem, then Lean.">
 
 <title>The Last Swing of an Aging Pendulum – Ehsan’s Blog</title>
 <style>
@@ -50,9 +50,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1ade7394336d1331d49f32fb095297b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-8a98ad383ff1e5ffc62c305945a5de6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-1cf47af81325e565bd6c3c70fac1988b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-8a98ad383ff1e5ffc62c305945a5de6f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-7b45efc2e2897003be4c18f543b3d015.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-7a88142e94f95b38d1958f5870c09880.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-7b45efc2e2897003be4c18f543b3d015.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -414,7 +414,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Steven Strogatz posted a problem about springs that lose their stiffness. I gave it to Claude, and it came back with a paper, a Lean proof and a pendulum that spells out pi.
+    Steven Strogatz posted a problem about springs that lose their stiffness. I worked on it with Claude under a set route: examples, intuition, a differential Galois theorem, then Lean.
   </div>
 </div>
 
@@ -455,19 +455,19 @@ body:not(.quarto-dark) .swing img.night, body.quarto-dark .swing img.day { displ
 <p><span class="math display">\[x'' + e^{-\varepsilon t^p}\,x = 0.\]</span></p>
 <p>He asked for a renormalization analysis: find all the time scales, and explain how the motion passes from one to the next.</p>
 <p>The spring here goes soft as time passes. At first it oscillates as usual. Then the swings get longer and slower, until one of them is the last. After that there’s almost no force left, and the spring coasts at a constant velocity forever.</p>
-<p>I gave the problem to Claude. It went well past the original question, to pendulums as well as springs, and produced a 21-page paper, a Lean proof of one of the theorems, and code that tests the predictions numerically. You can <a href="last-swing.pdf">read the paper</a> or look through <a href="https://github.com/ehsanmok/aging-spring">the repo</a>.</p>
-<p>Treat it as an experiment, though. Claude produced the math, the code and the text of the paper at my request, and apart from the statements checked in Lean, nobody has reviewed the proofs independently.</p>
+<p>I worked on this with Claude and set the route it had to follow: start with examples, build intuition from them, prove a theorem with differential Galois theory, and then verify it in Lean. Claude wrote the math, the code and the text of the paper within those constraints.</p>
+<p>The result covers pendulums as well as springs. There’s a 21-page <a href="last-swing.pdf">paper</a>, and <a href="https://github.com/ehsanmok/aging-spring">the repo</a> has the Lean proof and the numerical tests. Apart from the statements checked in Lean, nobody has reviewed the proofs independently.</p>
 <div class="swing">
 <p><img src="images/hero-day.webp" class="day img-fluid" alt="Angle against time for one pendulum launched at 60 phases. The curves oscillate together, make a last swing, then fan out into straight lines. Two heavy curves level off and stop."> <img src="images/hero-night.webp" class="night img-fluid" alt="Angle against time for one pendulum launched at 60 phases. The curves oscillate together, make a last swing, then fan out into straight lines. Two heavy curves level off and stop."></p>
 <p>One aging pendulum, launched with the same action at 60 different phases. The color shows which way it ends up spinning, and how fast. The two heavy curves are launches that come to rest.</p>
 </div>
 <section id="counting-down-the-phase" class="level2">
 <h2 class="anchored" data-anchor-id="counting-down-the-phase">Counting down the phase</h2>
-<p>Ordinary time is a poor clock for this problem, because the period keeps growing. The paper measures time by the phase the oscillator still has ahead of it:</p>
+<p>The period keeps growing, so the paper measures time by the phase the oscillator still has ahead of it:</p>
 <p><span class="math display">\[z(t)=\int_t^T \omega\,dt', \qquad \omega=\sqrt{k},\]</span></p>
 <p>where <span class="math inline">\(k(t)\)</span> is the fading stiffness and <span class="math inline">\(T\)</span> is the end of the oscillator’s life, which is <span class="math inline">\(\infty\)</span> in Strogatz’s problem. The total is finite, so <span class="math inline">\(z\)</span> counts down to zero. Set <span class="math inline">\(s=\ln z\)</span>, and the equation <span class="math inline">\(x''+k(t)f(x)=0\)</span>, with <span class="math inline">\(f(x)=x\)</span> for a spring and <span class="math inline">\(f(x)=\sin x\)</span> for a pendulum, becomes exactly</p>
 <p><span class="math display">\[x_{ss}+2\nu(s)\,x_s+e^{2s}f(x)=0, \qquad 2\nu=\frac{d}{dt}\left(\frac{z}{\omega}\right).\]</span></p>
-<p>The aging law now appears only through <span class="math inline">\(\nu\)</span>. If the oscillator ages slowly, then by the time about one radian of phase is left, <span class="math inline">\(2\nu\)</span> has nearly settled to a constant <span class="math inline">\(\xi\)</span>. The last swing depends on that number and on nothing else about how the spring aged.</p>
+<p>The aging law now appears only through <span class="math inline">\(\nu\)</span>. If the oscillator ages slowly, then by the time about one radian of phase is left, <span class="math inline">\(2\nu\)</span> has nearly settled to a constant <span class="math inline">\(\xi\)</span>. Of everything about how the spring aged, the last swing depends only on that number.</p>
 </section>
 <section id="three-kinds-of-last-swing" class="level2">
 <h2 class="anchored" data-anchor-id="three-kinds-of-last-swing">Three kinds of last swing</h2>
@@ -515,7 +515,7 @@ body:not(.quarto-dark) .swing img.night, body.quarto-dark .swing img.day { displ
 </section>
 <section id="repairing-it-makes-it-chaotic" class="level2">
 <h2 class="anchored" data-anchor-id="repairing-it-makes-it-chaotic">Repairing it makes it chaotic</h2>
-<p>An aging pendulum left alone is orderly, since every motion ends in free flight. Now restore its stiffness every <span class="math inline">\(\tau\)</span> units of time and let it age again. For large <span class="math inline">\(\tau\)</span>, you can choose the launch so that the net turns between repairs follow any sequence of integers you like, up to a bound that grows with <span class="math inline">\(\tau\)</span>. Here it does the digits of <span class="math inline">\(\pi\)</span>:</p>
+<p>An aging pendulum left alone is orderly, since every motion ends in free flight. Now restore its stiffness every <span class="math inline">\(\tau\)</span> units of time and let it age again. For large <span class="math inline">\(\tau\)</span>, you can choose the launch so that the net turns between repairs follow any sequence of integers you like, up to a bound that grows with <span class="math inline">\(\tau\)</span>. For example, it can follow the digits of <span class="math inline">\(\pi\)</span>:</p>
 <div class="swing">
 <p><img src="images/pi-day.webp" class="day img-fluid" alt="Net turns of a repaired pendulum. Between successive repairs it makes 3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5 and 8 turns."> <img src="images/pi-night.webp" class="night img-fluid" alt="Net turns of a repaired pendulum. Between successive repairs it makes 3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5 and 8 turns."></p>
 <p>A pendulum with stiffness <span class="math inline">\(e^{-t}\)</span>, released from rest and repaired every 60 units of time.</p>
@@ -525,7 +525,7 @@ body:not(.quarto-dark) .swing img.night, body.quarto-dark .swing img.day { displ
 <section id="what-has-been-checked" class="level2">
 <h2 class="anchored" data-anchor-id="what-has-been-checked">What has been checked</h2>
 <p>Lean covers the theorem on closed forms, the exact change of variables, the identity that singles out the Gumbel class, the formula for a spring’s final velocity, and one algebraic step in the random repair theorem. It doesn’t cover the limits, the pendulum law, the geometry, the Galois groups or the chaos results. Those rest on the written proofs and numerical tests.</p>
-<p>I also can’t promise that all of this is new. The literature search was limited. Parts of the spring story were already worked out by <a href="https://github.com/long-mathematics/aging-oscillators">others</a> <a href="https://github.com/bolverk/aging-spring-renormalisation">on GitHub</a>, and the <span class="math inline">\(p=1\)</span> case is classical. The paper’s introduction says what was found where. If you spot a mistake or know an earlier reference, please <a href="https://github.com/ehsanmok/aging-spring/issues">open an issue</a>.</p>
+<p>Some of this may already be known, since the literature search was limited. Parts of the spring story were already worked out by <a href="https://github.com/long-mathematics/aging-oscillators">others</a> <a href="https://github.com/bolverk/aging-spring-renormalisation">on GitHub</a>, and the <span class="math inline">\(p=1\)</span> case is classical. The paper’s introduction says what was found where. If you spot a mistake or know an earlier reference, please <a href="https://github.com/ehsanmok/aging-spring/issues">open an issue</a>.</p>
 </section>
 <section id="the-paper" class="level2">
 <h2 class="anchored" data-anchor-id="the-paper">The paper</h2>
