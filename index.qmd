@@ -11,4 +11,11 @@ listing:
 page-layout: full
 ---
 
-
+```{=html}
+<div class="preprint-title">
+<h1>Ehsan's Blog</h1>
+<p>Ehsan M. Kermani</p>
+<p class="grr">ch(f<sub>!</sub>ℱ) = f<sub>*</sub>(ch(ℱ) · td(T<sub>f</sub>))</p>
+<p class="figure-note">Figure 1. The 240 roots of <i>E</i><sub>8</sub> in the Coxeter plane, rising over <i>y</i>² = <i>x</i>³ − <i>x</i>.</p>
+</div>
+```
