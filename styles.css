@@ -22,7 +22,7 @@
     --halo: url("assets/e8-halo-day.svg");
     --hill: url("assets/hill-day.svg");
     --ridge: url("assets/ridge-day.svg");
-    --glow: rgba(255, 246, 230, 0.95);
+    --glow: rgba(255, 246, 230, 0.8);
     --glow-end: rgba(255, 246, 230, 0);
     --sky: linear-gradient(#a9ddfb 0%, #cfd3f6 32%, #f3bfd3 60%, #fdb9ae 80%, #fee2ce 100%);
 }
@@ -43,7 +43,7 @@ body.quarto-dark {
     --halo: url("assets/e8-halo-night.svg");
     --hill: url("assets/hill-night.svg");
     --ridge: url("assets/ridge-night.svg");
-    --glow: rgba(240, 154, 200, 0.28);
+    --glow: rgba(240, 154, 200, 0.18);
     --glow-end: rgba(240, 154, 200, 0);
     --sky: linear-gradient(#1b1e58 0%, #333a92 38%, #7c68c4 64%, #d987ad 84%, #fcb3a4 100%);
 }
@@ -95,7 +95,7 @@ body:has(.preprint-title)::before {
 
 .preprint-title {
     padding-top: 376px;
-    margin-bottom: 3.6rem;
+    margin-bottom: 4.4rem;
     text-align: center;
 }
 
@@ -106,21 +106,10 @@ body:has(.preprint-title)::before {
     line-height: 1.1;
 }
 
-.preprint-title p {
-    margin: 0.5rem 0 0;
-    font-size: 1.1rem;
-}
-
 .preprint-title .grr {
-    margin-top: 1.1rem;
+    margin: 1.2rem 0 0;
     font-size: 1.3rem;
     font-style: italic;
-}
-
-.preprint-title .figure-note {
-    margin-top: 1rem;
-    font-size: 0.9rem;
-    color: var(--muted);
 }
 
 .preprint-title sub {

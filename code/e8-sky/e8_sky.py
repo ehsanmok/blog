@@ -88,9 +88,9 @@ out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','assets')
 def save(name,s):
     with open(os.path.join(out,name),'w') as fh: fh.write(s)
 INK,PAPER,NIGHT='#1a1d3f','#ffffff','#14163c'
-save('e8-day.svg',e8([(0,'#ffffff'),(.3,'#fff0d8'),(.55,'#d9507f'),(1,'#3b429b')],INK,2.2,.55,7))
-save('e8-night.svg',e8([(0,'#fff3c8'),(.3,'#ffc3a8'),(.6,'#f09ac8'),(1,'#8fd6ff')],'#ffffff',2.2,.5,7))
-save('e8-halo-day.svg',e8([(0,'#ffffff'),(1,'#ffffff')],'#ffffff',1.5,.2,3.5))
-save('e8-halo-night.svg',e8([(0,'#ffd9e6'),(1,'#a9c4ff')],'#ffffff',1.4,.1,3))
+save('e8-day.svg',e8([(0,'#ffffff'),(.3,'#fff4e4'),(.6,'#d67f9f'),(1,'#5f66b0')],'#4a4e86',1.8,.36,4.5))
+save('e8-night.svg',e8([(0,'#fff3c8'),(.3,'#ffcdb6'),(.6,'#e7a3cb'),(1,'#8fb8f0')],'#f3ecff',1.8,.3,4.5))
+save('e8-halo-day.svg',e8([(0,'#ffffff'),(1,'#ffffff')],'#ffffff',1.3,.09,2.2))
+save('e8-halo-night.svg',e8([(0,'#ffd9e6'),(1,'#a9c4ff')],'#c9d2ff',1.2,.045,2))
 save('hill-day.svg',hill(PAPER,INK)); save('hill-night.svg',hill(NIGHT,'#f0c9d8'))
 save('ridge-day.svg',hill(PAPER,INK,.28)); save('ridge-night.svg',hill(NIGHT,'#f0c9d8',.28))
