@@ -99,8 +99,9 @@ body:has(.preprint-title)::before {
     text-align: center;
 }
 
-.preprint-title h1 {
+.preprint-title .blog-name {
     margin: 0;
+    color: var(--ink);
     font-size: 3.4rem;
     line-height: 1.1;
 }
@@ -813,7 +814,7 @@ figcaption,
         font-size: 18px;
     }
 
-    .preprint-title h1 {
+    .preprint-title .blog-name {
         font-size: 2.7rem;
     }
 
