@@ -10,7 +10,187 @@
 <atom:link href="https://ehsanmkermani.com/posts.xml" rel="self" type="application/rss+xml"/>
 <description></description>
 <generator>quarto-1.11.10</generator>
-<lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+<item>
+  <title>The Missing Corner: Going Back to My Thesis with Lean and AI</title>
+  <dc:creator>Ehsan M. Kermani</dc:creator>
+  <link>https://ehsanmkermani.com/posts/2027-01-01-the-missing-corner/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<style>
+.fig { margin: 2rem 0; text-align: center; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.fig p { margin: 0 auto; }
+.fig img { margin: 0 auto 0.8rem; width: 100%; }
+.fig.narrow img { max-width: 560px; }
+.fig.mid img { max-width: 760px; }
+body:not(.quarto-dark) .fig img.night, body.quarto-dark .fig img.day { display: none; }
+@media (max-width: 600px) { object.paper { display: none; } }
+</style>
+<p>In 2013 I wrote <a href="https://open.library.ubc.ca/soa/cIRcle/collections/ubctheses/24/items/1.0074268">a master’s thesis at UBC</a> about what the derived McKay correspondence does to clusters of points on a surface. For the most symmetric clusters, the answer is pure combinatorics: partitions go in, and colored skew partitions come out. (There’s <a href="../../posts/2013-09-09-hilbert-scheme-mckay-correspondence/index.html">an older post</a> about it.)</p>
+<p>Those symmetric clusters are isolated examples, though. A cluster can move, and its points can slide along curves, run into each other and separate again. The thesis didn’t say what happens then. The new paper, <a href="mckay_moduli_v7.pdf"><em>Cartier defects and Schubert blocks in incidence moduli and McKay geometry</em></a>, takes up one precise version of that question, and Young diagrams turn up again in the answer.</p>
+<p>The first versions came out of a few iterations with Astra. I then completed the paper with Claude Opus 5.6, which checked the earlier version, extended it from two axes to any number, and wrote the Lean proofs. The paper, the Lean project and the Macaulay2 scripts are all at the end of this post.</p>
+<section id="why-mark-points-on-two-curves" class="level2">
+<h2 class="anchored" data-anchor-id="why-mark-points-on-two-curves">Why mark points on two curves?</h2>
+<p>The McKay correspondence starts with the plane divided by a cyclic group, <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BC%7D%5E2/%5Cmu_r">. That quotient has a singular point at the origin. Resolving it replaces the point with a chain of curves, and where two neighboring curves cross, the surface looks like an ordinary plane with coordinates <img src="https://latex.codecogs.com/png.latex?u"> and <img src="https://latex.codecogs.com/png.latex?v">. The two curves are the two axes.</p>
+<p>So take a cluster of points <img src="https://latex.codecogs.com/png.latex?Z"> sitting at that crossing. The correspondence turns it into a module, and the basic numbers of that module depend on how <img src="https://latex.codecogs.com/png.latex?Z"> meets the two curves. That makes it natural to keep track of which points of <img src="https://latex.codecogs.com/png.latex?Z"> lie on each curve. Mark a few of them, then ask how much of the marking is left once everything has collided at the crossing.</p>
+</section>
+<section id="collided-points-keep-a-memory" class="level2">
+<h2 class="anchored" data-anchor-id="collided-points-keep-a-memory">Collided points keep a memory</h2>
+<p>Put two points on a line at <img src="https://latex.codecogs.com/png.latex?0"> and <img src="https://latex.codecogs.com/png.latex?%5Cvarepsilon">. They are the solutions of <img src="https://latex.codecogs.com/png.latex?x(x-%5Cvarepsilon)=0">. Let <img src="https://latex.codecogs.com/png.latex?%5Cvarepsilon"> go to zero and the equation becomes <img src="https://latex.codecogs.com/png.latex?x%5E2=0">. As a set, that’s one point. As an equation it still has multiplicity two, and it can tell functions apart by their value <em>and</em> their first derivative at <img src="https://latex.codecogs.com/png.latex?0">.</p>
+<p>A <em>scheme</em> is the object that keeps this extra information, and its <em>length</em> counts how much there is. In the plane, the equations</p>
+<p><img src="https://latex.codecogs.com/png.latex?u%5E3=0,%5Cqquad%20v%5E2=0"></p>
+<p>describe six points that have collided at the origin. The functions on this cluster are spanned by six monomials, which fit in a <img src="https://latex.codecogs.com/png.latex?3%5Ctimes2"> rectangle:</p>
+<p><img src="https://latex.codecogs.com/png.latex?1,%5C;u,%5C;u%5E2,%5C;v,%5C;uv,%5C;u%5E2v."></p>
+<p>Now mark one point of the cluster on the <img src="https://latex.codecogs.com/png.latex?u">-axis, at position <img src="https://latex.codecogs.com/png.latex?x">, and one on the <img src="https://latex.codecogs.com/png.latex?v">-axis, at position <img src="https://latex.codecogs.com/png.latex?y">. Since the whole cluster sits at the origin, both marks have to be there too, and <img src="https://latex.codecogs.com/png.latex?x=y=0"> is the only solution. But the markings also form a scheme, and we can ask for its length.</p>
+</section>
+<section id="five-boxes-instead-of-six" class="level2">
+<h2 class="anchored" data-anchor-id="five-boxes-instead-of-six">Five boxes instead of six</h2>
+<p>Each axis on its own is easy. The cluster meets the <img src="https://latex.codecogs.com/png.latex?u">-axis in <img src="https://latex.codecogs.com/png.latex?u%5E3=0">, and a mark at <img src="https://latex.codecogs.com/png.latex?x"> has to satisfy <img src="https://latex.codecogs.com/png.latex?x%5E3=0">. On the other axis, <img src="https://latex.codecogs.com/png.latex?y%5E2=0">. If the axes knew nothing about each other, there would be <img src="https://latex.codecogs.com/png.latex?3%5Ctimes2=6"> monomials in <img src="https://latex.codecogs.com/png.latex?x"> and <img src="https://latex.codecogs.com/png.latex?y">.</p>
+<p>If we define the space of markings by letting the marks slide in from outside, as the paper does, the answer is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BC%7D%5Bx,y%5D%5C,/%5C,(x%5E3,%5C;y%5E2,%5C;x%5E2y),"></p>
+<p>which has length five. The corner <img src="https://latex.codecogs.com/png.latex?x%5E2y"> is gone.</p>
+<div class="fig mid">
+<p><img src="https://ehsanmkermani.com/posts/2027-01-01-the-missing-corner/images/first-day.svg" class="day img-fluid" alt="Left: a 3 by 2 rectangle of boxes with the monomials 1, u, u squared, v, uv, u squared v. Right: the same rectangle for x and y, with the corner box x squared y crossed out."> <img src="https://ehsanmkermani.com/posts/2027-01-01-the-missing-corner/images/first-night.svg" class="night img-fluid" alt="Left: a 3 by 2 rectangle of boxes with the monomials 1, u, u squared, v, uv, u squared v. Right: the same rectangle for x and y, with the corner box x squared y crossed out."></p>
+<p>On the left, the six monomials of the cluster. On the right, the five that survive for the marks.</p>
+</div>
+</section>
+<section id="where-the-corner-goes" class="level2">
+<h2 class="anchored" data-anchor-id="where-the-corner-goes">Where the corner goes</h2>
+<p>The two axes share one thing, which is the origin. A function on the plane has a single value there, no matter which axis you restrict it to, and that’s enough to kill the corner.</p>
+<p>To see it, let the cluster move a little. Its equations become <img src="https://latex.codecogs.com/png.latex?%5Cwidetilde%20F_1=u%5E3+%5Ccdots"> and <img src="https://latex.codecogs.com/png.latex?%5Cwidetilde%20F_2=v%5E2+%5Ccdots">, where the dots are small corrections. Saying that the mark <img src="https://latex.codecogs.com/png.latex?x"> lies on the cluster means that <img src="https://latex.codecogs.com/png.latex?u-x"> divides both equations along the <img src="https://latex.codecogs.com/png.latex?u">-axis, and the same goes for <img src="https://latex.codecogs.com/png.latex?v-y"> along the <img src="https://latex.codecogs.com/png.latex?v">-axis:</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cwidetilde%20F_j(u,0)=(u-x)%5C,A_j(u),%5Cqquad%20%5Cwidetilde%20F_j(0,v)=(v-y)%5C,B_j(v)."></p>
+<p>Write <img src="https://latex.codecogs.com/png.latex?a_j=A_j(0)"> and <img src="https://latex.codecogs.com/png.latex?b_j=B_j(0)">. At the origin both lines compute the same number <img src="https://latex.codecogs.com/png.latex?%5Cwidetilde%20F_j(0,0)">, so</p>
+<p><img src="https://latex.codecogs.com/png.latex?x%5C,a_j=y%5C,b_j%5Cqquad%5Ctext%7Bfor%20%7D%20j=1,2."></p>
+<p>While the marks are away from the origin, we can divide. Both ratios <img src="https://latex.codecogs.com/png.latex?a_1/b_1"> and <img src="https://latex.codecogs.com/png.latex?a_2/b_2"> equal <img src="https://latex.codecogs.com/png.latex?y/x">, so they equal each other:</p>
+<p><img src="https://latex.codecogs.com/png.latex?a_1b_2-a_2b_1=0."></p>
+<p>This equation doesn’t mention <img src="https://latex.codecogs.com/png.latex?x"> or <img src="https://latex.codecogs.com/png.latex?y">, so it stays true in the limit, even when <img src="https://latex.codecogs.com/png.latex?x"> and <img src="https://latex.codecogs.com/png.latex?y"> reach zero and the ratio <img src="https://latex.codecogs.com/png.latex?y/x"> stops making sense.</p>
+<p>Now go back to the original cluster. From <img src="https://latex.codecogs.com/png.latex?u%5E3=(u-x)(u%5E2+xu+x%5E2)+x%5E3"> and <img src="https://latex.codecogs.com/png.latex?x%5E3=0"> we get <img src="https://latex.codecogs.com/png.latex?a_1=x%5E2">. In the same way, <img src="https://latex.codecogs.com/png.latex?b_2=y">. The equation <img src="https://latex.codecogs.com/png.latex?u%5E3"> vanishes on the <img src="https://latex.codecogs.com/png.latex?v">-axis and <img src="https://latex.codecogs.com/png.latex?v%5E2"> vanishes on the <img src="https://latex.codecogs.com/png.latex?u">-axis, so <img src="https://latex.codecogs.com/png.latex?b_1=a_2=0">. The determinant becomes</p>
+<p><img src="https://latex.codecogs.com/png.latex?x%5E2%5Ccdot%20y-0%5Ccdot0=x%5E2y=0."></p>
+<p>The order of the steps matters. If you freeze the cluster first and only then ask for marks, you find <img src="https://latex.codecogs.com/png.latex?x%5E3=y%5E2=0"> and never see the third equation.</p>
+</section>
+<section id="when-the-corner-stays" class="level2">
+<h2 class="anchored" data-anchor-id="when-the-corner-stays">When the corner stays</h2>
+<p>Try a different cluster, <img src="https://latex.codecogs.com/png.latex?u%5E3+v%5E2=0"> and <img src="https://latex.codecogs.com/png.latex?uv=0">. It meets the axes in the same lengths, three and two. This time the second equation vanishes on both axes, so <img src="https://latex.codecogs.com/png.latex?a_2=b_2=0">, the determinant is zero for free, and <img src="https://latex.codecogs.com/png.latex?x%5E2y"> survives.</p>
+<p>What separates the two clusters is how many equations it takes to cut them out on the cross <img src="https://latex.codecogs.com/png.latex?uv=0"> formed by the axes. The second cluster needs one, <img src="https://latex.codecogs.com/png.latex?u%5E3+v%5E2">. In that case its intersection with the cross is called a <em>Cartier divisor</em>. The first needs both <img src="https://latex.codecogs.com/png.latex?u%5E3"> and <img src="https://latex.codecogs.com/png.latex?v%5E2">.</p>
+<p>You can also read this off from lengths. On the cross, the first cluster has the basis <img src="https://latex.codecogs.com/png.latex?1,u,u%5E2,v"> and length <img src="https://latex.codecogs.com/png.latex?4">. The second has length <img src="https://latex.codecogs.com/png.latex?5=3+2">. The difference</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cepsilon=c_1+c_2-%5Coperatorname%7Blength%7D(Z%5Ccap%5C%7Buv=0%5C%7D),"></p>
+<p>where <img src="https://latex.codecogs.com/png.latex?c_1"> and <img src="https://latex.codecogs.com/png.latex?c_2"> are the lengths on the two axes, is <img src="https://latex.codecogs.com/png.latex?1"> for the first cluster and <img src="https://latex.codecogs.com/png.latex?0"> for the second. I call it the Cartier defect. For two axes it’s always <img src="https://latex.codecogs.com/png.latex?0"> or <img src="https://latex.codecogs.com/png.latex?1">, and it decides whether the corner is there.</p>
+<p>The shape of the picture has a meaning too. The full rectangle has one outer corner, and the five-box shape has two, <img src="https://latex.codecogs.com/png.latex?x%5E2"> and <img src="https://latex.codecogs.com/png.latex?xy">. Rings with a single outer corner in this sense are called <em>Gorenstein</em>. They have a built-in duality that matches each box with a partner, and the five-box shape has lost it.</p>
+</section>
+<section id="more-marks-and-young-diagrams" class="level2">
+<h2 class="anchored" data-anchor-id="more-marks-and-young-diagrams">More marks, and Young diagrams</h2>
+<p>Put <img src="https://latex.codecogs.com/png.latex?p"> marks on an axis where the cluster has length <img src="https://latex.codecogs.com/png.latex?c">. The marks are the roots of a polynomial <img src="https://latex.codecogs.com/png.latex?P"> of degree <img src="https://latex.codecogs.com/png.latex?p">, and the condition on one axis is that <img src="https://latex.codecogs.com/png.latex?P"> divides <img src="https://latex.codecogs.com/png.latex?u%5Ec">.</p>
+<p>Before the collision this is a counting problem. A polynomial with <img src="https://latex.codecogs.com/png.latex?c"> distinct roots has <img src="https://latex.codecogs.com/png.latex?%5Cbinom%7Bc%7D%7Bp%7D"> factors of degree <img src="https://latex.codecogs.com/png.latex?p">, one for each choice of <img src="https://latex.codecogs.com/png.latex?p"> roots. After the collision there’s only one factor left, <img src="https://latex.codecogs.com/png.latex?u%5Ep">, but the scheme of factors still has length <img src="https://latex.codecogs.com/png.latex?%5Cbinom%7Bc%7D%7Bp%7D">. Its natural basis is indexed by the Young diagrams that fit in a <img src="https://latex.codecogs.com/png.latex?p%5Ctimes(c-p)"> rectangle. It is the same ring as the cohomology of a Grassmannian, and the basis is the Schubert basis.</p>
+<p>The argument about the origin still works. The number <img src="https://latex.codecogs.com/png.latex?a_1=x%5E2"> is replaced by the constant term of <img src="https://latex.codecogs.com/png.latex?u%5Ec/P">, which is the class <img src="https://latex.codecogs.com/png.latex?h_w"> of a single full row of <img src="https://latex.codecogs.com/png.latex?w=c-p"> boxes. Multiplying by <img src="https://latex.codecogs.com/png.latex?h_w"> has a simple effect on a diagram: it adds one box to each of the <img src="https://latex.codecogs.com/png.latex?w"> columns, if there’s room.</p>
+<div class="fig mid">
+<p><img src="https://ehsanmkermani.com/posts/2027-01-01-the-missing-corner/images/pieri-day.svg" class="day img-fluid" alt="The diagram (2,1,0) in a rectangle with 3 rows and 4 columns. Multiplying by h4 adds one box to each column and gives (4,2,1)."> <img src="https://ehsanmkermani.com/posts/2027-01-01-the-missing-corner/images/pieri-night.svg" class="night img-fluid" alt="The diagram (2,1,0) in a rectangle with 3 rows and 4 columns. Multiplying by h4 adds one box to each column and gives (4,2,1)."></p>
+<p>Multiplying by the full-row class <img src="https://latex.codecogs.com/png.latex?h_4"> adds one box (orange) to each column. Rows are drawn from the bottom up, so the first row ends up full.</p>
+</div>
+<p>Everything you can reach this way has a full first row, and every diagram with a full first row is reached. So the relation <img src="https://latex.codecogs.com/png.latex?x%5E2y=0"> becomes <img src="https://latex.codecogs.com/png.latex?h_w%5C,h'_%7Bw'%7D=0">, with one factor for each axis, and the missing corner becomes a missing block:</p>
+<blockquote class="blockquote">
+<p>When the defect is <img src="https://latex.codecogs.com/png.latex?1">, the pairs of diagrams that both have a full first row disappear.</p>
+</blockquote>
+<p>Here is an example with two marks on each axis. For a parameter <img src="https://latex.codecogs.com/png.latex?t">, take</p>
+<p><img src="https://latex.codecogs.com/png.latex?u%5E4+v%5E4=0,%5Cqquad%20u%5E2v%5E2+t%5C,v%5E4=0."></p>
+<p>Each axis contributes the six diagrams in a <img src="https://latex.codecogs.com/png.latex?2%5Ctimes2"> square, so there are <img src="https://latex.codecogs.com/png.latex?36"> pairs. Three of the six have a full first row, which puts <img src="https://latex.codecogs.com/png.latex?3%5Ctimes3=9"> pairs at risk. At <img src="https://latex.codecogs.com/png.latex?t=0"> the second equation vanishes on both axes and all <img src="https://latex.codecogs.com/png.latex?36"> pairs survive. For any small <img src="https://latex.codecogs.com/png.latex?t%5Cneq0"> the nine go and <img src="https://latex.codecogs.com/png.latex?27"> are left. The cluster itself has length <img src="https://latex.codecogs.com/png.latex?16"> the whole time.</p>
+<div class="fig">
+<p><img src="https://ehsanmkermani.com/posts/2027-01-01-the-missing-corner/images/block-day.svg" class="day img-fluid" alt="A 6 by 6 grid of pairs of Young diagrams. The 3 by 3 block in the upper right, where both diagrams have a full first row, is orange and marked with crosses."> <img src="https://ehsanmkermani.com/posts/2027-01-01-the-missing-corner/images/block-night.svg" class="night img-fluid" alt="A 6 by 6 grid of pairs of Young diagrams. The 3 by 3 block in the upper right, where both diagrams have a full first row, is orange and marked with crosses."></p>
+<p>Each square is a pair of diagrams. The orange block is there at <img src="https://latex.codecogs.com/png.latex?t=0"> and vanishes for <img src="https://latex.codecogs.com/png.latex?t%5Cneq0">. The blue outlines are the two outer corners that are left.</p>
+</div>
+</section>
+<section id="more-axes" class="level2">
+<h2 class="anchored" data-anchor-id="more-axes">More axes</h2>
+<p>The paper works in <img src="https://latex.codecogs.com/png.latex?d">-dimensional space with <img src="https://latex.codecogs.com/png.latex?n"> coordinate axes, for any <img src="https://latex.codecogs.com/png.latex?2%5Cle%20n%5Cle%20d"> and any cluster at the origin cut out by <img src="https://latex.codecogs.com/png.latex?d"> equations. Each axis gets at least one mark, and fewer marks than the cluster’s length there. Record how the equations start on each axis:</p>
+<p><img src="https://latex.codecogs.com/png.latex?F_j%7C_%7BD_i%7D=a_%7Bji%7D%5C,x_i%5E%7Bc_i%7D+%5Ccdots."></p>
+<p>The numbers <img src="https://latex.codecogs.com/png.latex?a_%7Bji%7D"> form a matrix with one column per axis. Each pair of axes gives one relation of the kind we just saw, and its coefficients are the <img src="https://latex.codecogs.com/png.latex?2%5Ctimes2"> minors of the two columns. If the columns are proportional, the minors vanish and the two axes don’t get in each other’s way.</p>
+<p>Proportional columns sort the axes into groups, which the paper calls blocks. A tuple of Young diagrams survives when all the axes with a full first row belong to the same group.</p>
+<p>The smallest interesting case is in three-dimensional space, with one mark per axis and the cluster</p>
+<p><img src="https://latex.codecogs.com/png.latex?x%5E2+y%5E2+z%5E2=0,%5Cqquad%20t%5C,y%5E2+xz+yz=0,%5Cqquad%20s%5C,z%5E2+xy=0,"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbegin%7Bpmatrix%7Da_%7Bji%7D%5Cend%7Bpmatrix%7D=%5Cbegin%7Bpmatrix%7D1&amp;1&amp;1%5C%5C0&amp;t&amp;0%5C%5C0&amp;0&amp;s%5Cend%7Bpmatrix%7D."></p>
+<p>There are eight possible monomials, the corners of a cube. When <img src="https://latex.codecogs.com/png.latex?s"> and <img src="https://latex.codecogs.com/png.latex?t"> are both nonzero, no two columns are proportional and four survive. On the line <img src="https://latex.codecogs.com/png.latex?t=0"> the first two axes join up and there are five, and on the line <img src="https://latex.codecogs.com/png.latex?s=0"> the first and third do, again giving five. At <img src="https://latex.codecogs.com/png.latex?s=t=0"> all three columns agree and all eight come back at once.</p>
+<div class="fig">
+<p><img src="https://ehsanmkermani.com/posts/2027-01-01-the-missing-corner/images/cube-day.svg" class="day img-fluid" alt="Four cubes with colored vertices. The number of surviving vertices is 4 for st nonzero, 5 for t=0, 5 for s=0, and 8 for s=t=0."> <img src="https://ehsanmkermani.com/posts/2027-01-01-the-missing-corner/images/cube-night.svg" class="night img-fluid" alt="Four cubes with colored vertices. The number of surviving vertices is 4 for st nonzero, 5 for t=0, 5 for s=0, and 8 for s=t=0."></p>
+<p>Teal corners always survive. Orange ones survive because their axes are in the same group, and hollow ones vanish.</p>
+</div>
+</section>
+<section id="the-three-theorems" class="level2">
+<h2 class="anchored" data-anchor-id="the-three-theorems">The three theorems</h2>
+<p><strong>Theorem A</strong> describes the whole space of marked clusters near a given one, after normalization. Normalizing is a mild way to repair a space: it separates branches that run into each other and smooths out some of the singularities. The result is an explicit toric variety <img src="https://latex.codecogs.com/png.latex?X_%7Bd,n%7D"> times an affine space,</p>
+<p><img src="https://latex.codecogs.com/png.latex?X_%7Bd,n%7D%5Ctimes%5Cmathbb%7BA%7D%5Es%20."></p>
+<p>For two axes, <img src="https://latex.codecogs.com/png.latex?X_%7Bd,2%7D"> is the cone over <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%7BP%7D%5Ed%5Ctimes%5Cmathbb%7BP%7D%5E1">. The equations of this cone are the relation <img src="https://latex.codecogs.com/png.latex?a_1b_2-a_2b_1=0"> from before, together with <img src="https://latex.codecogs.com/png.latex?x%5C,a_j=y%5C,b_j">.</p>
+<p><strong>Theorem B</strong> handles families. Let the cluster vary over a base with coordinate ring <img src="https://latex.codecogs.com/png.latex?B">, keeping its intersection with each axis fixed. For two axes, let <img src="https://latex.codecogs.com/png.latex?J%5Csubseteq%20B"> be the ideal generated by the <img src="https://latex.codecogs.com/png.latex?2%5Ctimes2"> minors. Then the functions on the space of markings split, as a <img src="https://latex.codecogs.com/png.latex?B">-module, into</p>
+<p><img src="https://latex.codecogs.com/png.latex?B%5E%7B%5C,N-K%7D%5C;%5Coplus%5C;(B/J)%5E%7BK%7D,"></p>
+<p><img src="https://latex.codecogs.com/png.latex?N=%5Cbinom%7Bc_1%7D%7Bp_1%7D%5Cbinom%7Bc_2%7D%7Bp_2%7D,%5Cqquad%20K=%5Cbinom%7Bc_1-1%7D%7Bp_1-1%7D%5Cbinom%7Bc_2-1%7D%7Bp_2-1%7D."></p>
+<p>There are <img src="https://latex.codecogs.com/png.latex?N"> pairs of diagrams in total, and <img src="https://latex.codecogs.com/png.latex?K"> of them have two full first rows. In the example with the parameter <img src="https://latex.codecogs.com/png.latex?t">, this is <img src="https://latex.codecogs.com/png.latex?B%5E%7B27%7D%5Coplus(B/(t))%5E9">.</p>
+<div class="fig">
+<p><img src="https://ehsanmkermani.com/posts/2027-01-01-the-missing-corner/images/mechanism-day.svg" class="day img-fluid" alt="A rectangle of all pairs of partitions. The upper right block, pairs with two full first rows, has coefficients in B/J. The rest has coefficients in B."> <img src="https://ehsanmkermani.com/posts/2027-01-01-the-missing-corner/images/mechanism-night.svg" class="night img-fluid" alt="A rectangle of all pairs of partitions. The upper right block, pairs with two full first rows, has coefficients in B/J. The rest has coefficients in B."></p>
+<p>The same picture for any number of marks on two axes. Only the orange block notices the cluster moving.</p>
+</div>
+<p><strong>Theorem C</strong> is about a single cluster with any number of axes. It gives the length of the space of markings and the number of its outer corners, which is the number of groups of axes. It follows that the space is Gorenstein exactly when the cluster meets the axes in a Cartier divisor.</p>
+</section>
+<section id="back-to-the-mckay-correspondence" class="level2">
+<h2 class="anchored" data-anchor-id="back-to-the-mckay-correspondence">Back to the McKay correspondence</h2>
+<p>On a surface, the defect can be seen from the McKay side as well. Let <img src="https://latex.codecogs.com/png.latex?A"> be the ring of functions on the cluster. Its transform is a module <img src="https://latex.codecogs.com/png.latex?%5Cmathsf%20M"> over a polynomial ring in two variables. Let <img src="https://latex.codecogs.com/png.latex?%5Cbeta_0"> be the number of generators that <img src="https://latex.codecogs.com/png.latex?%5Cmathsf%20M"> needs, <img src="https://latex.codecogs.com/png.latex?%5Cbeta_1"> the number of relations between them, and <img src="https://latex.codecogs.com/png.latex?%5Cbeta_2"> the number of relations between the relations. The paper computes</p>
+<p><img src="https://latex.codecogs.com/png.latex?%5Cbeta_0=%5Cdim%20A/(uv),%5Cqquad%20%5Cbeta_2=%5Cdim%20A/(u)+%5Cdim%20A/(v),"></p>
+<p>and therefore <img src="https://latex.codecogs.com/png.latex?%5Cepsilon=%5Cbeta_2-%5Cbeta_0">.</p>
+<p>For <img src="https://latex.codecogs.com/png.latex?u%5E3=v%5E2=0"> these are <img src="https://latex.codecogs.com/png.latex?%5Cbeta_0=4"> and <img src="https://latex.codecogs.com/png.latex?%5Cbeta_2=5">. The <img src="https://latex.codecogs.com/png.latex?4"> counts the boxes along the bottom row and left column of the rectangle. The <img src="https://latex.codecogs.com/png.latex?5"> counts the row and the column separately, so the box at the origin is counted twice. That double count is the same defect of <img src="https://latex.codecogs.com/png.latex?1"> that removes the corner <img src="https://latex.codecogs.com/png.latex?x%5E2y">.</p>
+</section>
+<section id="what-has-been-checked" class="level2">
+<h2 class="anchored" data-anchor-id="what-has-been-checked">What has been checked</h2>
+<p>AI did a large part of the mathematics here, including derivations and proofs, so it’s fair to ask how much of it has been verified.</p>
+<p>The algebra behind all three theorems is proved in Lean 4, with no <code>sorry</code> and no axioms beyond Lean’s three standard ones. That covers the Schubert basis, the closure and its normality, the splitting in Theorem B, the lengths and outer corners in Theorem C, and the McKay ranks.</p>
+<p>Lean doesn’t cover the step from this algebra to the actual Hilbert scheme, the space that parametrizes clusters. That step uses deformation theory, and Lean’s mathematics library doesn’t have Hilbert schemes yet. A density statement that relies on Bertini’s theorem and some smaller items are also outside Lean. The paper gives a proof or a reference for each of these, and Section 10 has the full list.</p>
+<p>Separately, Macaulay2 and Python scripts test particular cases. One of them starts from the definition of the marked space, without using the final formula, and checks 23 cases with two axes.</p>
+<p>The paper hasn’t been peer reviewed. I haven’t found the result in the literature, but the search only covered the open web and arXiv, and no specialist has confirmed that it’s new. The closest work I know of is by <a href="https://arxiv.org/abs/2511.03454">Ríos Ortiz and Sendra Arranz</a>, who study clusters that lie entirely on the axes. If you know an earlier reference or find a mistake, please leave a comment below.</p>
+</section>
+<section id="files" class="level2">
+<h2 class="anchored" data-anchor-id="files">Files</h2>
+<ul>
+<li><a href="mckay_moduli_v7.pdf">Paper (PDF)</a> and its <a href="mckay_moduli_v7.tex">LaTeX source</a></li>
+<li><a href="mckay-lean-v7.zip">Lean project (zip)</a>, for Lean 4.37.0 and mathlib v4.37.0</li>
+<li><a href="mckay-macaulay2-v7.zip">Macaulay2 and Python checks (zip)</a>, with saved logs</li>
+<li><a href="https://open.library.ubc.ca/soa/cIRcle/collections/ubctheses/24/items/1.0074268">My 2013 thesis</a> at the UBC Library</li>
+</ul>
+<p>To check the Lean proofs, unzip the project and run these in its folder:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">lake</span> exe cache get         <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># download compiled mathlib</span></span>
+<span id="cb1-2"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">lake</span> build                 <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># check every proof</span></span>
+<span id="cb1-3"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">lake</span> env lean Audit.lean   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># list the axioms each theorem uses</span></span></code></pre></div></div>
+<p>For the computer algebra checks, install Macaulay2 1.22 and Python 3, then run <code>python3 run_all.py</code>. It takes about half a minute.</p>
+</section>
+<section id="the-paper" class="level2">
+<h2 class="anchored" data-anchor-id="the-paper">The paper</h2>
+<object class="paper" data="mckay_moduli_v7.pdf" type="application/pdf" width="100%" height="700" style="border: 1px solid var(--rule); margin: 1rem 0;">
+  <p>Your browser can't show PDFs inline.</p>
+</object>
+<p><a href="mckay_moduli_v7.pdf">Download the paper (PDF)</a></p>
+
+
+</section>
+
+ ]]></description>
+  <category>Mathematics</category>
+  <category>Algebraic Geometry</category>
+  <category>Research</category>
+  <guid>https://ehsanmkermani.com/posts/2027-01-01-the-missing-corner/</guid>
+  <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+  <media:content url="https://ehsanmkermani.com/posts/2027-01-01-the-missing-corner/images/first-day.png" medium="image" type="image/png" height="60" width="144"/>
+</item>
 <item>
   <title>The Last Swing of an Aging Pendulum</title>
   <dc:creator>Ehsan M. Kermani</dc:creator>
@@ -6774,26 +6954,6 @@ note: some details are omitted, run with `MIRIFLAGS=-Zmiri-backtrace=full` for a
   <category>Rust</category>
   <guid>https://ehsanmkermani.com/posts/2022-09-07-announcement-releasing-smartalloc/</guid>
   <pubDate>Wed, 07 Sep 2022 00:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>Announcement 📢 Create your own programming language with Rust</title>
-  <dc:creator>Ehsan M. Kermani</dc:creator>
-  <link>https://ehsanmkermani.com/posts/2020-06-08-create-your-own-programming-language-with-rust/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<p>After almost a year from my last blog post, in this short post I’m very happy to announce that I’m writing a free online book where early chapters are <a href="http://createlang.rs">available</a> now. I’ve explained my motivations and goals in the introduction. The accompanying codes are also available on my <a href="https://github.com/ehsanmok/create-your-own-lang-with-rust">GitHub</a>.</p>
-<p>Feedbacks are welcome and happy learning. If you’ve found the book useful, please consider donating to any of the organizations listed at either GitHub readme or at the end of the introduction chapter.</p>
-
-
-
- ]]></description>
-  <category>Rust</category>
-  <guid>https://ehsanmkermani.com/posts/2020-06-08-create-your-own-programming-language-with-rust/</guid>
-  <pubDate>Mon, 08 Jun 2020 00:00:00 GMT</pubDate>
 </item>
 </channel>
 </rss>

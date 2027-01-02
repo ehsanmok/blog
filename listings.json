@@ -1,7 +1,8 @@
 [
   {
-    "listing": "/index.html",
+    "listing": "/posts.html",
     "items": [
+      "/posts/2027-01-01-the-missing-corner/index.html",
       "/posts/2026-12-25-the-last-swing-of-an-aging-pendulum/index.html",
       "/posts/2025-12-31-createlang-rs-complete/index.html",
       "/posts/2025-12-24-geometric-ub-framework/index.html",
@@ -43,8 +44,9 @@
     ]
   },
   {
-    "listing": "/posts.html",
+    "listing": "/index.html",
     "items": [
+      "/posts/2027-01-01-the-missing-corner/index.html",
       "/posts/2026-12-25-the-last-swing-of-an-aging-pendulum/index.html",
       "/posts/2025-12-31-createlang-rs-complete/index.html",
       "/posts/2025-12-24-geometric-ub-framework/index.html",

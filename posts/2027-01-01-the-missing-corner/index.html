@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Ehsan M. Kermani">
+<meta name="dcterms.date" content="2027-01-01">
+<meta name="description" content="My 2013 thesis turned collided points into Young diagrams. A new paper marks some of those points, lets everything collide, and finds that a block of diagrams can go missing. The algebra is checked in Lean.">
+
+<title>The Missing Corner: Going Back to My Thesis with Lean and AI – Ehsan’s Blog</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1ade7394336d1331d49f32fb095297b4.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-382df9adf107fe6668702790303c0090.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1ade7394336d1331d49f32fb095297b4.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-c4aa4479bd81f9267c1dc533e0d8ab44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-72720cc7ba1fbe0150d30ab230d5cb30.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-c4aa4479bd81f9267c1dc533e0d8ab44.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&amp;display=swap">
+<script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  }
+};
+</script>
+<script>
+// Add reading time calculation
+document.addEventListener('DOMContentLoaded', function() {
+  const article = document.querySelector('.page-columns');
+  if (article) {
+    const text = article.textContent;
+    const wordCount = text.trim().split(/\s+/).length;
+    const readingTime = Math.ceil(wordCount / 200);
+    const metadata = document.querySelector('.quarto-title-meta');
+    if (metadata && readingTime > 0) {
+      const timeDiv = document.createElement('div');
+      timeDiv.className = 'quarto-title-meta-heading';
+      timeDiv.innerHTML = '<div class="quarto-title-meta-heading">Reading Time</div><div class="quarto-title-meta-contents"><p class="article-reading-time">' + readingTime + ' min read</p></div>';
+      metadata.appendChild(timeDiv);
+    }
+  }
+  // Add GRR formula to navbar (centered)
+  const navbarContainer = document.querySelector('.navbar > .container-fluid');
+  if (navbarContainer) {
+    const grr = document.createElement('span');
+    grr.className = 'grr-formula';
+    grr.innerHTML = 'ch(f<sub>!</sub>ℱ) = f<sub>*</sub>(ch(ℱ) · td(T<sub>f</sub>))';
+    navbarContainer.appendChild(grr);
+  }
+});
+</script>
+<link rel="alternate" type="application/rss+xml" title="Ehsan's Blog" href="https://ehsanmkermani.com/posts.xml">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Ehsan’s Blog</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/ehsanmok"> <i class="bi bi-twitter" role="img" aria-label="X">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/ehsanmok"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/ehsanmkermani/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../posts.xml"> <i class="bi bi-rss" role="img" aria-label="RSS Feed">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#why-mark-points-on-two-curves" id="toc-why-mark-points-on-two-curves" class="nav-link active" data-scroll-target="#why-mark-points-on-two-curves">Why mark points on two curves?</a></li>
+  <li><a href="#collided-points-keep-a-memory" id="toc-collided-points-keep-a-memory" class="nav-link" data-scroll-target="#collided-points-keep-a-memory">Collided points keep a memory</a></li>
+  <li><a href="#five-boxes-instead-of-six" id="toc-five-boxes-instead-of-six" class="nav-link" data-scroll-target="#five-boxes-instead-of-six">Five boxes instead of six</a></li>
+  <li><a href="#where-the-corner-goes" id="toc-where-the-corner-goes" class="nav-link" data-scroll-target="#where-the-corner-goes">Where the corner goes</a></li>
+  <li><a href="#when-the-corner-stays" id="toc-when-the-corner-stays" class="nav-link" data-scroll-target="#when-the-corner-stays">When the corner stays</a></li>
+  <li><a href="#more-marks-and-young-diagrams" id="toc-more-marks-and-young-diagrams" class="nav-link" data-scroll-target="#more-marks-and-young-diagrams">More marks, and Young diagrams</a></li>
+  <li><a href="#more-axes" id="toc-more-axes" class="nav-link" data-scroll-target="#more-axes">More axes</a></li>
+  <li><a href="#the-three-theorems" id="toc-the-three-theorems" class="nav-link" data-scroll-target="#the-three-theorems">The three theorems</a></li>
+  <li><a href="#back-to-the-mckay-correspondence" id="toc-back-to-the-mckay-correspondence" class="nav-link" data-scroll-target="#back-to-the-mckay-correspondence">Back to the McKay correspondence</a></li>
+  <li><a href="#what-has-been-checked" id="toc-what-has-been-checked" class="nav-link" data-scroll-target="#what-has-been-checked">What has been checked</a></li>
+  <li><a href="#files" id="toc-files" class="nav-link" data-scroll-target="#files">Files</a></li>
+  <li><a href="#the-paper" id="toc-the-paper" class="nav-link" data-scroll-target="#the-paper">The paper</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">The Missing Corner: Going Back to My Thesis with Lean and AI</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Mathematics</div>
+    <div class="quarto-category">Algebraic Geometry</div>
+    <div class="quarto-category">Research</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    My 2013 thesis turned collided points into Young diagrams. A new paper marks some of those points, lets everything collide, and finds that a block of diagrams can go missing. The algebra is checked in Lean.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Ehsan M. Kermani </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">January 1, 2027</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<style>
+.fig { margin: 2rem 0; text-align: center; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+.fig p { margin: 0 auto; }
+.fig img { margin: 0 auto 0.8rem; width: 100%; }
+.fig.narrow img { max-width: 560px; }
+.fig.mid img { max-width: 760px; }
+body:not(.quarto-dark) .fig img.night, body.quarto-dark .fig img.day { display: none; }
+@media (max-width: 600px) { object.paper { display: none; } }
+</style>
+<p>In 2013 I wrote <a href="https://open.library.ubc.ca/soa/cIRcle/collections/ubctheses/24/items/1.0074268">a master’s thesis at UBC</a> about what the derived McKay correspondence does to clusters of points on a surface. For the most symmetric clusters, the answer is pure combinatorics: partitions go in, and colored skew partitions come out. (There’s <a href="../../posts/2013-09-09-hilbert-scheme-mckay-correspondence/index.html">an older post</a> about it.)</p>
+<p>Those symmetric clusters are isolated examples, though. A cluster can move, and its points can slide along curves, run into each other and separate again. The thesis didn’t say what happens then. The new paper, <a href="mckay_moduli_v7.pdf"><em>Cartier defects and Schubert blocks in incidence moduli and McKay geometry</em></a>, takes up one precise version of that question, and Young diagrams turn up again in the answer.</p>
+<p>The first versions came out of a few iterations with Astra. I then completed the paper with Claude Opus 5.6, which checked the earlier version, extended it from two axes to any number, and wrote the Lean proofs. The paper, the Lean project and the Macaulay2 scripts are all <a href="#files">at the end of this post</a>.</p>
+<section id="why-mark-points-on-two-curves" class="level2">
+<h2 class="anchored" data-anchor-id="why-mark-points-on-two-curves">Why mark points on two curves?</h2>
+<p>The McKay correspondence starts with the plane divided by a cyclic group, <span class="math inline">\(\mathbb{C}^2/\mu_r\)</span>. That quotient has a singular point at the origin. Resolving it replaces the point with a chain of curves, and where two neighboring curves cross, the surface looks like an ordinary plane with coordinates <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span>. The two curves are the two axes.</p>
+<p>So take a cluster of points <span class="math inline">\(Z\)</span> sitting at that crossing. The correspondence turns it into a module, and the basic numbers of that module depend on how <span class="math inline">\(Z\)</span> meets the two curves. That makes it natural to keep track of which points of <span class="math inline">\(Z\)</span> lie on each curve. Mark a few of them, then ask how much of the marking is left once everything has collided at the crossing.</p>
+</section>
+<section id="collided-points-keep-a-memory" class="level2">
+<h2 class="anchored" data-anchor-id="collided-points-keep-a-memory">Collided points keep a memory</h2>
+<p>Put two points on a line at <span class="math inline">\(0\)</span> and <span class="math inline">\(\varepsilon\)</span>. They are the solutions of <span class="math inline">\(x(x-\varepsilon)=0\)</span>. Let <span class="math inline">\(\varepsilon\)</span> go to zero and the equation becomes <span class="math inline">\(x^2=0\)</span>. As a set, that’s one point. As an equation it still has multiplicity two, and it can tell functions apart by their value <em>and</em> their first derivative at <span class="math inline">\(0\)</span>.</p>
+<p>A <em>scheme</em> is the object that keeps this extra information, and its <em>length</em> counts how much there is. In the plane, the equations</p>
+<p><span class="math display">\[u^3=0,\qquad v^2=0\]</span></p>
+<p>describe six points that have collided at the origin. The functions on this cluster are spanned by six monomials, which fit in a <span class="math inline">\(3\times2\)</span> rectangle:</p>
+<p><span class="math display">\[1,\;u,\;u^2,\;v,\;uv,\;u^2v.\]</span></p>
+<p>Now mark one point of the cluster on the <span class="math inline">\(u\)</span>-axis, at position <span class="math inline">\(x\)</span>, and one on the <span class="math inline">\(v\)</span>-axis, at position <span class="math inline">\(y\)</span>. Since the whole cluster sits at the origin, both marks have to be there too, and <span class="math inline">\(x=y=0\)</span> is the only solution. But the markings also form a scheme, and we can ask for its length.</p>
+</section>
+<section id="five-boxes-instead-of-six" class="level2">
+<h2 class="anchored" data-anchor-id="five-boxes-instead-of-six">Five boxes instead of six</h2>
+<p>Each axis on its own is easy. The cluster meets the <span class="math inline">\(u\)</span>-axis in <span class="math inline">\(u^3=0\)</span>, and a mark at <span class="math inline">\(x\)</span> has to satisfy <span class="math inline">\(x^3=0\)</span>. On the other axis, <span class="math inline">\(y^2=0\)</span>. If the axes knew nothing about each other, there would be <span class="math inline">\(3\times2=6\)</span> monomials in <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>.</p>
+<p>If we define the space of markings by letting the marks slide in from outside, as the paper does, the answer is</p>
+<p><span class="math display">\[\mathbb{C}[x,y]\,/\,(x^3,\;y^2,\;x^2y),\]</span></p>
+<p>which has length five. The corner <span class="math inline">\(x^2y\)</span> is gone.</p>
+<div class="fig mid">
+<p><img src="images/first-day.svg" class="day img-fluid" alt="Left: a 3 by 2 rectangle of boxes with the monomials 1, u, u squared, v, uv, u squared v. Right: the same rectangle for x and y, with the corner box x squared y crossed out."> <img src="images/first-night.svg" class="night img-fluid" alt="Left: a 3 by 2 rectangle of boxes with the monomials 1, u, u squared, v, uv, u squared v. Right: the same rectangle for x and y, with the corner box x squared y crossed out."></p>
+<p>On the left, the six monomials of the cluster. On the right, the five that survive for the marks.</p>
+</div>
+</section>
+<section id="where-the-corner-goes" class="level2">
+<h2 class="anchored" data-anchor-id="where-the-corner-goes">Where the corner goes</h2>
+<p>The two axes share one thing, which is the origin. A function on the plane has a single value there, no matter which axis you restrict it to, and that’s enough to kill the corner.</p>
+<p>To see it, let the cluster move a little. Its equations become <span class="math inline">\(\widetilde F_1=u^3+\cdots\)</span> and <span class="math inline">\(\widetilde F_2=v^2+\cdots\)</span>, where the dots are small corrections. Saying that the mark <span class="math inline">\(x\)</span> lies on the cluster means that <span class="math inline">\(u-x\)</span> divides both equations along the <span class="math inline">\(u\)</span>-axis, and the same goes for <span class="math inline">\(v-y\)</span> along the <span class="math inline">\(v\)</span>-axis:</p>
+<p><span class="math display">\[\widetilde F_j(u,0)=(u-x)\,A_j(u),\qquad \widetilde F_j(0,v)=(v-y)\,B_j(v).\]</span></p>
+<p>Write <span class="math inline">\(a_j=A_j(0)\)</span> and <span class="math inline">\(b_j=B_j(0)\)</span>. At the origin both lines compute the same number <span class="math inline">\(\widetilde F_j(0,0)\)</span>, so</p>
+<p><span class="math display">\[x\,a_j=y\,b_j\qquad\text{for } j=1,2.\]</span></p>
+<p>While the marks are away from the origin, we can divide. Both ratios <span class="math inline">\(a_1/b_1\)</span> and <span class="math inline">\(a_2/b_2\)</span> equal <span class="math inline">\(y/x\)</span>, so they equal each other:</p>
+<p><span class="math display">\[a_1b_2-a_2b_1=0.\]</span></p>
+<p>This equation doesn’t mention <span class="math inline">\(x\)</span> or <span class="math inline">\(y\)</span>, so it stays true in the limit, even when <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> reach zero and the ratio <span class="math inline">\(y/x\)</span> stops making sense.</p>
+<p>Now go back to the original cluster. From <span class="math inline">\(u^3=(u-x)(u^2+xu+x^2)+x^3\)</span> and <span class="math inline">\(x^3=0\)</span> we get <span class="math inline">\(a_1=x^2\)</span>. In the same way, <span class="math inline">\(b_2=y\)</span>. The equation <span class="math inline">\(u^3\)</span> vanishes on the <span class="math inline">\(v\)</span>-axis and <span class="math inline">\(v^2\)</span> vanishes on the <span class="math inline">\(u\)</span>-axis, so <span class="math inline">\(b_1=a_2=0\)</span>. The determinant becomes</p>
+<p><span class="math display">\[x^2\cdot y-0\cdot0=x^2y=0.\]</span></p>
+<p>The order of the steps matters. If you freeze the cluster first and only then ask for marks, you find <span class="math inline">\(x^3=y^2=0\)</span> and never see the third equation.</p>
+</section>
+<section id="when-the-corner-stays" class="level2">
+<h2 class="anchored" data-anchor-id="when-the-corner-stays">When the corner stays</h2>
+<p>Try a different cluster, <span class="math inline">\(u^3+v^2=0\)</span> and <span class="math inline">\(uv=0\)</span>. It meets the axes in the same lengths, three and two. This time the second equation vanishes on both axes, so <span class="math inline">\(a_2=b_2=0\)</span>, the determinant is zero for free, and <span class="math inline">\(x^2y\)</span> survives.</p>
+<p>What separates the two clusters is how many equations it takes to cut them out on the cross <span class="math inline">\(uv=0\)</span> formed by the axes. The second cluster needs one, <span class="math inline">\(u^3+v^2\)</span>. In that case its intersection with the cross is called a <em>Cartier divisor</em>. The first needs both <span class="math inline">\(u^3\)</span> and <span class="math inline">\(v^2\)</span>.</p>
+<p>You can also read this off from lengths. On the cross, the first cluster has the basis <span class="math inline">\(1,u,u^2,v\)</span> and length <span class="math inline">\(4\)</span>. The second has length <span class="math inline">\(5=3+2\)</span>. The difference</p>
+<p><span class="math display">\[\epsilon=c_1+c_2-\operatorname{length}(Z\cap\{uv=0\}),\]</span></p>
+<p>where <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> are the lengths on the two axes, is <span class="math inline">\(1\)</span> for the first cluster and <span class="math inline">\(0\)</span> for the second. I call it the Cartier defect. For two axes it’s always <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, and it decides whether the corner is there.</p>
+<p>The shape of the picture has a meaning too. The full rectangle has one outer corner, and the five-box shape has two, <span class="math inline">\(x^2\)</span> and <span class="math inline">\(xy\)</span>. Rings with a single outer corner in this sense are called <em>Gorenstein</em>. They have a built-in duality that matches each box with a partner, and the five-box shape has lost it.</p>
+</section>
+<section id="more-marks-and-young-diagrams" class="level2">
+<h2 class="anchored" data-anchor-id="more-marks-and-young-diagrams">More marks, and Young diagrams</h2>
+<p>Put <span class="math inline">\(p\)</span> marks on an axis where the cluster has length <span class="math inline">\(c\)</span>. The marks are the roots of a polynomial <span class="math inline">\(P\)</span> of degree <span class="math inline">\(p\)</span>, and the condition on one axis is that <span class="math inline">\(P\)</span> divides <span class="math inline">\(u^c\)</span>.</p>
+<p>Before the collision this is a counting problem. A polynomial with <span class="math inline">\(c\)</span> distinct roots has <span class="math inline">\(\binom{c}{p}\)</span> factors of degree <span class="math inline">\(p\)</span>, one for each choice of <span class="math inline">\(p\)</span> roots. After the collision there’s only one factor left, <span class="math inline">\(u^p\)</span>, but the scheme of factors still has length <span class="math inline">\(\binom{c}{p}\)</span>. Its natural basis is indexed by the Young diagrams that fit in a <span class="math inline">\(p\times(c-p)\)</span> rectangle. It is the same ring as the cohomology of a Grassmannian, and the basis is the Schubert basis.</p>
+<p>The argument about the origin still works. The number <span class="math inline">\(a_1=x^2\)</span> is replaced by the constant term of <span class="math inline">\(u^c/P\)</span>, which is the class <span class="math inline">\(h_w\)</span> of a single full row of <span class="math inline">\(w=c-p\)</span> boxes. Multiplying by <span class="math inline">\(h_w\)</span> has a simple effect on a diagram: it adds one box to each of the <span class="math inline">\(w\)</span> columns, if there’s room.</p>
+<div class="fig mid">
+<p><img src="images/pieri-day.svg" class="day img-fluid" alt="The diagram (2,1,0) in a rectangle with 3 rows and 4 columns. Multiplying by h4 adds one box to each column and gives (4,2,1)."> <img src="images/pieri-night.svg" class="night img-fluid" alt="The diagram (2,1,0) in a rectangle with 3 rows and 4 columns. Multiplying by h4 adds one box to each column and gives (4,2,1)."></p>
+<p>Multiplying by the full-row class <span class="math inline">\(h_4\)</span> adds one box (orange) to each column. Rows are drawn from the bottom up, so the first row ends up full.</p>
+</div>
+<p>Everything you can reach this way has a full first row, and every diagram with a full first row is reached. So the relation <span class="math inline">\(x^2y=0\)</span> becomes <span class="math inline">\(h_w\,h'_{w'}=0\)</span>, with one factor for each axis, and the missing corner becomes a missing block:</p>
+<blockquote class="blockquote">
+<p>When the defect is <span class="math inline">\(1\)</span>, the pairs of diagrams that both have a full first row disappear.</p>
+</blockquote>
+<p>Here is an example with two marks on each axis. For a parameter <span class="math inline">\(t\)</span>, take</p>
+<p><span class="math display">\[u^4+v^4=0,\qquad u^2v^2+t\,v^4=0.\]</span></p>
+<p>Each axis contributes the six diagrams in a <span class="math inline">\(2\times2\)</span> square, so there are <span class="math inline">\(36\)</span> pairs. Three of the six have a full first row, which puts <span class="math inline">\(3\times3=9\)</span> pairs at risk. At <span class="math inline">\(t=0\)</span> the second equation vanishes on both axes and all <span class="math inline">\(36\)</span> pairs survive. For any small <span class="math inline">\(t\neq0\)</span> the nine go and <span class="math inline">\(27\)</span> are left. The cluster itself has length <span class="math inline">\(16\)</span> the whole time.</p>
+<div class="fig">
+<p><img src="images/block-day.svg" class="day img-fluid" alt="A 6 by 6 grid of pairs of Young diagrams. The 3 by 3 block in the upper right, where both diagrams have a full first row, is orange and marked with crosses."> <img src="images/block-night.svg" class="night img-fluid" alt="A 6 by 6 grid of pairs of Young diagrams. The 3 by 3 block in the upper right, where both diagrams have a full first row, is orange and marked with crosses."></p>
+<p>Each square is a pair of diagrams. The orange block is there at <span class="math inline">\(t=0\)</span> and vanishes for <span class="math inline">\(t\neq0\)</span>. The blue outlines are the two outer corners that are left.</p>
+</div>
+</section>
+<section id="more-axes" class="level2">
+<h2 class="anchored" data-anchor-id="more-axes">More axes</h2>
+<p>The paper works in <span class="math inline">\(d\)</span>-dimensional space with <span class="math inline">\(n\)</span> coordinate axes, for any <span class="math inline">\(2\le n\le d\)</span> and any cluster at the origin cut out by <span class="math inline">\(d\)</span> equations. Each axis gets at least one mark, and fewer marks than the cluster’s length there. Record how the equations start on each axis:</p>
+<p><span class="math display">\[F_j|_{D_i}=a_{ji}\,x_i^{c_i}+\cdots.\]</span></p>
+<p>The numbers <span class="math inline">\(a_{ji}\)</span> form a matrix with one column per axis. Each pair of axes gives one relation of the kind we just saw, and its coefficients are the <span class="math inline">\(2\times2\)</span> minors of the two columns. If the columns are proportional, the minors vanish and the two axes don’t get in each other’s way.</p>
+<p>Proportional columns sort the axes into groups, which the paper calls blocks. A tuple of Young diagrams survives when all the axes with a full first row belong to the same group.</p>
+<p>The smallest interesting case is in three-dimensional space, with one mark per axis and the cluster</p>
+<p><span class="math display">\[x^2+y^2+z^2=0,\qquad t\,y^2+xz+yz=0,\qquad s\,z^2+xy=0,\]</span></p>
+<p><span class="math display">\[\begin{pmatrix}a_{ji}\end{pmatrix}=\begin{pmatrix}1&amp;1&amp;1\\0&amp;t&amp;0\\0&amp;0&amp;s\end{pmatrix}.\]</span></p>
+<p>There are eight possible monomials, the corners of a cube. When <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> are both nonzero, no two columns are proportional and four survive. On the line <span class="math inline">\(t=0\)</span> the first two axes join up and there are five, and on the line <span class="math inline">\(s=0\)</span> the first and third do, again giving five. At <span class="math inline">\(s=t=0\)</span> all three columns agree and all eight come back at once.</p>
+<div class="fig">
+<p><img src="images/cube-day.svg" class="day img-fluid" alt="Four cubes with colored vertices. The number of surviving vertices is 4 for st nonzero, 5 for t=0, 5 for s=0, and 8 for s=t=0."> <img src="images/cube-night.svg" class="night img-fluid" alt="Four cubes with colored vertices. The number of surviving vertices is 4 for st nonzero, 5 for t=0, 5 for s=0, and 8 for s=t=0."></p>
+<p>Teal corners always survive. Orange ones survive because their axes are in the same group, and hollow ones vanish.</p>
+</div>
+</section>
+<section id="the-three-theorems" class="level2">
+<h2 class="anchored" data-anchor-id="the-three-theorems">The three theorems</h2>
+<p><strong>Theorem A</strong> describes the whole space of marked clusters near a given one, after normalization. Normalizing is a mild way to repair a space: it separates branches that run into each other and smooths out some of the singularities. The result is an explicit toric variety <span class="math inline">\(X_{d,n}\)</span> times an affine space,</p>
+<p><span class="math display">\[X_{d,n}\times\mathbb{A}^s .\]</span></p>
+<p>For two axes, <span class="math inline">\(X_{d,2}\)</span> is the cone over <span class="math inline">\(\mathbb{P}^d\times\mathbb{P}^1\)</span>. The equations of this cone are the relation <span class="math inline">\(a_1b_2-a_2b_1=0\)</span> from before, together with <span class="math inline">\(x\,a_j=y\,b_j\)</span>.</p>
+<p><strong>Theorem B</strong> handles families. Let the cluster vary over a base with coordinate ring <span class="math inline">\(B\)</span>, keeping its intersection with each axis fixed. For two axes, let <span class="math inline">\(J\subseteq B\)</span> be the ideal generated by the <span class="math inline">\(2\times2\)</span> minors. Then the functions on the space of markings split, as a <span class="math inline">\(B\)</span>-module, into</p>
+<p><span class="math display">\[B^{\,N-K}\;\oplus\;(B/J)^{K},\]</span></p>
+<p><span class="math display">\[N=\binom{c_1}{p_1}\binom{c_2}{p_2},\qquad K=\binom{c_1-1}{p_1-1}\binom{c_2-1}{p_2-1}.\]</span></p>
+<p>There are <span class="math inline">\(N\)</span> pairs of diagrams in total, and <span class="math inline">\(K\)</span> of them have two full first rows. In the example with the parameter <span class="math inline">\(t\)</span>, this is <span class="math inline">\(B^{27}\oplus(B/(t))^9\)</span>.</p>
+<div class="fig">
+<p><img src="images/mechanism-day.svg" class="day img-fluid" alt="A rectangle of all pairs of partitions. The upper right block, pairs with two full first rows, has coefficients in B/J. The rest has coefficients in B."> <img src="images/mechanism-night.svg" class="night img-fluid" alt="A rectangle of all pairs of partitions. The upper right block, pairs with two full first rows, has coefficients in B/J. The rest has coefficients in B."></p>
+<p>The same picture for any number of marks on two axes. Only the orange block notices the cluster moving.</p>
+</div>
+<p><strong>Theorem C</strong> is about a single cluster with any number of axes. It gives the length of the space of markings and the number of its outer corners, which is the number of groups of axes. It follows that the space is Gorenstein exactly when the cluster meets the axes in a Cartier divisor.</p>
+</section>
+<section id="back-to-the-mckay-correspondence" class="level2">
+<h2 class="anchored" data-anchor-id="back-to-the-mckay-correspondence">Back to the McKay correspondence</h2>
+<p>On a surface, the defect can be seen from the McKay side as well. Let <span class="math inline">\(A\)</span> be the ring of functions on the cluster. Its transform is a module <span class="math inline">\(\mathsf M\)</span> over a polynomial ring in two variables. Let <span class="math inline">\(\beta_0\)</span> be the number of generators that <span class="math inline">\(\mathsf M\)</span> needs, <span class="math inline">\(\beta_1\)</span> the number of relations between them, and <span class="math inline">\(\beta_2\)</span> the number of relations between the relations. The paper computes</p>
+<p><span class="math display">\[\beta_0=\dim A/(uv),\qquad \beta_2=\dim A/(u)+\dim A/(v),\]</span></p>
+<p>and therefore <span class="math inline">\(\epsilon=\beta_2-\beta_0\)</span>.</p>
+<p>For <span class="math inline">\(u^3=v^2=0\)</span> these are <span class="math inline">\(\beta_0=4\)</span> and <span class="math inline">\(\beta_2=5\)</span>. The <span class="math inline">\(4\)</span> counts the boxes along the bottom row and left column of the rectangle. The <span class="math inline">\(5\)</span> counts the row and the column separately, so the box at the origin is counted twice. That double count is the same defect of <span class="math inline">\(1\)</span> that removes the corner <span class="math inline">\(x^2y\)</span>.</p>
+</section>
+<section id="what-has-been-checked" class="level2">
+<h2 class="anchored" data-anchor-id="what-has-been-checked">What has been checked</h2>
+<p>AI did a large part of the mathematics here, including derivations and proofs, so it’s fair to ask how much of it has been verified.</p>
+<p>The algebra behind all three theorems is proved in Lean 4, with no <code>sorry</code> and no axioms beyond Lean’s three standard ones. That covers the Schubert basis, the closure and its normality, the splitting in Theorem B, the lengths and outer corners in Theorem C, and the McKay ranks.</p>
+<p>Lean doesn’t cover the step from this algebra to the actual Hilbert scheme, the space that parametrizes clusters. That step uses deformation theory, and Lean’s mathematics library doesn’t have Hilbert schemes yet. A density statement that relies on Bertini’s theorem and some smaller items are also outside Lean. The paper gives a proof or a reference for each of these, and Section 10 has the full list.</p>
+<p>Separately, Macaulay2 and Python scripts test particular cases. One of them starts from the definition of the marked space, without using the final formula, and checks 23 cases with two axes.</p>
+<p>The paper hasn’t been peer reviewed. I haven’t found the result in the literature, but the search only covered the open web and arXiv, and no specialist has confirmed that it’s new. The closest work I know of is by <a href="https://arxiv.org/abs/2511.03454">Ríos Ortiz and Sendra Arranz</a>, who study clusters that lie entirely on the axes. If you know an earlier reference or find a mistake, please leave a comment below.</p>
+</section>
+<section id="files" class="level2">
+<h2 class="anchored" data-anchor-id="files">Files</h2>
+<ul>
+<li><a href="mckay_moduli_v7.pdf">Paper (PDF)</a> and its <a href="mckay_moduli_v7.tex">LaTeX source</a></li>
+<li><a href="mckay-lean-v7.zip">Lean project (zip)</a>, for Lean 4.37.0 and mathlib v4.37.0</li>
+<li><a href="mckay-macaulay2-v7.zip">Macaulay2 and Python checks (zip)</a>, with saved logs</li>
+<li><a href="https://open.library.ubc.ca/soa/cIRcle/collections/ubctheses/24/items/1.0074268">My 2013 thesis</a> at the UBC Library</li>
+</ul>
+<p>To check the Lean proofs, unzip the project and run these in its folder:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> exe cache get         <span class="co"># download compiled mathlib</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> build                 <span class="co"># check every proof</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> env lean Audit.lean   <span class="co"># list the axioms each theorem uses</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For the computer algebra checks, install Macaulay2 1.22 and Python 3, then run <code>python3 run_all.py</code>. It takes about half a minute.</p>
+</section>
+<section id="the-paper" class="level2">
+<h2 class="anchored" data-anchor-id="the-paper">The paper</h2>
+<object class="paper" data="mckay_moduli_v7.pdf" type="application/pdf" width="100%" height="700" style="border: 1px solid var(--rule); margin: 1rem 0;">
+  <p>Your browser can't show PDFs inline.</p>
+</object>
+<p><a href="mckay_moduli_v7.pdf">Download the paper (PDF)</a></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ehsanmkermani\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<script src="https://utteranc.es/client.js" repo="ehsanmok/blog-comments" issue-term="pathname" theme="github-light" crossorigin="anonymous" async="">
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2025 Ehsan M. Kermani</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script defer="" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;74d34e6eaab14eba97bceb9fc55a8536&quot;}"></script>
+
+
+
+
+</body></html>

@@ -1,0 +1,807 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage{longtable}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Cartier defects and Schubert blocks in incidence moduli and McKay geometry},pdfauthor={Ehsan M. Kermani},pdfsubject={Revision 7: several branches, and a Lean verification}}
+\setlength{\emergencystretch}{3em}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\Fitt}{Fitt}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\length}{length}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\Inc}{Inc}
+\DeclareMathOperator{\Soc}{Soc}
+\DeclareMathOperator{\Cl}{Cl}
+\newcommand{\aaa}{\mathsf a}
+\newcommand{\lam}{\boldsymbol\lambda}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\kk}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\renewcommand{\AA}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\cone}{\operatorname{Cone}}
+\newcommand{\calF}{\mathcal F}
+\numberwithin{equation}{section}
+\title{Cartier defects and Schubert blocks\\in incidence moduli and McKay geometry}
+\author{Ehsan M. Kermani\thanks{This research was conducted independently, outside the scope of my employment.}}
+\date{\small Revision 7, 1 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study finite subschemes of affine space that carry marked points on several coordinate axes meeting at the origin. Near a punctual complete intersection \(Z_0\) we determine the normalization of the closure of the marked locus, for every ambient dimension \(d\), every number \(2\le n\le d\) of axes, and all marking numbers \(p_i\) smaller than the contact length \(c_i\) of \(Z_0\) with the \(i\)-th axis. The normalization is an explicit affine toric variety times a smooth factor; for \(n=2\) it is the cone over \(\PP^d\times\PP^1\). Its fibre over a family of sources is a tensor product of Grassmannian cohomology rings modulo one relation for each pair of axes. The coefficients of these relations are the \(2\times2\) minors of the matrix of leading coefficients of the source. As a module, the fibre is a direct sum indexed by tuples of Young diagrams, and only the diagrams with a full first row see the minors. This gives all Fitting ideals, the length, the socle, and the Gorenstein locus. For two axes the relation is governed by whether the source meets the node in a Cartier divisor, and on a surface the same defect is a difference of cyclic McKay resolution ranks. The algebraic core of every theorem has been verified in Lean 4, and we state precisely which steps are not formalized.
+\end{abstract}
+
+\section{Introduction}
+\paragraph{The question.}
+Take a finite subscheme \(Z\) of a smooth variety and a few curves through a point. Remember some of the points of \(Z\) that lie on each curve, and then forget them again. Away from collisions this is a choice of finite subsets. When everything collides at the crossing point of the curves, the set of choices shrinks to one point, but the \emph{scheme} of choices does not: it keeps infinitesimal structure. We ask what that structure is, and how it changes when \(Z\) moves.
+
+The question comes from the cyclic derived McKay correspondence. There, partitions describe the transform of a finite subscheme on a chart of the resolution of \(\AA^2/\mu_n\), and the two exceptional curves of the chart are the two axes \cite{Kermani}.
+
+\paragraph{A first picture.}
+Let \(Z\subset\AA^2\) have ideal \((u^3,v^2)\). It has length six; the six monomials are on the left of Figure~\ref{fig:first}. Mark one point on each axis and let both marks approach the origin. The fibre of the normalized marking space over \(Z\) turns out to be
+\[
+ \Spec\kk[x,y]/(x^3,y^2,x^2y).
+\]
+Here \(x\) and \(y\) are the positions of the two marks. Without interaction between the axes the answer would be \(\kk[x,y]/(x^3,y^2)\), of length six. One corner is missing. It is missing because \((u^3,v^2)\) does not meet the node \(uv=0\) in a Cartier divisor; for \((u^3+v^2,uv)\), which does, the corner is present.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.8,every node/.style={font=\small}]
+\foreach \a/\b/\lab in {0/0/1,1/0/u,2/0/u^2,0/1/v,1/1/uv,2/1/u^2v}{
+ \filldraw[fill=blue!9,draw=blue!60!black] (\a,\b) rectangle +(1,1);
+ \node at (\a+.5,\b+.5) {$\lab$};}
+\node[align=center] at (1.5,2.6) {Source: \((u^3,v^2)\)\\six monomial classes};
+\draw[-{Stealth},thick] (.5,-.3)--(1.5,-.3) node[midway,below] {$\times u$};
+\draw[-{Stealth},thick,gray] (3.55,1)--(5.15,1);
+\begin{scope}[xshift=5.6cm]
+\foreach \a/\b/\lab in {0/0/1,1/0/x,2/0/x^2,0/1/y,1/1/xy}{
+ \filldraw[fill=teal!9,draw=teal!65!black] (\a,\b) rectangle +(1,1);
+ \node at (\a+.5,\b+.5) {$\lab$};}
+\draw[dashed,gray] (2,1) rectangle +(1,1);
+\draw[red!65!black,thick] (2.2,1.2)--(2.8,1.8) (2.2,1.8)--(2.8,1.2);
+\node[align=center] at (1.5,2.6) {Marked normalization fibre\\five infinitesimal classes};
+\end{scope}
+\end{tikzpicture}
+\caption{The source and the incidence fibre are different finite schemes. The deleted corner is the smallest case of the relation that removes a block of partition pairs in general.}\label{fig:first}
+\end{figure}
+
+With more marks, monomials become Young diagrams and the corner becomes a block: the pairs of diagrams that both have a full first row. With more axes there is one such relation for every pair of axes.
+
+\paragraph{Results.}
+Section~\ref{sec:main} states three theorems.
+\begin{itemize}
+\item \textbf{Theorem~\ref{thm:A}} describes the normalization near a punctual complete intersection. It is a toric variety times an affine space.
+\item \textbf{Theorem~\ref{thm:B}} computes the fibre over any family of sources with constant branch ideals, over a possibly nonreduced base, together with all its Fitting ideals.
+\item \textbf{Theorem~\ref{thm:C}} specializes to one source: length, socle, and the Cartier and Gorenstein conditions.
+\end{itemize}
+Corollary~\ref{cor:two} spells out the case of two axes.
+
+\paragraph{How the proof works.}
+There are three steps, and their order matters. First, containing a marked scheme means divisibility by a monic polynomial, and we solve these divisibility equations in the universal deformation of the source. The axes interact only because the restrictions of one function to all axes have the \emph{same} constant term. Second, we take the closure of the locus where the marks are away from the origin. This adds the \(2\times2\) minors. Third, and only then, we fix the source. Fixing the source first would lose the minors, and with them the missing corner.
+
+\paragraph{What is new in this revision.}
+Earlier versions treated two axes. The extension to \(n\) axes, the toric description, the socle count, and the formal verification are new here. A hypothesis of earlier versions, that the powers \(1,u,\dots,u^p,v,\dots,v^q\) be independent modulo the source, has been removed, since it always holds (Lemma~\ref{lem:arms}). Theorem~\ref{thm:B} now proves, rather than assumes, that a family of sources maps into the marked closure, also when the base is nonreduced.
+
+\paragraph{Formal verification.}
+The algebra behind every theorem is proved in Lean~4 on top of mathlib, without \lean{sorry} and without added axioms. What is not formalized is the geometric dictionary: the deformation theory of the Hilbert scheme, passage to completions, and a density statement. Section~\ref{sec:lean} lists both sides.
+
+\section{Setup and main theorems}\label{sec:main}
+\subsection{Sources and marks}
+We work over \(\kk\). Fix \(d\ge2\) and \(2\le n\le d\). Let \(D_i\subset\AA^d\) be the \(x_i\)-axis, for \(1\le i\le n\), and \(D=D_1\cup\dots\cup D_n\). For \(n=2\) this is a node. A regular function on \(D\) is a tuple of polynomials \((f_i(x_i))_i\) with equal constant terms.
+
+The \emph{source} is a complete intersection \(Z_0\subset\AA^d\) of length \(m\) supported at the origin, with ideal generated near the origin by \(F_1,\dots,F_d\). Its \emph{contact lengths} are
+\[
+ c_i=\length(Z_0\cap D_i),\qquad\text{so that}\qquad (F_1|_{D_i},\dots,F_d|_{D_i})=(x_i^{c_i}).
+\]
+The \emph{leading matrix} \(\aaa=(a_{ji})\), with \(d\) rows and \(n\) columns, is defined by
+\begin{equation}\label{eq:jet}
+ F_j|_{D_i}=a_{ji}x_i^{c_i}+(\text{higher order}).
+\end{equation}
+Every column of \(\aaa\) is nonzero. Changing the generators multiplies \(\aaa\) on the left by an invertible matrix.
+
+We mark \(p_i\) points on \(D_i\) and assume throughout
+\begin{equation}\label{eq:arms}
+ 1\le p_i<c_i\qquad(1\le i\le n),\qquad w_i:=c_i-p_i .
+\end{equation}
+The marks on \(D_i\) are recorded by the monic polynomial whose roots they are,
+\begin{equation}\label{eq:P}
+ P_i(x_i)=x_i^{p_i}-e_{i1}x_i^{p_i-1}+\dots+(-1)^{p_i}e_{ip_i}.
+\end{equation}
+
+\begin{definition}\label{def:N}
+The \emph{incidence scheme} \(\Inc\) parametrizes tuples \((Z;P_1,\dots,P_n)\) where \(Z\subset\AA^d\) is finite of length \(m\) and \(V(P_i)\subset D_i\) is contained in \(Z\) as a scheme. Let \(\mathcal N\) be the scheme-theoretic closure in \(\Inc\) of the open subscheme where all constant terms \(P_i(0)\) are invertible, and let \(M\) be the scheme-theoretic image of \(\mathcal N\) in \(\Hilb^m(\AA^d)\). The forgetful map is \(\nu:\mathcal N\to M\).
+\end{definition}
+
+The closure matters: over the origin \(\Inc\) has further components. Near \(Z_0\), the space \(\mathcal N\) is also the closure of the configurations of \(m\) distinct points with exactly \(p_i\) of them on \(D_i\setminus0\) and no others on \(D\); this is Proposition~\ref{prop:dense}. So \(M\) is the closure used in the introduction.
+
+\subsection{The algebra of one axis}
+For one axis put
+\begin{equation}\label{eq:grass}
+ R_i=\kk[e_{i1},\dots,e_{ip_i}]/(h_{i,w_i+1},\dots,h_{i,c_i}),\qquad
+ \sum_{k\ge0}h_{ik}\tau^k=\Bigl(\sum_{k=0}^{p_i}(-1)^ke_{ik}\tau^k\Bigr)^{-1}.
+\end{equation}
+This ring represents monic factors of degree \(p_i\) of \(x_i^{c_i}\), and it is isomorphic to \(H^{2*}(\Gr(p_i,c_i),\kk)\). It has the Schubert basis \(s_\lambda\), where \(\lambda\) runs over Young diagrams in a \(p_i\times w_i\) rectangle. We say that \(\lambda\) has a \emph{full first row} if \(\lambda_1=w_i\). Put
+\[
+ T=R_1\otimes\dots\otimes R_n,\qquad \theta_i=h_{i,w_i}\in T .
+\]
+A basis of \(T\) is given by \(s_{\lam}=s_{\lambda^1}\otimes\dots\otimes s_{\lambda^n}\) for tuples \(\lam=(\lambda^1,\dots,\lambda^n)\). Let
+\[
+ \Phi(\lam)=\{i:\lambda^i\text{ has a full first row}\}\subseteq\{1,\dots,n\}.
+\]
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.16\textwidth}>{\raggedright\arraybackslash}p{.76\textwidth}}
+\toprule
+Symbol & Meaning\\
+\midrule
+\(d,\ n,\ m\) & ambient dimension, number of axes, length of the source\\
+\(c_i,\ p_i,\ w_i\) & contact length with \(D_i\), number of marks on \(D_i\), and \(c_i-p_i\)\\
+\(\aaa=(a_{ji})\) & leading matrix; \(j\) indexes generators, \(i\) axes\\
+\(\theta_i=h_{i,w_i}\) & Schubert class of a single full row on the \(i\)-th axis\\
+\(\lam,\ \Phi(\lam)\) & tuple of diagrams, and the set of axes where the first row is full\\
+\(J_\Phi\) & ideal of \(2\times2\) minors of the columns of \(\aaa\) in \(\Phi\)\\
+\(N,\ K\) & for two axes: number of pairs, and of pairs with two full first rows\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The theorems}
+Let \(Q_{d,n}\subset\mathbb Z^{d+n}\) be the monoid generated by \(y_i\) and \(z_j-y_i\) for \(1\le i\le n\), \(1\le j\le d\), where \(y_1,\dots,y_n,z_1,\dots,z_d\) is the standard basis. Write \(X_{d,n}=\Spec\kk[Q_{d,n}]\), an affine toric variety of dimension \(d+n\).
+
+\begin{maintheorem}[The normalization]\label{thm:A}
+Assume \eqref{eq:arms}. There is exactly one point \(y_0\) of \(\mathcal N\) over \(Z_0\). Near it, \(\mathcal N\) is normal and integral of dimension \(dm-(d-1)\sum_ip_i\), and \(\nu\) is the normalization of \(M\) near \(Z_0\). The completed local ring of \(\mathcal N\) at \(y_0\) is that of
+\begin{equation}\label{eq:cone}
+ X_{d,n}\times\AA^s\ \text{ at the torus-fixed point},\qquad
+ s=dm-(d-1)\sum_ip_i-d-n\ \ge0 .
+\end{equation}
+The variety \(X_{d,n}\) is normal. It has \(d+2^n-1\) torus-invariant prime divisors, and its class group is \(\mathbb Z^{\,2^n-n-1}\).
+\end{maintheorem}
+
+For \(n=2\), \(X_{d,2}\) is the affine cone over \(\PP^d\times\PP^1\) in its Segre embedding.
+
+For the relative statement let \(S=\Spec B\) be of finite type over \(\kk\), and let \(Z\subset\AA^d_S\) be a finite flat family of complete intersections supported at the origin, with generators \(F_1,\dots,F_d\) over \(B\). Assume that the scheme-theoretic branch ideals are constant:
+\begin{equation}\label{eq:relhyp}
+ (F_1|_{D_i},\dots,F_d|_{D_i})=(x_i^{c_i})\quad\text{over }B,\qquad 1\le i\le n .
+\end{equation}
+(Over a nonreduced base this is stronger than constancy of \(c_i\) at every point.) Define \(a_{ji}\in B\) by \eqref{eq:jet}; the entries of each column generate the unit ideal. For \(\Phi\subseteq\{1,\dots,n\}\) put
+\begin{equation}\label{eq:J}
+ J_\Phi=\bigl(a_{ji}a_{kl}-a_{jl}a_{ki}\ :\ i,l\in\Phi,\ 1\le j,k\le d\bigr)\subseteq B .
+\end{equation}
+So \(J_\Phi=0\) if \(|\Phi|\le1\).
+
+\begin{maintheorem}[The relative fibre]\label{thm:B}
+Assume \eqref{eq:arms} and \eqref{eq:relhyp}. The map \(S\to\Hilb^m(\AA^d)\) factors through \(M\), and \(S\times_M\mathcal N=\Spec\calF_S\) with
+\begin{equation}\label{eq:relative}
+ \calF_S=\frac{B\otimes_\kk T}{\bigl(J_{\{i,l\}}\,\theta_i\theta_l\ :\ 1\le i<l\le n\bigr)} .
+\end{equation}
+The Schubert basis gives an isomorphism of \(B\)-modules
+\begin{equation}\label{eq:module}
+ \calF_S\cong\bigoplus_{\lam}B/J_{\Phi(\lam)} .
+\end{equation}
+If \(N=\prod_i\binom{c_i}{p_i}\) denotes the number of tuples \(\lam\), then for \(0\le t\le N\)
+\begin{equation}\label{eq:fitting}
+ \Fitt_{N-t}(\calF_S)=\sum_{|\Sigma|=t}\ \prod_{\lam\in\Sigma}J_{\Phi(\lam)},\qquad
+ \Fitt_{N-1}(\calF_S)=J_{\{1,\dots,n\}} .
+\end{equation}
+\end{maintheorem}
+
+The sum in \eqref{eq:module} is a sum of modules, not a product of rings; the ring is \eqref{eq:relative}. The first ideal in \eqref{eq:fitting} defines the locus where the fibre has length greater than \(N-t\), with a scheme structure. The second formula shows that the fibre algebra remembers the whole ideal of minors, and not just its zero set.
+
+Over a field, call two axes \emph{proportional} if their columns in \(\aaa\) are. This is an equivalence relation, because the columns are nonzero. Its classes are the \emph{blocks} of the source.
+
+\begin{maintheorem}[One source]\label{thm:C}
+Assume \eqref{eq:arms}, and let \(\calF\) be the fibre of \(\nu\) over \(Z_0\).
+\begin{enumerate}
+\item \(\length(Z_0\cap D)=1+\sum_ic_i-\rank\aaa\). The intersection \(Z_0\cap D\) is a Cartier divisor on \(D\) if and only if there is only one block.
+\item \(\calF\) has as basis the classes \(s_{\lam}\) for which \(\Phi(\lam)\) lies in a single block. Hence
+\begin{equation}\label{eq:length}
+ \length\calF=\sum_{\Phi}\ \prod_{i\in\Phi}\binom{c_i-1}{p_i-1}\prod_{i\notin\Phi}\binom{c_i-1}{p_i},
+\end{equation}
+the sum running over the subsets \(\Phi\) of blocks, with \(\Phi=\varnothing\) counted once.
+\item The socle of \(\calF\) has dimension equal to the number of blocks. The block \(\beta\) contributes the class of the tuple with the full rectangle \((w_i^{p_i})\) for \(i\in\beta\), and \(((w_i-1)^{p_i})\) for \(i\notin\beta\).
+\item \(\calF\) is Gorenstein if and only if \(Z_0\cap D\) is Cartier.
+\end{enumerate}
+\end{maintheorem}
+
+\begin{remark}
+For \(n\ge3\) the fibre sees less than the intersection length does. Three pairwise nonproportional columns may have rank two or three. The length of \(Z_0\cap D\) distinguishes the two cases; the fibre \(\calF\) does not.
+\end{remark}
+
+\subsection{Two axes}
+Let \(n=2\) and write \(\theta=\theta_1\theta_2\), \(J=J_{\{1,2\}}\) for the ideal of all \(2\times2\) minors, and \(\epsilon=\rank\aaa-1\in\{0,1\}\) over a field. Put
+\[
+ N=\binom{c_1}{p_1}\binom{c_2}{p_2},\qquad K=\binom{c_1-1}{p_1-1}\binom{c_2-1}{p_2-1}.
+\]
+
+\begin{corollary}\label{cor:two}
+For two axes,
+\[
+ \calF_S=\frac{B\otimes T}{J\theta}\ \cong\ B^{N-K}\oplus(B/J)^K,\qquad
+ \Fitt_{N-t}(\calF_S)=J^t\quad(0\le t\le K).
+\]
+Over a field, \(\calF=T/(\epsilon\theta)\) has length \(N-\epsilon K\), where
+\begin{equation}\label{eq:defect}
+ \epsilon=c_1+c_2-\length(Z_0\cap D),
+\end{equation}
+and \(\epsilon=0\) exactly when \(Z_0\cap D\) is a Cartier divisor on the node.
+\end{corollary}
+\begin{proof}
+\(J_{\Phi}\) is \(J\) for \(\Phi=\{1,2\}\) and zero otherwise. There are \(K\) pairs with two full first rows, because deleting a full first row leaves a diagram in a \((p_i-1)\times w_i\) rectangle. In \eqref{eq:fitting} only subsets \(\Sigma\) of these \(K\) pairs contribute. The rest is Theorem~\ref{thm:C}.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.9cm,y=.9cm,every node/.style={font=\small}]
+\filldraw[fill=teal!8,draw=teal!65!black,thick] (0,0) rectangle (7,3.8);
+\filldraw[fill=orange!25,draw=orange!75!black,thick] (4.3,2.15) rectangle (7,3.8);
+\draw[dashed,gray] (4.3,0)--(4.3,2.15) (0,2.15)--(4.3,2.15);
+\node[align=center] at (2.3,1.05) {Other Schubert pairs\\coefficients in $B$};
+\node[align=center,font=\footnotesize,text width=2.1cm] at (5.65,2.95) {Two full first rows\\coefficients in $B/J$};
+\draw[<->] (0,-.45)--(7,-.45) node[midway,below] {$\binom{c_1}{p_1}$ first-branch partitions};
+\draw[<->] (-.4,0)--(-.4,3.8) node[midway,left,rotate=90,anchor=south] {$\binom{c_2}{p_2}$ second-branch partitions};
+\node[align=left,text width=4.1cm,anchor=west] at (7.6,2.85)
+ {$K=\binom{c_1-1}{p_1-1}\binom{c_2-1}{p_2-1}$\\[3pt]classes in the orange block};
+\node[align=left,text width=4.1cm,anchor=west] at (7.6,.95)
+ {$J=0$: full block.\\$J=B$: zero block.\\In a family: coefficients in $B/J$.};
+\end{tikzpicture}
+\caption{The partition rule for two branches. Order each branch's Schubert basis so that full-first-row diagrams come last. Their product is one block in the basis-pair table. Geometry determines its coefficient module through $J$. The diagram is schematic.}\label{fig:mechanism}
+\end{figure}
+
+\section{One axis: factorizations and full first rows}\label{sec:factorization}
+This section works over an arbitrary commutative ring \(B\). We drop the index \(i\) and write \(p,w\), \(c=p+w\), \(R=R_i\) over \(B\), and \(P=x^p-e_1x^{p-1}+\cdots\).
+
+\begin{lemma}\label{lem:factor}
+Let \(P\) be a monic polynomial of degree \(p\) over a \(B\)-algebra, with coefficients as in \eqref{eq:P}. Then \(P\) divides \(x^{c}\) if and only if \(h_k(e)=0\) for all \(k>w\), and then
+\begin{equation}\label{eq:quot}
+ x^c=P\cdot(x^w+h_1x^{w-1}+\dots+h_w).
+\end{equation}
+Hence \(R\) represents monic factors of degree \(p\) of \(x^c\), and \(h_w\) is the constant term of \(x^c/P\).
+\end{lemma}
+\begin{proof}
+Put \(\tau=1/x\). If \(x^c=PG\), then \(G\) is monic of degree \(w\), and dividing by \(x^c\) gives \(1=(\sum(-1)^ke_k\tau^k)\cdot\tau^wG(1/\tau)\). The second factor is a polynomial of degree at most \(w\) in \(\tau\) and equals \(\sum h_k\tau^k\), so \(h_k=0\) for \(k>w\). Conversely, if these \(h_k\) vanish, then the same identity read backwards is \eqref{eq:quot}. Finally the recurrence \(h_k=\sum_{l=1}^p(-1)^{l-1}e_lh_{k-l}\) shows that \(h_{w+1}=\dots=h_{c}=0\) implies \(h_k=0\) for all \(k>w\).
+\end{proof}
+
+For a diagram \(\lambda\) with at most \(p\) rows let \(s_\lambda=\det(h_{\lambda_i-i+j})_{1\le i,j\le p}\).
+
+\begin{proposition}\label{prop:basis}
+\(R\) is a free \(B\)-module with basis \(s_\lambda\), \(\lambda\subseteq p\times w\).
+\end{proposition}
+This is classical \cite{LT,GS,Buch}. The formal proof builds dual functionals by alternating in the roots of \(P\), and works over every \(B\).
+
+\begin{lemma}[Full first rows]\label{lem:full-row}
+In \(R\),
+\[
+ h_w\,s_\lambda=
+ \begin{cases}
+ s_{(w,\lambda_1,\dots,\lambda_{p-1})}&\text{if }\lambda_p=0,\\
+ 0&\text{if }\lambda_p>0.
+ \end{cases}
+\]
+In particular the ideal \((h_w)\) has as basis the \(s_\lambda\) with a full first row. There are \(\binom{c-1}{p-1}\) of these, and \(\binom{c-1}{p}\) others.
+\end{lemma}
+\begin{proof}
+Expand the determinant of \(s_{(w,\lambda_1,\dots,\lambda_{p-1})}\) along its first row \((h_w,h_{w+1},\dots)=(h_w,0,\dots,0)\). If \(\lambda_p=0\), the remaining minor is the \((p-1)\)-row determinant of \((\lambda_1,\dots,\lambda_{p-1})\), which equals \(s_\lambda\). If \(\lambda_p>0\), the Pieri rule asks for a horizontal strip of \(w\) boxes inside the rectangle. Such a strip has a box in every column, but the first \(\lambda_p\) columns are already full. So the product is zero. (Equivalently, \(s_\lambda\) is then divisible by \(e_p\), and \(e_ph_w=0\) by the recurrence for \(h_{w+p}\).) The diagrams \((w,\lambda_1,\dots,\lambda_{p-1})\) are exactly those with a full first row, each obtained once by deleting that row.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.63,every node/.style={font=\small}]
+\draw[dashed,gray] (0,0) rectangle (4,3);
+\foreach \a/\b in {0/0,1/0,0/1}
+ \filldraw[fill=blue!14,draw=blue!60!black] (\a,\b) rectangle +(1,1);
+\node at (2,-.65) {\(\alpha=(2,1,0)\)};
+\draw[-{Stealth},thick] (4.8,1.5)--(7,1.5) node[midway,above]{\(\times h_4\)};
+\begin{scope}[xshift=8cm]
+\draw[dashed,gray] (0,0) rectangle (4,3);
+\foreach \a/\b in {0/0,1/0,0/1}
+ \filldraw[fill=blue!14,draw=blue!60!black] (\a,\b) rectangle +(1,1);
+\foreach \a/\b in {2/0,3/0,1/1,0/2}
+ \filldraw[fill=orange!30,draw=orange!75!black] (\a,\b) rectangle +(1,1);
+\node at (2,-.65) {\((4,2,1)\)};
+\end{scope}
+\end{tikzpicture}
+\caption{The combinatorial step of the proof. Multiplication by the full-row class adds one box in each column. The empty last row makes room for this unique horizontal strip. The same argument works for every rectangle.}\label{fig:pieri}
+\end{figure}
+
+\begin{lemma}\label{lem:onesocle}
+Over a field, an element of \(R\) killed by \(e_1,\dots,e_p\) is a multiple of the class of the full rectangle, \(s_{(w^p)}\).
+\end{lemma}
+\begin{proof}
+\(R\) is the cohomology of a Grassmannian, so Poincar\'e duality applies. An elementary argument, which is the one formalized, goes by induction on \(p\) with Lemma~\ref{lem:full-row}.
+\end{proof}
+
+\section{Proof of Theorem \ref*{thm:A}}\label{sec:proofA}
+\subsection{Powers on the axes are independent}
+\begin{lemma}\label{lem:arms}
+Let \(I\) be an ideal of \(\kk[x_1,\dots,x_d]\) whose restriction to \(D_i\) is contained in \((x_i^{c_i})\) for \(1\le i\le n\). Then the elements \(1\) and \(x_i^k\), \(1\le i\le n\), \(1\le k<c_i\), are linearly independent modulo \(I\).
+\end{lemma}
+\begin{proof}
+Suppose \(g=g_0+\sum_{i,k}g_{ik}x_i^k\in I\) with scalars \(g_0,g_{ik}\). Restricting to \(D_i\) gives \(g_0+\sum_kg_{ik}x_i^k\in(x_i^{c_i})\). This polynomial has degree less than \(c_i\), so it is zero.
+\end{proof}
+
+Earlier versions stated this for two axes as a hypothesis. It is automatic, since \(p_i<c_i\). It also shows \(m\ge1+\sum_ip_i\), which gives \(s\ge\sum_i(p_i-1)\ge0\) in \eqref{eq:cone}.
+
+\subsection{Coordinates near the source}
+We may take the generators \(F_j\) to be polynomials, since the ideal of \(Z_0\) contains a power of the maximal ideal. By Lemma~\ref{lem:arms} the algebra \(A_0=\OO_{Z_0}\) has a basis consisting of \(1\), the \(x_i^k\) with \(1\le k\le p_i\), and further polynomials \(b_\mu\) without constant term.
+
+\begin{lemma}\label{lem:coordinates}
+The family
+\begin{equation}\label{eq:family0}
+ \widetilde F_j=F_j+t_{j0}+\sum_{i=1}^n\sum_{k=1}^{p_i}t_{jik}x_i^k+\sum_\mu t'_{j\mu}b_\mu,\qquad 1\le j\le d,
+\end{equation}
+identifies the completion of \(\Hilb^m(\AA^d)\) at \(Z_0\) with \(\operatorname{Spf}\kk[[t_{j0},t_{jik},t'_{j\mu}]]\). There are \(dm\) parameters.
+\end{lemma}
+\begin{proof}
+Let \(I_0\) be the ideal of \(Z_0\). It is generated by a regular sequence, so \(I_0/I_0^2\) is free of rank \(d\) over \(A_0\), and the tangent space of the Hilbert scheme is \(\operatorname{Hom}(I_0/I_0^2,A_0)=A_0^{\oplus d}\), of dimension \(dm\). The Hilbert scheme is smooth at local complete intersections \cite[Theorem 5.2]{Haine}. Over \(\kk[[t,t']]\) the elements \eqref{eq:family0} generate an ideal with finite flat quotient, and the tangent map of the resulting morphism sends the coordinate vectors to the chosen basis of \(A_0^{\oplus d}\). A morphism of smooth formal germs that is an isomorphism on tangent spaces is an isomorphism.
+\end{proof}
+
+Let \(C=\kk[t'_{j\mu}]\). Restricting to the \(i\)-th axis,
+\begin{equation}\label{eq:restr}
+ \widetilde F_j|_{D_i}=t_{j0}+\sum_{k=1}^{p_i}t_{jik}x_i^k+G_{ji}(x_i),\qquad G_{ji}\in C[x_i],\quad G_{ji}(0)=0 .
+\end{equation}
+Two features will be used. The constant \(t_{j0}\) is \emph{the same for all axes}. And for each axis there is a free coefficient in front of \(x_i^k\) for \(1\le k\le p_i\). The polynomials \(G_{ji}\) may be arbitrary.
+
+\subsection{Solving the incidence equations}
+\begin{lemma}\label{lem:raw}
+Let \(C\) be any commutative ring and \(G_{ji}\in C[x_i]\) with \(G_{ji}(0)=0\). The functor of tuples \((t_{j0},t_{jik};P_1,\dots,P_n)\) such that \(P_i\) divides \eqref{eq:restr} for all \(i,j\) is represented by the \(C\)-algebra
+\begin{equation}\label{eq:raw}
+ \frac{C[e_{ik}\ (k<p_i)]\,[\,y_i,\ \alpha_{ji}\,]}{(\,y_i\alpha_{ji}-y_l\alpha_{jl}\,)},
+\end{equation}
+where \(y_i=P_i(0)\) and \(\alpha_{ji}\) is the constant term of the quotient \((\widetilde F_j|_{D_i})/P_i\).
+\end{lemma}
+\begin{proof}
+Divide by the monic polynomial \(P_i\): write \(G_{ji}=P_iH_{ji}+\rho_{ji}\) with \(\deg\rho_{ji}<p_i\). Then \(P_i\) divides \eqref{eq:restr} if and only if \(t_{j0}+\sum_kt_{jik}x_i^k+\rho_{ji}=\gamma P_i\) for a scalar \(\gamma\). The leading coefficient says \(\gamma=t_{jip_i}\), and \(\alpha_{ji}=\gamma+H_{ji}(0)\). Given \(P_i\) and \(\alpha_{ji}\), the coefficients of \(x_i,\dots,x_i^{p_i}\) determine all \(t_{jik}\) uniquely. The constant coefficient says, since \(G_{ji}(0)=0\),
+\[
+ t_{j0}=y_i\alpha_{ji}.
+\]
+This must hold for every \(i\) with the same \(t_{j0}\), which is the relation in \eqref{eq:raw}. There is no further condition.
+\end{proof}
+
+No completion is needed here. The lemma holds for points in every \(C\)-algebra.
+
+\subsection{The closure}
+\begin{proposition}\label{prop:closure}
+Let \(E\) be a commutative ring, and consider the \(E\)-algebra homomorphism
+\[
+ \pi:E[y_i,\alpha_{ji}]\to E[\mathbb Z^{d+n}],\qquad y_i\mapsto y_i,\quad \alpha_{ji}\mapsto z_jy_i^{-1}
+\]
+(Laurent monomials written multiplicatively). Then
+\begin{equation}\label{eq:saturation}
+ (y_i\alpha_{ji}-y_l\alpha_{jl}):\Bigl(\prod_iy_i\Bigr)^\infty
+ =\ker\pi
+ =(y_i\alpha_{ji}-y_l\alpha_{jl},\ \alpha_{ji}\alpha_{kl}-\alpha_{jl}\alpha_{ki}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Call the ideals \(\mathfrak s\), \(\ker\pi\), and \(\mathfrak q\). Clearly \(\mathfrak q\subseteq\ker\pi\).
+
+\emph{\(\ker\pi\subseteq\mathfrak q\).} The kernel of a monomial map is spanned by differences of monomials with the same image. So we must show that two monomials \(f,f'\) in \(y,\alpha\) with the same image agree modulo \(\mathfrak q\). Both have the same degree in \(\alpha\), and we induct on the total degree. If the degree in \(\alpha\) is zero, then \(f=f'\). Otherwise some \(\alpha_{ji}\) divides \(f\), and some \(\alpha_{jl}\) with the same \(j\) divides \(f'\). If \(i=l\), cancel it. Let \(i\ne l\).
+
+If \(f\) contains \(y_i\), replace \(y_i\alpha_{ji}\) by \(y_l\alpha_{jl}\). If \(f\) contains some \(\alpha_{kl}\), replace \(\alpha_{ji}\alpha_{kl}\) by \(\alpha_{jl}\alpha_{ki}\). In both cases \(f\) now contains \(\alpha_{jl}\), which we cancel against \(f'\). By symmetry we are also done if \(f'\) contains \(y_l\) or some \(\alpha_{ki}\). One of these cases must occur. Otherwise \(f\) contains \(\alpha_{ji}\) but not \(y_i\), so \(y_i\) has negative exponent in \(\pi(f)\), while \(f'\) contains no \(\alpha_{ki}\), so \(y_i\) has nonnegative exponent in \(\pi(f')\).
+
+\emph{\(\mathfrak q\subseteq\mathfrak s\).} Modulo the raw relations, \(y_iy_l(\alpha_{ji}\alpha_{kl}-\alpha_{jl}\alpha_{ki})=(y_i\alpha_{ji})(y_l\alpha_{kl})-(y_l\alpha_{jl})(y_i\alpha_{ki})=0\).
+
+\emph{\(\mathfrak s\subseteq\ker\pi\).} The elements \(\pi(y_i)\) are units.
+\end{proof}
+
+\begin{remark}
+The new equations have a simple meaning. As long as the marks stay away from the origin, the rows \((\alpha_{j1},\dots,\alpha_{jn})\) are all proportional to \((1/y_1,\dots,1/y_n)\). In the limit the \(y_i\) may vanish and give no direction any more, but the rows are still proportional to each other.
+\end{remark}
+
+\subsection{Normality and the toric variety}
+\begin{lemma}\label{lem:normal}
+\(Q_{d,n}\) is the set of \(\sum_ig_iy_i+\sum_jf_jz_j\in\mathbb Z^{d+n}\) with
+\begin{equation}\label{eq:facets}
+ f_j\ge0\ (1\le j\le d),\qquad \sum_jf_j+\sum_{i\in\Phi}g_i\ge0\ \ (\varnothing\ne\Phi\subseteq\{1,\dots,n\}).
+\end{equation}
+Hence \(Q_{d,n}\) is saturated, and \(E[Q_{d,n}]\) is an integrally closed domain whenever \(E\) is.
+\end{lemma}
+\begin{proof}
+The generators satisfy \eqref{eq:facets}. Conversely, let \((f,g)\) satisfy \eqref{eq:facets} and put \(r=\sum_jf_j\). If \(r=0\), all \(g_i\ge0\) and we are done. If \(r>0\), pick \(j\) with \(f_j>0\). Let \(\Phi_-\) be the set of \(i\) with \(g_i<0\). If \(\Phi_-\ne\varnothing\), choose \(i\in\Phi_-\); otherwise choose any \(i\). Subtract the generator \(z_j-y_i\). The inequalities persist: those with \(i\in\Phi\) are unchanged, and for \(i\notin\Phi\) the left side is at least its value for \(\Phi\cap\Phi_-\), which exceeds the value for \((\Phi\cap\Phi_-)\cup\{i\}\) by \(-g_i\ge1\), if \(i\in\Phi_-\); if \(\Phi_-=\varnothing\), the left side is at least \(r\ge1\). Induct on \(r\). A monoid cut out of a lattice by linear inequalities is saturated, and the statement on \(E[Q_{d,n}]\) is the standard consequence.
+\end{proof}
+
+\begin{lemma}\label{lem:facets}
+The inequalities \eqref{eq:facets} are the facets of the cone, and \(\Cl(X_{d,n})\cong\mathbb Z^{2^n-n-1}\).
+\end{lemma}
+\begin{proof}
+The generators on which \(f_j\) vanishes are all \(y_i\) and all \(z_k-y_i\) with \(k\ne j\). They span a space of dimension \(n+d-1\). Those on which the functional of \(\Phi\) vanishes are \(y_i\) for \(i\notin\Phi\) and \(z_j-y_i\) for \(i\in\Phi\). They span a space of dimension \((n-|\Phi|)+(d+|\Phi|-1)=d+n-1\). So each of the \(d+2^n-1\) functionals defines a facet. They generate the dual lattice, because \(g_i\) is the functional of \(\{i\}\) minus \(\sum_jf_j\). The class group of an affine toric variety without torus factors is the cokernel of \(\mathbb Z^{d+n}\to\mathbb Z^{\text{facets}}\) \cite[Theorem 4.1.3]{CLS}. It is free here, of rank \(d+2^n-1-(d+n)\).
+\end{proof}
+
+For \(n=2\), \eqref{eq:saturation} is the ideal of \(2\times2\) minors of the matrix with rows \((\alpha_{j1},\alpha_{j2})\), \(1\le j\le d\), and \((y_2,y_1)\). This is the generic \((d+1)\times2\) matrix, so \(X_{d,2}\) is the Segre cone.
+
+\subsection{End of the proof}
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+\emph{Finiteness and the point \(y_0\).} If \(V(P_i)\subset Z\), then \(\OO_Z\to\OO_S[x_i]/P_i\) is surjective with locally free kernel stable under \(x_i\), so \(P_i\) divides the characteristic polynomial of \(x_i\) on \(\OO_Z\). Monic factors of a given degree of a monic polynomial form a finite scheme. So \(\Inc\), which is closed in \(\Hilb^m\times\prod_i\AA^{p_i}\), is finite over \(\Hilb^m\), and \(\nu\) is finite. Over \(Z_0\) we need \(P_i\mid x_i^{c_i}\) over \(\kk\), so \(P_i=x_i^{p_i}\), and there is at most one point.
+
+\emph{The completed local ring.} Let \(S'\) be an Artinian local \(\kk\)-algebra, and consider deformations over \(S'\) of \((Z_0;x_i^{p_i})\) in \(\Inc\). By Lemma~\ref{lem:coordinates}, \(Z\) is given by unique values of the parameters in the maximal ideal of \(S'\). Since \(P_i\) is a power of \(x_i\) modulo the maximal ideal, \(V(P_i)\subset Z\) means that \(P_i\) divides \(\widetilde F_j|_{D_i}\) for all \(j\). By Lemma~\ref{lem:raw}, the completion of \(\Inc\) at this point is the completion of \eqref{eq:raw} at the origin, with \(C=\kk[t'_{j\mu}]\).
+
+The ideal of \(\mathcal N\) in \(\OO_{\Inc}\) consists of the elements killed by a power of \(\prod_iP_i(0)\). Forming it commutes with the flat map to the completion. By Proposition~\ref{prop:closure}, with \(E=C[e_{ik}\ (k<p_i)]\), the completion of \(\OO_{\mathcal N}\) at \(y_0\) is that of \(E[Q_{d,n}]\). It is not zero, so \(y_0\in\mathcal N\). The number of variables of \(E\) is
+\[
+ \Bigl(dm-d-d\sum_ip_i\Bigr)+\sum_i(p_i-1)=s .
+\]
+This proves \eqref{eq:cone} and the dimension formula.
+
+\emph{Normality.} \(E[Q_{d,n}]\) is a normal domain of finite type over a field. So its completion at the origin is a normal domain \cite[7.8.3]{EGA}, and therefore \(\OO_{\mathcal N,y_0}\), which has the same completion, is a normal domain.
+
+\emph{Birationality.} By Proposition~\ref{prop:dense} below, at the generic point of \(\mathcal N\) near \(y_0\) the intersection \(Z\cap D_i\) is exactly \(V(P_i)\). So \(P_i\) is the monic generator of the ideal of \(Z\cap D_i\), and its coefficients lie in the residue field of the image point in \(M\). Hence \(\nu\) is birational. A finite birational map from a normal scheme is the normalization.
+
+The statements on \(X_{d,n}\) are Lemmas~\ref{lem:normal} and \ref{lem:facets}.
+\end{proof}
+
+\begin{proposition}\label{prop:dense}
+Near \(y_0\), the configurations with \(Z\) reduced, \(P_i\) without multiple roots, \(P_i(0)\ne0\), and \(Z\cap D_i=V(P_i)\) for all \(i\) form a dense open subset of \(\mathcal N\).
+\end{proposition}
+\begin{proof}
+The conditions are open, and \(\mathcal N\) is irreducible near \(y_0\). So it suffices to find such configurations arbitrarily close to \(y_0\). Let \(V\) be the space of polynomials of degree at most \(e\), with \(e\) large, so that \(F_j\in V\). Let \(\mathcal W\) be the space of tuples \((P_1,\dots,P_n;F'_1,\dots,F'_d)\) with \(F'_j\in V\) and \(P_i\mid F'_j|_{D_i}\) for all \(i,j\).
+
+Near \(F=(F_j)\), sending \(F'\) to the part near the origin of its zero scheme is a smooth map from \(V^d\) to the Hilbert scheme, because \(V\to A_0\) is surjective. By base change \(\mathcal W\to\Inc\) is smooth near \((x_i^{p_i};F)\). So the preimage of \(\mathcal N\) in \(\mathcal W\) is the closure of the part \(\mathcal W^\circ\) where all \(P_i(0)\ne0\). In particular, points of \(\mathcal W^\circ\) come arbitrarily close to \((x_i^{p_i};F)\).
+
+If all \(P_i(0)\ne0\), the schemes \(V(P_i)\) are disjoint, and evaluation \(V\to\prod_i\kk[x_i]/P_i\) is surjective. So \(\mathcal W^\circ\) is a vector bundle over an irreducible base, and is irreducible. It is enough to show that one, hence the general, point of \(\mathcal W^\circ\) has the required properties. Fix \(P_i\) with distinct nonzero roots, and let \(\Sigma\) be the set of all marks. The polynomials in \(V\) that vanish on \(\Sigma\) have no other base points, and their differentials at each point of \(\Sigma\) fill the cotangent space. So \(d\) general ones have independent differentials along \(\Sigma\) and, by Bertini's theorem, meet transversally elsewhere. On the curve \(D\setminus\Sigma\), two general ones already have no common zero. Hence the zero scheme is reduced and meets \(D_i\) exactly in \(V(P_i)\).
+\end{proof}
+
+\begin{remark}\label{rem:chart}
+There is also a purely algebraic version, which is the one proved in Lean. Suppose that \(C\) is an integrally closed domain, \(d\ge2\), and for every \(i\) some \(G_{ji}\) has invertible leading coefficient and degree greater than \(p_i\). Then \(E[Q_{d,n}]\) is finite over the source ring \(C[t_{j0},t_{jik}]\), and it is the integral closure of the image of that ring in its fraction field. The extra condition can be achieved for our sources, after inverting one element of \(C\), by Lemma~\ref{lem:normalform} and a suitable choice of the \(b_\mu\).
+\end{remark}
+
+\begin{lemma}\label{lem:normalform}
+The ideal of \(Z_0\) has generators \(F_1,\dots,F_d\) near the origin with \(F_j|_{D_i}=a_{ji}x_i^{c_i}\) exactly. The same holds for the families in Theorem~\ref{thm:B}, locally on \(S\).
+\end{lemma}
+\begin{proof}
+Fix \(i\) and choose \(u_j\) with \(\sum_ju_ja_{ji}=1\). For \(k\ge1\) the function \(x_i^k\sum_ju_jF_j\) restricts to \(x_i^{c_i+k}+\cdots\) on \(D_i\) and to zero on the other axes. Subtracting multiples of these functions from the \(F_j\), we remove the terms of order \(c_i+1,c_i+2,\dots\) one after the other, up to any prescribed order \(e\). What remains beyond order \(e\) is a multiple of \(x_i^{e+1}\), and it lies in \(\mm I\) for large \(e\), because \(x_i^e\in I\). Subtract it too. Altogether \(F_j\) changed by elements of \(\mm I\), so the new elements still generate \(I\), by Nakayama's lemma.
+\end{proof}
+
+\section{Proof of Theorems \ref*{thm:B} and \ref*{thm:C}}\label{sec:proofB}
+\subsection{The relative algebra}
+\begin{proof}[Proof of \eqref{eq:relative}]
+\emph{The incidence scheme over \(S\).} By \eqref{eq:relhyp}, \(P_i\) divides all \(F_j|_{D_i}\) if and only if it divides \(x_i^{c_i}\). By Lemma~\ref{lem:factor}, \(S\times_{\Hilb}\Inc=\Spec(B\otimes T)\).
+
+\emph{The closed subscheme \(S\times_{\Hilb}\mathcal N\).} We may compute its ideal in the completed local ring at each closed point. These points are \((Z_s;x_i^{p_i})\) with \(s\in S\) closed. By the proof of Theorem~\ref{thm:A} applied to \(Z_s\), the ideal of \(\mathcal N\) in \(\OO_{\Inc}\) is generated there by the elements
+\[
+ \alpha_{ji}\alpha_{kl}-\alpha_{jl}\alpha_{ki},
+\]
+where \(\alpha_{ji}\) is the constant term of \((\widetilde F_j|_{D_i})/P_i\). Passing from the generators \(\widetilde F_j\) to other generators of the same ideal replaces \((\alpha_{ji})\) by \(g(0)(\alpha_{ji})\) with an invertible matrix \(g(0)\) that is the same for all axes, since all axes pass through the origin. This does not change the ideal of minors. So we may compute with the given \(F_j\). By \eqref{eq:jet} and Lemma~\ref{lem:factor}, the constant term of \((F_j|_{D_i})/P_i\) is
+\[
+ a_{ji}h_{i,w_i}+(\text{a combination of }h_{i,w_i+1},h_{i,w_i+2},\dots)=a_{ji}\theta_i .
+\]
+The minors become \((a_{ji}a_{kl}-a_{jl}a_{ki})\theta_i\theta_l\). This gives \eqref{eq:relative} for \(S\times_{\Hilb}\mathcal N\).
+
+\emph{The map from \(S\) lands in \(M\).} The fibre product \(S\times_{\Hilb}M\) is a closed subscheme \(V(\mathfrak b)\) of \(S\), and \(S\times_{\Hilb}\mathcal N\to S\) factors through it. So \(\mathfrak b\) maps to zero in \(\calF_S\). By \eqref{eq:module}, proved next, \(B\) is a direct summand of \(\calF_S\), spanned by the tuple of empty diagrams, which is the unit element. Hence \(B\to\calF_S\) is injective and \(\mathfrak b=0\). This argument allows nilpotents in \(B\). It follows that \(S\times_{\Hilb}\mathcal N=S\times_M\mathcal N\).
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:module} and \eqref{eq:fitting}]
+By Lemma~\ref{lem:full-row} applied to each factor, \(\theta_i\theta_l(B\otimes T)\) is the free module on the \(s_{\lam}\) with \(i,l\in\Phi(\lam)\). So the ideal in \eqref{eq:relative} is
+\[
+ \sum_{i<l}J_{\{i,l\}}\cdot\langle s_{\lam}:i,l\in\Phi(\lam)\rangle=\bigoplus_{\lam}J_{\Phi(\lam)}\,s_{\lam}.
+\]
+This proves \eqref{eq:module}. For the Fitting ideals use the presentation matrix with one row for each \(\lam\), carrying generators of \(J_{\Phi(\lam)}\) in its own block of columns. A \(t\times t\) minor is zero unless it uses \(t\) different rows and one column from the block of each, and then it is the product of the entries. So the \(t\times t\) minors generate the sum in \eqref{eq:fitting}. For \(t=1\) that sum is \(\sum_{\lam}J_{\Phi(\lam)}=J_{\{1,\dots,n\}}\), because every \(J_\Phi\) is contained in \(J_{\{1,\dots,n\}}\) and the value \(\Phi(\lam)=\{1,\dots,n\}\) occurs.
+\end{proof}
+
+\subsection{One source}
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+\emph{(1)} Let \(\OO_D^\wedge\) be the ring of tuples \((f_i)\) of power series with equal constant terms, and let \(\mathfrak a\) be the ideal generated by the \(F_j|_D\). By Lemma~\ref{lem:normalform} we may assume \(F_j|_D=(a_{ji}x_i^{c_i})_i\). Multiplying by \(x_i^k\), \(k\ge1\), and using that column \(i\) is nonzero, we see that \(\mathfrak a\) contains every tuple supported on \(D_i\) of order greater than \(c_i\). Modulo these, \(\mathfrak a\) is the span of the rows of \(\aaa\) inside \(\bigoplus_i\kk x_i^{c_i}\). The quotient of \(\OO_D^\wedge\) by the tuples of orders greater than \(c_i\) has dimension \(1+\sum_ic_i\). So the colength is \(1+\sum_ic_i-\rank\aaa\).
+
+If all columns are proportional, the rank is one, and \(\mathfrak a\) is generated by one \(F_j|_D\) with a nonzero row, since all leading coefficients in that row are nonzero. It is a nonzerodivisor, so \(Z_0\cap D\) is Cartier. Conversely, if \(\mathfrak a=(H)\) then \(F_j|_D=g_jH\), and comparing leading coefficients gives \(a_{ji}=g_j(0)\,b_i\), where \(b_i\) is the leading coefficient of \(H\) on \(D_i\). So \(\aaa\) has rank one.
+
+\emph{(2)} Over a field \(J_\Phi\) is zero if the columns in \(\Phi\) are pairwise proportional, and the unit ideal otherwise. So \eqref{eq:module} gives the basis, and Lemma~\ref{lem:full-row} gives the count.
+
+\emph{(3)} The maximal ideal of \(\calF\) is generated by the \(e_{ik}\). Let \(x=\sum x_{\lam}s_{\lam}\) represent a socle element, with \(\lam\) running over the basis in (2), and suppose \(x_{\lam}\ne0\). Let \(\beta\supseteq\Phi(\lam)\) be a block. Fix \(i\), and consider the slice
+\[
+ x^{(i)}=\sum_{\mu}x_{\lam[i\to\mu]}\,s_\mu\in R_i ,
+\]
+where \(\lam[i\to\mu]\) is \(\lam\) with \(\lambda^i\) replaced by \(\mu\). Multiplication by \(e_{ik}\) acts on slices.
+
+If \(\Phi(\lam)\cup\{i\}\) is contained in a block, then replacing \(\lambda^i\) never leaves the basis in (2). So \(e_{ik}x^{(i)}=0\) in \(R_i\) for all \(k\), and Lemma~\ref{lem:onesocle} gives \(\lambda^i=(w_i^{p_i})\). In particular \(i\in\Phi(\lam)\). Applied to all \(i\in\beta\), this shows \(\Phi(\lam)=\beta\). (If \(\Phi(\lam)=\varnothing\), the argument gives \(i\in\Phi(\lam)\) for every \(i\), a contradiction.)
+
+If \(i\notin\beta\), we only know that \(e_{ik}x^{(i)}\) has no coefficients on diagrams without full first row, that is, \(e_{ik}x^{(i)}\in(\theta_i)\). Now \(R_i/(\theta_i)\) is the ring of the same type with \(w_i-1\) in place of \(w_i\). Lemma~\ref{lem:onesocle} for this ring gives \(\lambda^i=((w_i-1)^{p_i})\).
+
+So \(x\) is a combination of the classes in the statement. Conversely, each of them is in the socle: on the axes of \(\beta\) the full rectangle is killed by \(e_{ik}\), and for \(i\notin\beta\) the product with \(e_{ik}\) lies in \((\theta_i)\prod_{l\in\beta}\theta_l\), which is zero in \(\calF\). They are linearly independent by (2).
+
+\emph{(4)} A local Artinian algebra is Gorenstein if and only if its socle is one-dimensional. Combine (1) and (3).
+\end{proof}
+
+The multiplication in \(\calF_S\) is the product Littlewood--Richardson rule on tuples of diagrams, with the coefficient of \(s_{\lam}\) read modulo \(J_{\Phi(\lam)}\). Over a field, one drops the terms with \(\Phi(\lam)\) not contained in a block. With \(\deg e_{ik}=k\) in the \(i\)-th grading, the Hilbert series for two axes is
+\[
+ \genfrac{[}{]}{0pt}{}{c_1}{p_1}_X\genfrac{[}{]}{0pt}{}{c_2}{p_2}_Y
+ -\epsilon\,X^{w_1}Y^{w_2}
+ \genfrac{[}{]}{0pt}{}{c_1-1}{p_1-1}_X\genfrac{[}{]}{0pt}{}{c_2-1}{p_2-1}_Y ,
+\]
+since deleting a full first row removes \(w_i\) boxes.
+
+\section{Consequences}\label{sec:consequences}
+\subsection{A topological model}
+\begin{proposition}\label{prop:cohomology}
+Let \(\calF\) be the fibre over a source with blocks \(\beta\). Then \(\calF\cong H^{2*}(W,\kk)\), where
+\[
+ W=\bigcup_\beta W_\beta\subset\prod_i\Gr(p_i,c_i),\qquad
+ W_\beta=\prod_{i\in\beta}\Gr(p_i,c_i)\times\prod_{i\notin\beta}\Gr(p_i,c_i-1).
+\]
+\end{proposition}
+\begin{proof}
+The restriction \(H^*(\Gr(p_i,c_i))\to H^*(\Gr(p_i,c_i-1))\) is surjective with kernel \((\theta_i)\). So \(H^{2*}(W_\beta)=T/(\theta_i:i\notin\beta)\). Any two different \(W_\beta\) meet in \(W_\varnothing=\prod_i\Gr(p_i,c_i-1)\). All these spaces have cells of even real dimension only, and all restriction maps are surjective. By Mayer--Vietoris, \(H^*(W)\) is the fibre product of the rings \(H^*(W_\beta)\) over \(H^*(W_\varnothing)\). The kernel of \(T\) to this fibre product is \(\bigcap_\beta(\theta_i:i\notin\beta)\), spanned by the \(s_{\lam}\) with \(\Phi(\lam)\not\subseteq\beta\) for all \(\beta\). This is the ideal defining \(\calF\). The map is surjective: a class \(s_{\lam}\) with \(\varnothing\ne\Phi(\lam)\subseteq\beta\) maps to zero in every other component, so these classes generate the kernel of the fibre product to \(H^*(W_\varnothing)\), and the remaining ones map onto \(H^*(W_\varnothing)\).
+\end{proof}
+The socle classes of Theorem~\ref{thm:C} are the top classes of the components \(W_\beta\).
+
+\subsection{Multiplicities of the jump loci for two axes}
+\begin{corollary}\label{cor:cycle}
+Let \(n=2\), let \(S\) be smooth, and let \(V(J)\) be smooth of pure codimension \(e\ge1\). For \(1\le t\le K\) the cycle of the scheme of points where the fibre length exceeds \(N-t\) is
+\[
+ [V(\Fitt_{N-t}(\calF_S))]=\binom{t+e-1}{e}\,[V(J)].
+\]
+\end{corollary}
+\begin{proof}
+The ideal is \(J^t\) by Corollary~\ref{cor:two}. Since \(V(J)\) is regularly embedded, \(J^k/J^{k+1}\) is locally free over \(\OO_{V(J)}\) of rank \(\binom{k+e-1}{e-1}\). Sum over \(0\le k<t\).
+\end{proof}
+
+\subsection{A family in every dimension}
+\begin{proposition}\label{prop:family}
+Let \(d\ge2\), \(\ell\ge1\), and \(B=\kk[t_1,\dots,t_{d-1},(1+t_1^2)^{-1}]\). The ideal
+\begin{equation}\label{eq:family}
+ (u^{2\ell}+v^{2\ell},\ u^\ell v^\ell+t_1v^{2\ell},\ x_3^{2\ell}+t_2v^{2\ell},\dots,x_d^{2\ell}+t_{d-1}v^{2\ell})
+\end{equation}
+in the variables \(u=x_1,v=x_2,x_3,\dots,x_d\) defines a finite flat family of punctual complete intersections of length \((2\ell)^d\). For the two axes \(D_1,D_2\) it satisfies the hypotheses of Theorem~\ref{thm:B} for all \(1\le p_1,p_2<2\ell\), with \(c_1=c_2=2\ell\) and \(J=(t_1,\dots,t_{d-1})\). The locus where the fibre is longer than its minimum \(N-K\) is the fat point \(V((t_1,\dots,t_{d-1})^K)\), of length \(\binom{K+d-2}{d-1}\).
+\end{proposition}
+\begin{proof}
+The first two forms have no common zero in \(\PP^1\): on \(v\ne0\) a common zero would give \((u/v)^\ell=-t_1\) and \(t_1^2+1=0\), and on \(v=0\) also \(u=0\). So they are a regular sequence in every fibre, and the quotient by them is finite flat of rank \((2\ell)^2\). Each further equation is monic in \(x_j\). The branch ideals are \((u^{2\ell})\) and \((v^{2\ell})\), and the leading matrix has rows \((1,1),(0,t_1),\dots,(0,t_{d-1})\). Apply Corollary~\ref{cor:two} with \(t=K\).
+\end{proof}
+
+\section{The McKay interpretation on a surface}\label{sec:mckay}
+Let \(d=n=2\), with coordinates \(u,v\). Let \(r\ge3\) and \(1<k<r\). On the interior chart of the resolution of \(\AA^2/\mu_r\) with exceptional curves \(u=0\) and \(v=0\), the algebra of the universal family is \cite{Kermani}
+\[
+ \mathcal B=\kk[u,v,a,b]/(a^k-ub^{r-k},\ b^{r-k+1}-va^{k-1},\ ab-uv).
+\]
+It is free over \(\kk[u,v]\) with the \emph{hook basis} \(1,a,\dots,a^{k-1},b,\dots,b^{r-k}\). The transform of a finite source algebra \(A\) is \(\mathsf M=\mathcal B\otimes_{\kk[u,v]}A\), regarded as a module over \(\kk[a,b]\).
+
+\begin{proposition}\label{prop:mckay}
+Let \(A\) be finite-dimensional and punctual, and put \(g=\dim A/(uv)\), \(c_1=\dim A/(v)\), \(c_2=\dim A/(u)\). The ranks in the minimal free resolution of \(\mathsf M\) over \(\kk[a,b]_{(a,b)}\) are
+\[
+ (\beta_0,\beta_1,\beta_2)=(g,\ g+c_1+c_2,\ c_1+c_2).
+\]
+For a complete intersection \(Z_0=\Spec A\) the coupling coefficient in Corollary~\ref{cor:two} is therefore \(\epsilon=\beta_2-\beta_0\).
+\end{proposition}
+\begin{proof}
+Order the hook basis as \(b^{r-k},\dots,b,1,a,\dots,a^{k-1}\) and close it up to a cycle. Multiplication by \(a\) moves every basis vector one step forward and multiplication by \(b\) one step back, each with a coefficient. The pair of coefficients on a link is \((uv,1)\) before \(1\), \((1,uv)\) after \(1\), and \((u,v)\) on the link that closes the cycle. This is a representation of the cyclic McKay quiver, in line with the description of these moduli spaces as quiver varieties \cite{Kuznetsov,BC}.
+
+Now \(\beta_0=\dim\mathsf M/(a,b)\mathsf M\). In the image of \((a,b)\) every position is reached with coefficient \(1\), except the position of \(1\), which is reached only with \(uv\). So \(\beta_0=\dim A/(uv)\). Next, \(\beta_2\) is the dimension of the elements killed by \(a\) and \(b\), by the Koszul resolution. A coefficient in such an element vanishes at every position except the two ends. At \(a^{k-1}\) it is killed by \(u\), at \(b^{r-k}\) by \(v\). Since \(\dim\Ann_A(u)=\dim A/(u)\), and likewise for \(v\), we get \(\beta_2=c_1+c_2\). Finally \(\beta_0-\beta_1+\beta_2=0\), because \(\mathsf M\) has finite length. The last statement is \eqref{eq:defect}.
+\end{proof}
+
+For the monomial source \((u^{c_1},v^{c_2})\) the quotient \(A/(uv)\) consists of the bottom row and the left column of the rectangle, \(c_1+c_2-1\) boxes. Counting row and column separately gives \(c_1+c_2\). The difference is the defect \(\epsilon=1\), and it removes the block of \(K\) pairs from the fibre. So a change of one in \(\beta_2-\beta_0\) changes the length of the fibre by \(K\).
+
+The source, its transform \(\mathsf M\), and the incidence fibre are three different objects. We do not claim a derived McKay statement for \(n>2\) axes or \(d>2\).
+
+\section{Examples}\label{sec:examples}
+\subsection{One mark on each axis}
+For \(p_i=1\) we have \(R_i=\kk[x]/(x^{c_i})\) and \(\theta_i=x^{c_i-1}\). For two axes
+\[
+ \calF=\kk[x,y]/(x^{c_1},\ y^{c_2},\ \epsilon x^{c_1-1}y^{c_2-1}),
+\]
+which is the first picture. In the non-Cartier case the two classes next to the missing corner span the socle.
+
+\subsection{Three axes in space}\label{sec:three}
+Let \(d=n=3\), and consider near \((s,t)=(0,0)\) the family of three quadrics
+\[
+ F_1=x^2+y^2+z^2,\qquad F_2=ty^2+xz+yz,\qquad F_3=sz^2+xy .
+\]
+At \(s=t=0\) they have no common zero in \(\PP^2\), so for small \(s,t\) they define punctual complete intersections of length \(8\) with \(c_1=c_2=c_3=2\). Mark one point on each axis. The leading matrix and its minors are
+\[
+ \aaa=\begin{pmatrix}1&1&1\\0&t&0\\0&0&s\end{pmatrix},\qquad
+ J_{\{1,2\}}=(t),\quad J_{\{1,3\}}=(s),\quad J_{\{2,3\}}=J_{\{1,2,3\}}=(s,t).
+\]
+So
+\[
+ \calF_S=\frac{B[x_1,x_2,x_3]}{(x_1^2,\ x_2^2,\ x_3^2,\ t\,x_1x_2,\ s\,x_1x_3,\ s\,x_2x_3,\ t\,x_2x_3)}
+ \cong B^4\oplus B/(t)\oplus B/(s)\oplus\bigl(B/(s,t)\bigr)^2 .
+\]
+Figure~\ref{fig:cube} shows the four kinds of fibres. The Cartier point \(s=t=0\) lies on both lines where the fibre jumps by one. There the fibre jumps by four, because the pair \(\{2,3\}\) and the triple come back at the same time. Also \(\Fitt_7=(s,t)\) and \(\Fitt_6=(s,t)^2\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.95,every node/.style={font=\small}]
+\newcommand{\cubepic}[7]{% shift, and 1/0 flags for 12,13,23,123, title, subtitle
+\begin{scope}[shift={(#1,0)}]
+ \coordinate (o) at (0,0);\coordinate (a) at (1.2,0);\coordinate (b) at (.55,.5);\coordinate (c) at (0,1.2);
+ \coordinate (ab) at (1.75,.5);\coordinate (ac) at (1.2,1.2);\coordinate (bc) at (.55,1.7);\coordinate (abc) at (1.75,1.7);
+ \draw[gray!60] (o)--(a)--(ab)--(b)--(o)--(c)--(ac)--(abc)--(bc)--(c) (a)--(ac) (b)--(bc) (ab)--(abc);
+ \foreach \q in {o,a,b,c}\filldraw[fill=teal!70!black,draw=black] (\q) circle (2.6pt);
+ \foreach \q/\fl in {ab/#2,ac/#3,bc/#4,abc/#5}{
+  \ifnum\fl=1 \filldraw[fill=orange!85!black,draw=black] (\q) circle (2.6pt);\else \filldraw[fill=white,draw=gray] (\q) circle (2.6pt);\fi}
+ \node at (.85,-.55) {#6};\node[font=\footnotesize] at (.85,-.98) {#7};
+\end{scope}}
+\cubepic{0}{0}{0}{0}{0}{$st\ne0$}{length $4$, three blocks}
+\cubepic{4}{1}{0}{0}{0}{$t=0,\ s\ne0$}{length $5$, $\{1,2\},\{3\}$}
+\cubepic{8}{0}{1}{0}{0}{$s=0,\ t\ne0$}{length $5$, $\{1,3\},\{2\}$}
+\cubepic{12}{1}{1}{1}{1}{$s=t=0$}{length $8$, one block}
+\end{tikzpicture}
+\caption{The eight monomials \(x_\Phi=\prod_{i\in\Phi}x_i\) as vertices of a cube, for one mark on each of three axes with \(c_i=2\). Below each cube are the length and the blocks. Teal vertices always survive. Orange vertices survive because their axes lie in a common block; white ones vanish.}\label{fig:cube}
+\end{figure}
+
+\subsection{Two marks on each of two axes}
+Take \(d=2\), \(\ell=2\), \(p_1=p_2=2\) in Proposition~\ref{prop:family}:
+\[
+ I_t=(u^4+v^4,\ u^2v^2+tv^4),\qquad J=(t).
+\]
+The source has length \(16\). Each axis contributes the six diagrams in a \(2\times2\) square, and exactly three of them have a full first row: \((2)\), \((2,1)\), \((2,2)\). So \(N=36\), \(K=9\), and the affected pairs form the \(3\times3\) block in Figure~\ref{fig:schubert-block}. With \(h_k\) and \(h'_k\) the complete functions of the two axes,
+\[
+ \calF_S=B[e_1,e_2,f_1,f_2]/(h_3,h_4,h'_3,h'_4,\,t\,h_2h'_2)\cong B^{27}\oplus(B/(t))^9 .
+\]
+The locus where the fibre is longer than \(27\) is the fat point \(t^9=0\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.73cm,y=.73cm,every node/.style={font=\small}]
+\foreach \i in {0,...,5}\foreach \j in {0,...,5}{
+ \filldraw[fill=teal!9,draw=gray!55] (\i,\j) rectangle +(1,1);}
+\foreach \i in {3,...,5}\foreach \j in {3,...,5}{
+ \filldraw[fill=orange!28,draw=orange!70!black] (\i,\j) rectangle +(1,1);
+ \node[text=orange!75!black] at (\i+.5,\j+.5) {$\times$};}
+\draw[very thick,blue!65!black] (2,5) rectangle +(1,1);
+\draw[very thick,blue!65!black] (5,2) rectangle +(1,1);
+\node at (.5,-.48) {$\varnothing$};\node at (-.52,.5) {$\varnothing$};
+\foreach \i/\rows in {1/{1},2/{1,1},3/{2},4/{2,1},5/{2,2}}{
+ \begin{scope}[shift={(\i+.26,-.8)},x=.22cm,y=.22cm]
+ \foreach \len [count=\row from 0] in \rows
+  \foreach \col in {1,...,\len}{\filldraw[fill=blue!12,draw=blue!60!black] (\col-1,\row) rectangle +(1,1);}
+ \end{scope}
+ \begin{scope}[shift={(-.84,\i+.26)},x=.22cm,y=.22cm]
+ \foreach \len [count=\row from 0] in \rows
+  \foreach \col in {1,...,\len}{\filldraw[fill=blue!12,draw=blue!60!black] (\col-1,\row) rectangle +(1,1);}
+ \end{scope}}
+\node[align=center] at (3,-1.35) {$\lambda$ on the first branch};
+\node[rotate=90] at (-1.6,3) {$\mu$ on the second branch};
+\node[align=left,text width=5.7cm,anchor=west] at (7,4.55)
+ {\textbf{Cartier: $t=0$}\\All $36$ pairs survive.\\The orange block is present.};
+\node[align=left,text width=5.7cm,anchor=west] at (7,2.6)
+ {\textbf{Non-Cartier: $t\ne0$}\\The $3\times3$ block vanishes.\\The remaining $27$ pairs survive.};
+\node[align=left,text width=5.7cm,anchor=west] at (7,.65)
+ {The two blue outlines mark the non-Cartier socle classes.};
+\end{tikzpicture}
+\caption{Each square represents a pair of Young diagrams in $2\times2$ rectangles, hence a Schubert basis vector, not a point of the source. The orange block consists exactly of pairs with two full first rows. These nine classes are killed by $t$ and reappear at the Cartier parameter. The source length stays $16$ throughout.}\label{fig:schubert-block}
+\end{figure}
+
+The effect is visible in a single product:
+\[
+ e_1^2f_1^2=(e_2+h_2)(f_2+h'_2)=e_2f_2+e_2h'_2+h_2f_2+h_2h'_2 .
+\]
+The last term vanishes for \(t\ne0\) and survives at \(t=0\).
+
+\section{Relation to earlier work}\label{sec:novelty}
+\subsection{What we claim}
+The result we claim as new is the description of the marked normalization and of its relative fibre: that the closure is the toric variety \(X_{d,n}\) times an affine space near a punctual complete intersection, and that fixing a family of sources imposes exactly the minors \(J_{\{i,l\}}\) on the classes \(\theta_i\theta_l\). To the best of our knowledge this has not appeared, for two axes or for more. This is a statement about a literature search and not a proof of priority. The search was last repeated on 1 January 2027 on the open web and arXiv. It did not include MathSciNet or zbMATH, and no specialist has reviewed the claim.
+
+The tools are not new. The ring \(R_i\) and its Schubert basis, the Pieri and Littlewood--Richardson rules, normality of saturated semigroup rings, and Fitting ideals of diagonal modules are standard \cite{Strickland,LT,GS,Buch,CLS}. So are the Segre cone and its resolution \cite{Boocher}. Given Theorem~\ref{thm:B}, the block count, the powers \(J^t\), and the cycle multiplicities are short computations.
+
+\subsection{The nearest results}
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.24\textwidth}>{\raggedright\arraybackslash}p{.32\textwidth}>{\raggedright\arraybackslash}p{.34\textwidth}}
+\toprule
+Source & What it does & How this paper differs\\
+\midrule
+\endhead
+R\'ios Ortiz and Sendra Arranz \cite{RS2} & Hilbert schemes of points on the union of \(n\) axes: components, Grassmannians in the punctual fibre, normal toric singularities of the smoothable components. & Their subschemes lie \emph{on} the axes. Ours lie in the ambient space, and only the marks are on the axes. We compute the fibre of the map that forgets the marks.\\
+Strickland \cite{Strickland} & Divisors, subdivisors and their intersections on a formal curve. & Supplies the one-axis algebra. The coupling between axes is additional.\\
+Ran \cite{RanInc}; Mochizuki \cite{Mochizuki} & Incidence with a smooth curve on a surface; parabolic Hilbert schemes along a smooth divisor. & There is no crossing point, so no shared constant term and no minors.\\
+Ran \cite{RanNode,RanCycle}; Lee \cite{Lee} & Hilbert and flag Hilbert schemes of nodal curves, and the cycle map. & Again the subschemes lie on the curve.\\
+Ramkumar and Sammartano \cite{RS} & Rational singularities of nested Hilbert schemes of surfaces. & The union of our marks does not have constant length when marks on different axes meet at the origin, so this is not a nested Hilbert scheme.\\
+Haiman \cite{Haiman} & The isospectral Hilbert scheme and its characters. & Markings are not constrained to curves there.\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+To see the point about nested schemes, take two axes and the marks \((v,u^p)\) and \((u,v^q)\) at the origin. Their union has ideal \((u^p,v^q)\) in the node, of length \(p+q-1\). Away from the origin the union has length \(p+q\). So the marks must be remembered as separate polynomials.
+
+\subsection{Limits}
+The theorems need a complete intersection source, because Lemma~\ref{lem:coordinates} does. In two variables a monomial complete intersection is a rectangle, so monomial sources given by other partitions are not covered. We do not know the analogue of Theorem~\ref{thm:B} for them.
+
+The case \(p_i=c_i\) is also excluded. The geometric description of \(X_{d,n}\) as a cone over a product of projective spaces is special to \(n=2\).
+
+\section{Formal verification}\label{sec:lean}
+The accompanying Lean project (Lean~4.37.0, mathlib~v4.37.0 \cite{Mathlib}) contains no \lean{sorry}, no added axioms, and no computation-trusting tactic. An audit file prints the axioms used by every definition and theorem; only Lean's three standard ones, \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}, occur. Unless a statement is about two axes, it is proved for an arbitrary finite number of them. Theorem~\ref{thm:C} and the McKay ranks are proved over any field, the normalization statements over an integrally closed domain, and the presentations of the closure and of the relative fibre over any commutative ring.
+
+\begin{center}\small
+\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.34\textwidth}>{\raggedright\arraybackslash}p{.31\textwidth}}
+\toprule
+In the paper & Lean name & Comment\\
+\midrule
+\endhead
+Lemma~\ref{lem:factor} & \lean{polyOf\_dvd\_X\_pow\_iff}, \lean{factorAlgEquiv} & \\
+Proposition~\ref{prop:basis} & \lean{schubBasis} & \\
+Lemma~\ref{lem:full-row} & \lean{jt\_cons\_mod}, \lean{mem\_span\_hTop\_iff}, \lean{card\_full}, \lean{card\_not\_full} & the ideal and the counts\\
+Lemma~\ref{lem:onesocle} & \lean{socle\_factorAlg} & field\\
+Lemma~\ref{lem:arms} & \lean{arms\_independent} & \\
+Lemma~\ref{lem:raw} & \lean{incidenceRepresented} & \\
+Proposition~\ref{prop:closure} & \lean{ker\_param}, \lean{mem\_resIdeal\_iff\_saturation} & \\
+Lemma~\ref{lem:normal} & \lean{exists\_deg\_eq}, \lean{isIntegrallyClosed\_resRing} & integrally closed domain\\
+Theorem~\ref{thm:A}, normalization & \lean{srcMap\_finite}, \lean{srcMap\_birational}, \lean{closure\_is\_normalization} & for the chart of Remark~\ref{rem:chart}\\
+Theorem~\ref{thm:A}, one point & \lean{coupled\_point\_unique} & values in any domain\\
+Theorem~\ref{thm:B}, \eqref{eq:relative} & \lean{fibreEquiv}, \lean{fibre\_tensor} & for generators as in Lemma~\ref{lem:normalform}\\
+Theorem~\ref{thm:B}, \eqref{eq:module} & \lean{coupledEquiv} & \\
+Theorem~\ref{thm:B}, \eqref{eq:fitting} & \lean{coupledPres\_presents}, \lean{fitting\_coupled}, \lean{fitting\_coupled\_one} & minors of an explicit presentation\\
+Theorem~\ref{thm:C}(1) & \lean{colength\_axes}, \lean{principal\_iff} & power series; no normal form needed\\
+Theorem~\ref{thm:C}(2) & \lean{finrank\_coupled} & \\
+Theorem~\ref{thm:C}(3) & \lean{finrank\_socle}, \lean{finrank\_socle\_blocks} & \\
+Theorem~\ref{thm:C}(4) & \lean{finrank\_socle\_eq\_one\_iff} & as a statement on the socle\\
+Corollary~\ref{cor:two} & \lean{fitting\_two}, \lean{finrank\_two} & \\
+Proposition~\ref{prop:family}, the ideal \(J\) & \lean{minorIdeal\_fam} & \\
+Proposition~\ref{prop:mckay} & \lean{hookEquiv}, \lean{betti\textsubscript{0}\_hook}, \lean{betti\textsubscript{1}\_hook}, \lean{betti\textsubscript{2}\_hook} & includes freeness on the hook basis\\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\pagebreak[3]\paragraph{What is not formalized, and why.}\leavevmode\nopagebreak
+\begin{itemize}
+\item \emph{The Hilbert scheme and its deformation theory}: Lemma~\ref{lem:coordinates}, and the identification of \(\mathcal N\) near \(y_0\) with the algebraic chart, including passage to completions and \cite[7.8.3]{EGA}. Mathlib does not have Hilbert schemes or this deformation theory.
+\item \emph{Density of reduced configurations}, Proposition~\ref{prop:dense}, which uses Bertini's theorem. It enters only to identify \(\mathcal N\) with the closure of distinct configurations, and for birationality over the Hilbert scheme. Birationality of the chart is proved in Lean without it.
+\item The normal form of generators, Lemma~\ref{lem:normalform}; the factorization of \(S\to\Hilb\) through \(M\), which is a formal consequence of \eqref{eq:module}; the dimension count for \(s\).
+\item The facet count and class group in Lemma~\ref{lem:facets}. The inequalities \eqref{eq:facets} themselves are proved.
+\item That minors of a presentation are independent of the presentation (Fitting's lemma), and that minimal resolution ranks are dimensions of Koszul homology. Both are textbook facts. In Lean, the Fitting ideals are the minors of the presentation given in the proof, and the \(\beta_k\) are defined as Koszul homology.
+\item Proposition~\ref{prop:cohomology}, Corollary~\ref{cor:cycle}, flatness and length in Proposition~\ref{prop:family}, the individual product formula in Lemma~\ref{lem:full-row} for \(\lambda_p>0\), the Littlewood--Richardson rule, and the Hilbert series.
+\end{itemize}
+These items have written proofs here or references. None of them is an assumption inside a Lean theorem.
+
+\appendix
+\section{Computer algebra checks}\label{sec:computations}
+The Macaulay2 package checks instances independently of the proofs. It runs with version 1.22 through \texttt{python3 run\_all.py}.
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{.30\textwidth}>{\raggedright\arraybackslash}p{.62\textwidth}}
+\toprule
+File & What it checks\\
+\midrule
+\texttt{independent\_check.m2} & Two axes, from the definition of the closure, 23 cases.\\
+\texttt{branches.m2} & \(n=2,3,4\) axes: saturation \eqref{eq:saturation}, the relative fibre \eqref{eq:relative} over a line, and \eqref{eq:length}; 7 cases.\\
+\texttt{socle\_and\_facets.m2} & Socle dimensions (8 cases), the facet count \(d+2^n-1\) (7 cases), McKay ranks (4 cases).\\
+\texttt{three\_axes.m2} & The example of Section~\ref{sec:three}.\\
+\texttt{v6/} & The twelve scripts of the previous version, for two axes.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For two axes the coordinate ring of \(X_{d,2}\) has Hilbert series \((1+dt)/(1-t)^{d+2}\) and degree \(d+1\), and the Eagon--Northcott complex gives its resolution ranks \(b_0=1\), \(b_j=j\binom{d+1}{j+1}\) \cite{Boocher}.
+
+\section*{Declaration of generative AI and AI assisted technologies in the writing process}
+ChatGPT/Codex (OpenAI) and Claude (Anthropic) were used during preparation of this manuscript. The former was used for ideation, literature searches, derivations, proof drafting, programming, and text and figures of earlier versions. The latter was used in this revision to check the earlier version, to find and prove the extension to several axes, to write the Lean formalization and further Macaulay2 checks, to repeat the literature search, and to rewrite the text. This use extended beyond language editing.
+
+This manuscript is an AI-assisted research draft prepared for the author's mathematical and editorial review. The Lean verification covers the statements listed in Section~\ref{sec:lean} and not the others. This declaration does not assert that the author has completed review of all arguments. Before submission it should be updated to reflect the author's actual review and responsibility.
+
+\begin{thebibliography}{99}\small
+\bibitem{Haine}P. J. Haine, \emph{The lci locus of the Hilbert scheme of points \& the cotangent complex}, notes, September 21, 2019. Theorem 5.2. \url{https://math.berkeley.edu/~phaine/files/lciHilbert.pdf}.
+\bibitem{Boocher}A. Boocher, \emph{Free resolutions and sparse determinantal ideals}, arXiv:1111.0279v2 (2012), Section 3. \url{https://arxiv.org/abs/1111.0279}.
+\bibitem{Buch}A. S. Buch, \emph{Notes on Grassmannians}, lecture notes, September 4, 2017. Theorem 3.9 and Exercises 3.10, 3.15--3.16. \url{https://sites.math.rutgers.edu/~asbuch/notes/grass.pdf}.
+\bibitem{RanCycle}Z. Ran, \emph{Structure of the cycle map for Hilbert schemes of families of nodal curves}, arXiv:0903.3693v3. \url{https://arxiv.org/abs/0903.3693}.
+\bibitem{Haiman}M. Haiman, \emph{Hilbert schemes, polygraphs, and the Macdonald positivity conjecture}, Journal of the American Mathematical Society 14 (2001), 941--1006. Theorem 3.1, Proposition 3.7.3 and Theorem 3.2. \url{https://math.berkeley.edu/~mhaiman/ftp/nfact/polygraph-jams.pdf}.
+\bibitem{Kermani}E. Mohyedin Kermani, \emph{The behavior of the Hilbert scheme of points under the derived McKay correspondence}, MSc thesis, University of British Columbia, 2013. \href{https://doi.org/10.14288/1.0074268}{doi:10.14288/1.0074268}.
+\bibitem{Strickland}N. P. Strickland, \emph{Common subbundles and intersections of divisors}, Algebraic \& Geometric Topology 2 (2002), 1061--1118. \url{https://msp.org/agt/2002/2-2/agt-v2-n2-p15-p.pdf}.
+\bibitem{LT}D. Laksov and A. Thorup, \emph{Schubert calculus on Grassmannians and exterior powers}, Indiana University Mathematics Journal 58 (2009), 283--300. Proposition 4.11. \url{https://web.math.ku.dk/~thorup/temp/lt2b.pdf}.
+\bibitem{GS}L. Gatto and T. Santiago, \emph{Schubert Calculus on a Grassmann Algebra}, Canadian Mathematical Bulletin 52 (2009), 200--212. \url{https://arxiv.org/abs/math/0702759}.
+\bibitem{Kuznetsov}A. Kuznetsov, \emph{Quiver varieties and Hilbert schemes}, Moscow Mathematical Journal 7 (2007), 673--697. \url{https://arxiv.org/abs/math/0111092}.
+\bibitem{BC}G. Bellamy and A. Craw, \emph{Birational geometry of symplectic quotient singularities}, Inventiones Mathematicae 222 (2020). \url{https://arxiv.org/abs/1811.09979}.
+\bibitem{RanNode}Z. Ran, \emph{A note on Hilbert schemes of nodal curves}, Journal of Algebra 292 (2005), 429--446. \url{https://math.ucr.edu/~ziv/papers/hilb.pdf}.
+\bibitem{RanInc}Z. Ran, \emph{Incidence stratifications on Hilbert schemes of smooth surfaces, and an application to Poisson structures}, International Journal of Mathematics 27 (2016), 1650006. \url{https://arxiv.org/abs/1502.00553}.
+\bibitem{Mochizuki}T. Mochizuki, \emph{The geometry of the parabolic Hilbert schemes}, arXiv:math/0210210 (2002). Theorem 1.1. \url{https://arxiv.org/abs/math/0210210}.
+\bibitem{Lee}H. Lee, \emph{The Full Flag Hilbert Scheme of Nodal Curves and the Punctual Hilbert Scheme of Points of the Cusp Curve}, arXiv:0906.3097 (2009). Section 2. \url{https://arxiv.org/abs/0906.3097}.
+\bibitem{RS}R. Ramkumar and A. Sammartano, \emph{Rational singularities of nested Hilbert schemes}, arXiv:2109.09002v2 (2022). Theorem 1.1. \url{https://arxiv.org/abs/2109.09002}.
+\bibitem{RS2}\'A. D. R\'ios Ortiz and J. Sendra Arranz, \emph{Hilbert schemes of points on fold-like curves and their combinatorics}, arXiv:2511.03454 (2025). \url{https://arxiv.org/abs/2511.03454}.
+\bibitem{EGA}A. Grothendieck and J. Dieudonn\'e, \emph{\'El\'ements de g\'eom\'etrie alg\'ebrique IV, Seconde partie}, Publications Math\'ematiques de l'IH\'ES 24 (1965), 7.8.3.
+\bibitem{CLS}D. A. Cox, J. B. Little, and H. K. Schenck, \emph{Toric Varieties}, Graduate Studies in Mathematics 124, American Mathematical Society, 2011.
+\bibitem{Mathlib}The mathlib Community, \emph{The Lean mathematical library}, Proceedings of CPP 2020, 367--381. \url{https://github.com/leanprover-community/mathlib4}.
+\end{thebibliography}
+\end{document}
