@@ -3,7 +3,8 @@
 Ehsan M. Kermani
 
 This package contains a paper, the Lean 4 proofs of its algebra, and computer algebra checks. It is an AI-assisted
-research draft that has not been peer reviewed; see the declaration at the end of the paper.
+research draft, made with GPT-6 Astra and then Claude Opus 5.6, and it has not been peer reviewed. The declaration at
+the end of the paper says what each was used for.
 
 **The question.** Take a finite subscheme of affine space whose points may collide at the origin. Mark some of its
 points on each of several coordinate axes, then forget the marks. What does the set of possible markings look like when
@@ -92,6 +93,17 @@ The Macaulay2 and Python checks test particular cases. They support the proofs b
     cd lean && lake exe cache get && lake build            # needs Lean 4.37.0
     lake env lean Audit.lean
     cd ../paper && pdflatex mckay_moduli && pdflatex mckay_moduli && pdflatex mckay_moduli
+
+## License
+
+Copyright 2026-2027 Ehsan M. Kermani.
+
+| Files | License |
+|---|---|
+| `paper/`, `figures/`, and the README files | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), full text in `LICENSE-PAPER` |
+| everything else: `lean/`, `checks/`, `scripts/`, `pixi.toml`, `pixi.lock` | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), full text in `LICENSE-CODE` |
+
+Lean, mathlib, Macaulay2 and the other tools are downloaded, not included, and keep their own licenses.
 
 ## Citing
 

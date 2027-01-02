@@ -3,7 +3,7 @@ title: "The Missing Corner: Going Back to My Thesis with Lean and AI"
 author: "Ehsan M. Kermani"
 date: "2027-01-01"
 categories: [Mathematics, Algebraic Geometry, Research]
-description: "My 2013 thesis turned collided points into Young diagrams. A new paper marks some of those points, lets everything collide, and finds that a block of diagrams can go missing. The algebra is checked in Lean."
+description: "I went back to my 2013 master's thesis to see how far AI could push it. The result is a new paper, with its core algebra checked in Lean."
 image: images/first-day.png
 ---
 
@@ -21,9 +21,9 @@ body:not(.quarto-dark) .fig img.night, body.quarto-dark .fig img.day { display: 
 
 In 2013 I wrote [a master's thesis at UBC](https://open.library.ubc.ca/soa/cIRcle/collections/ubctheses/24/items/1.0074268) about what the derived McKay correspondence does to clusters of points on a surface. For the most symmetric clusters, the answer is pure combinatorics: partitions go in, and colored skew partitions come out. (There's [an older post](../2013-09-09-hilbert-scheme-mckay-correspondence/index.qmd) about it.)
 
-Those symmetric clusters are isolated examples, though. A cluster can move, and its points can slide along curves, run into each other and separate again. The thesis didn't say what happens then. The new paper, [*Cartier defects and Schubert blocks in incidence moduli and McKay geometry*](mckay_moduli_v7.pdf), takes up one precise version of that question, and Young diagrams turn up again in the answer.
+The thesis treated those symmetric clusters one at a time. The new paper, [*Cartier defects and Schubert blocks in incidence moduli and McKay geometry*](mckay_moduli_v7.pdf), looks at clusters that vary in families, with some of their points marked on coordinate axes. It computes what happens to the marks when all the points come together at the origin, and the answer is again given by Young diagrams.
 
-The first versions came out of a few iterations with Astra. I then completed the paper with Claude Opus 5.6, which checked the earlier version, extended it from two axes to any number, and wrote the Lean proofs. The paper, the Lean project and the Macaulay2 scripts are all [at the end of this post](#files).
+I went back to the thesis because I was curious how far I could push AI on a problem like this. At first it was stuck in small cases. After a few rounds of asking for more generality, it turned into something I like. The early iterations were with GPT-6 Astra. I then completed the paper with Claude Opus 5.6, which checked the earlier version, extended it from two axes to any number, and wrote the Lean proofs. The paper, the Lean project and the Macaulay2 scripts are all [at the end of this post](#files).
 
 ## Why mark points on two curves?
 
@@ -31,7 +31,7 @@ The McKay correspondence starts with the plane divided by a cyclic group, $\math
 
 So take a cluster of points $Z$ sitting at that crossing. The correspondence turns it into a module, and the basic numbers of that module depend on how $Z$ meets the two curves. That makes it natural to keep track of which points of $Z$ lie on each curve. Mark a few of them, then ask how much of the marking is left once everything has collided at the crossing.
 
-## Collided points keep a memory
+## Schemes and length
 
 Put two points on a line at $0$ and $\varepsilon$. They are the solutions of $x(x-\varepsilon)=0$. Let $\varepsilon$ go to zero and the equation becomes $x^2=0$. As a set, that's one point. As an equation it still has multiplicity two, and it can tell functions apart by their value *and* their first derivative at $0$.
 
@@ -47,13 +47,13 @@ Now mark one point of the cluster on the $u$-axis, at position $x$, and one on t
 
 ## Five boxes instead of six
 
-Each axis on its own is easy. The cluster meets the $u$-axis in $u^3=0$, and a mark at $x$ has to satisfy $x^3=0$. On the other axis, $y^2=0$. If the axes knew nothing about each other, there would be $3\times2=6$ monomials in $x$ and $y$.
+The cluster meets the $u$-axis in $u^3=0$, and a mark at $x$ has to satisfy $x^3=0$. On the other axis, $y^2=0$. If the two conditions were independent, there would be $3\times2=6$ monomials in $x$ and $y$.
 
 If we define the space of markings by letting the marks slide in from outside, as the paper does, the answer is
 
 $$\mathbb{C}[x,y]\,/\,(x^3,\;y^2,\;x^2y),$$
 
-which has length five. The corner $x^2y$ is gone.
+which has length five, because $x^2y$ is now zero.
 
 ::: {.fig .mid}
 ![](images/first-day.svg){.day fig-alt="Left: a 3 by 2 rectangle of boxes with the monomials 1, u, u squared, v, uv, u squared v. Right: the same rectangle for x and y, with the corner box x squared y crossed out."}
@@ -62,11 +62,11 @@ which has length five. The corner $x^2y$ is gone.
 On the left, the six monomials of the cluster. On the right, the five that survive for the marks.
 :::
 
-## Where the corner goes
+## Why the corner is missing
 
-The two axes share one thing, which is the origin. A function on the plane has a single value there, no matter which axis you restrict it to, and that's enough to kill the corner.
+The two axes meet at the origin, and a function on the plane has the same value there whichever axis you restrict it to. This gives an extra equation.
 
-To see it, let the cluster move a little. Its equations become $\widetilde F_1=u^3+\cdots$ and $\widetilde F_2=v^2+\cdots$, where the dots are small corrections. Saying that the mark $x$ lies on the cluster means that $u-x$ divides both equations along the $u$-axis, and the same goes for $v-y$ along the $v$-axis:
+To find it, let the cluster move a little. Its equations become $\widetilde F_1=u^3+\cdots$ and $\widetilde F_2=v^2+\cdots$, where the dots are small corrections. Saying that the mark $x$ lies on the cluster means that $u-x$ divides both equations along the $u$-axis, and the same goes for $v-y$ along the $v$-axis:
 
 $$\widetilde F_j(u,0)=(u-x)\,A_j(u),\qquad \widetilde F_j(0,v)=(v-y)\,B_j(v).$$
 
@@ -88,7 +88,7 @@ The order of the steps matters. If you freeze the cluster first and only then as
 
 ## When the corner stays
 
-Try a different cluster, $u^3+v^2=0$ and $uv=0$. It meets the axes in the same lengths, three and two. This time the second equation vanishes on both axes, so $a_2=b_2=0$, the determinant is zero for free, and $x^2y$ survives.
+Try a different cluster, $u^3+v^2=0$ and $uv=0$. It meets the axes in the same lengths, three and two. This time the second equation vanishes on both axes, so $a_2=b_2=0$, the determinant is zero whatever $x$ and $y$ are, and $x^2y$ survives.
 
 What separates the two clusters is how many equations it takes to cut them out on the cross $uv=0$ formed by the axes. The second cluster needs one, $u^3+v^2$. In that case its intersection with the cross is called a *Cartier divisor*. The first needs both $u^3$ and $v^2$.
 
@@ -98,7 +98,7 @@ $$\epsilon=c_1+c_2-\operatorname{length}(Z\cap\{uv=0\}),$$
 
 where $c_1$ and $c_2$ are the lengths on the two axes, is $1$ for the first cluster and $0$ for the second. I call it the Cartier defect. For two axes it's always $0$ or $1$, and it decides whether the corner is there.
 
-The shape of the picture has a meaning too. The full rectangle has one outer corner, and the five-box shape has two, $x^2$ and $xy$. Rings with a single outer corner in this sense are called *Gorenstein*. They have a built-in duality that matches each box with a partner, and the five-box shape has lost it.
+The full rectangle has one outer corner, and the five-box shape has two, $x^2$ and $xy$. Rings with a single outer corner in this sense are called *Gorenstein*. They have a built-in duality that matches each box with a partner, and the five-box shape has lost it.
 
 ## More marks, and Young diagrams
 
@@ -138,7 +138,7 @@ The paper works in $d$-dimensional space with $n$ coordinate axes, for any $2\le
 
 $$F_j|_{D_i}=a_{ji}\,x_i^{c_i}+\cdots.$$
 
-The numbers $a_{ji}$ form a matrix with one column per axis. Each pair of axes gives one relation of the kind we just saw, and its coefficients are the $2\times2$ minors of the two columns. If the columns are proportional, the minors vanish and the two axes don't get in each other's way.
+The numbers $a_{ji}$ form a matrix with one column per axis. Each pair of axes gives one relation of the kind we just saw, and its coefficients are the $2\times2$ minors of the two columns. If the columns are proportional, the minors vanish and the two axes don't affect each other.
 
 Proportional columns sort the axes into groups, which the paper calls blocks. A tuple of Young diagrams survives when all the axes with a full first row belong to the same group.
 
@@ -148,7 +148,7 @@ $$x^2+y^2+z^2=0,\qquad t\,y^2+xz+yz=0,\qquad s\,z^2+xy=0,$$
 
 $$\begin{pmatrix}a_{ji}\end{pmatrix}=\begin{pmatrix}1&1&1\\0&t&0\\0&0&s\end{pmatrix}.$$
 
-There are eight possible monomials, the corners of a cube. When $s$ and $t$ are both nonzero, no two columns are proportional and four survive. On the line $t=0$ the first two axes join up and there are five, and on the line $s=0$ the first and third do, again giving five. At $s=t=0$ all three columns agree and all eight come back at once.
+There are eight possible monomials, the corners of a cube. When $s$ and $t$ are both nonzero, no two columns are proportional and four survive. On the line $t=0$ the first two axes join up and there are five, and on the line $s=0$ the first and third do, again giving five. At $s=t=0$ all three columns are equal and all eight survive.
 
 ::: {.fig}
 ![](images/cube-day.svg){.day fig-alt="Four cubes with colored vertices. The number of surviving vertices is 4 for st nonzero, 5 for t=0, 5 for s=0, and 8 for s=t=0."}
@@ -159,7 +159,7 @@ Teal corners always survive. Orange ones survive because their axes are in the s
 
 ## The three theorems
 
-**Theorem A** describes the whole space of marked clusters near a given one, after normalization. Normalizing is a mild way to repair a space: it separates branches that run into each other and smooths out some of the singularities. The result is an explicit toric variety $X_{d,n}$ times an affine space,
+**Theorem A** describes the whole space of marked clusters near a given one, after normalization. Normalization separates branches that cross and removes singularities in codimension one. The result is an explicit toric variety $X_{d,n}$ times an affine space,
 
 $$X_{d,n}\times\mathbb{A}^s .$$
 
@@ -177,7 +177,7 @@ There are $N$ pairs of diagrams in total, and $K$ of them have two full first ro
 ![](images/mechanism-day.svg){.day fig-alt="A rectangle of all pairs of partitions. The upper right block, pairs with two full first rows, has coefficients in B/J. The rest has coefficients in B."}
 ![](images/mechanism-night.svg){.night fig-alt="A rectangle of all pairs of partitions. The upper right block, pairs with two full first rows, has coefficients in B/J. The rest has coefficients in B."}
 
-The same picture for any number of marks on two axes. Only the orange block notices the cluster moving.
+The same picture for any number of marks on two axes. Only the orange block depends on $J$.
 :::
 
 **Theorem C** is about a single cluster with any number of axes. It gives the length of the space of markings and the number of its outer corners, which is the number of groups of axes. It follows that the space is Gorenstein exactly when the cluster meets the axes in a Cartier divisor.
@@ -194,7 +194,7 @@ For $u^3=v^2=0$ these are $\beta_0=4$ and $\beta_2=5$. The $4$ counts the boxes 
 
 ## What has been checked
 
-AI did a large part of the mathematics here, including derivations and proofs, so it's fair to ask how much of it has been verified.
+AI did a large part of the mathematics here, including derivations and proofs. This is what has been verified and what hasn't.
 
 The algebra behind all three theorems is proved in Lean 4, with no `sorry` and no axioms beyond Lean's three standard ones. That covers the Schubert basis, the closure and its normality, the splitting in Theorem B, the lengths and outer corners in Theorem C, and the McKay ranks.
 
@@ -221,6 +221,8 @@ pixi run figures   # export the figures
 ```
 
 The checks take about half a minute. The Lean build downloads several GB the first time, and everything together needs about 13 GB of disk space. It has only been tested on Linux x86-64. On Windows, the Macaulay2 checks need WSL.
+
+The code is under the [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) license, and the paper and its figures are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## The paper
 
