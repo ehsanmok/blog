@@ -641,7 +641,7 @@
     "href": "posts/2027-01-01-the-missing-corner/index.html#files",
     "title": "The Missing Corner: Going Back to My Thesis with Lean and AI",
     "section": "Files",
-    "text": "Files\n\nPaper (PDF) and its LaTeX source\nLean project (zip), for Lean 4.37.0 and mathlib v4.37.0\nMacaulay2 and Python checks (zip), with saved logs\nMy 2013 thesis at the UBC Library\n\nTo check the Lean proofs, unzip the project and run these in its folder:\nlake exe cache get         # download compiled mathlib\nlake build                 # check every proof\nlake env lean Audit.lean   # list the axioms each theorem uses\nFor the computer algebra checks, install Macaulay2 1.22 and Python 3, then run python3 run_all.py. It takes about half a minute."
+    "text": "Files\n\nPaper (PDF) and its LaTeX source\nEverything in one zip: the paper, the Lean project, the Macaulay2 and Python checks, the figures and a README\nThe same files on GitHub: README, Lean proofs, Macaulay2 and Python checks\nMy 2013 thesis at the UBC Library\n\nTo reproduce everything, install pixi, unzip the package and run these in its folder:\npixi run checks    # 16 Macaulay2 and Python checks\npixi run lean      # build the Lean proofs and audit their axioms\npixi run paper     # compile the PDF\npixi run figures   # export the figures\nThe checks take about half a minute. The Lean build downloads several GB the first time, and everything together needs about 13 GB of disk space. It has only been tested on Linux x86-64. On Windows, the Macaulay2 checks need WSL."
   },
   {
     "objectID": "posts/2027-01-01-the-missing-corner/index.html#the-paper",

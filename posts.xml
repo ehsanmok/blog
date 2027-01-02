@@ -151,27 +151,32 @@ body:not(.quarto-dark) .fig img.night, body.quarto-dark .fig img.day { display: 
 <h2 class="anchored" data-anchor-id="files">Files</h2>
 <ul>
 <li><a href="mckay_moduli_v7.pdf">Paper (PDF)</a> and its <a href="mckay_moduli_v7.tex">LaTeX source</a></li>
-<li><a href="mckay-lean-v7.zip">Lean project (zip)</a>, for Lean 4.37.0 and mathlib v4.37.0</li>
-<li><a href="mckay-macaulay2-v7.zip">Macaulay2 and Python checks (zip)</a>, with saved logs</li>
+<li><a href="mckay-moduli.zip">Everything in one zip</a>: the paper, the Lean project, the Macaulay2 and Python checks, the figures and a README</li>
+<li>The same files on GitHub: <a href="https://github.com/ehsanmok/blog/tree/main/code/mckay-moduli#readme">README</a>, <a href="https://github.com/ehsanmok/blog/tree/main/code/mckay-moduli/lean">Lean proofs</a>, <a href="https://github.com/ehsanmok/blog/tree/main/code/mckay-moduli/checks">Macaulay2 and Python checks</a></li>
 <li><a href="https://open.library.ubc.ca/soa/cIRcle/collections/ubctheses/24/items/1.0074268">My 2013 thesis</a> at the UBC Library</li>
 </ul>
-<p>To check the Lean proofs, unzip the project and run these in its folder:</p>
+<p>To reproduce everything, install <a href="https://pixi.sh">pixi</a>, unzip the package and run these in its folder:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="ex" style="color: null;
 background-color: null;
-font-style: inherit;">lake</span> exe cache get         <span class="co" style="color: #5E5E5E;
+font-style: inherit;">pixi</span> run checks    <span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># download compiled mathlib</span></span>
+font-style: inherit;"># 16 Macaulay2 and Python checks</span></span>
 <span id="cb1-2"><span class="ex" style="color: null;
 background-color: null;
-font-style: inherit;">lake</span> build                 <span class="co" style="color: #5E5E5E;
+font-style: inherit;">pixi</span> run lean      <span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># check every proof</span></span>
+font-style: inherit;"># build the Lean proofs and audit their axioms</span></span>
 <span id="cb1-3"><span class="ex" style="color: null;
 background-color: null;
-font-style: inherit;">lake</span> env lean Audit.lean   <span class="co" style="color: #5E5E5E;
+font-style: inherit;">pixi</span> run paper     <span class="co" style="color: #5E5E5E;
 background-color: null;
-font-style: inherit;"># list the axioms each theorem uses</span></span></code></pre></div></div>
-<p>For the computer algebra checks, install Macaulay2 1.22 and Python 3, then run <code>python3 run_all.py</code>. It takes about half a minute.</p>
+font-style: inherit;"># compile the PDF</span></span>
+<span id="cb1-4"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">pixi</span> run figures   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># export the figures</span></span></code></pre></div></div>
+<p>The checks take about half a minute. The Lean build downloads several GB the first time, and everything together needs about 13 GB of disk space. It has only been tested on Linux x86-64. On Windows, the Macaulay2 checks need WSL.</p>
 </section>
 <section id="the-paper" class="level2">
 <h2 class="anchored" data-anchor-id="the-paper">The paper</h2>
