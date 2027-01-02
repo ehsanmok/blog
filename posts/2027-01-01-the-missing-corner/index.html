@@ -8,7 +8,7 @@
 
 <meta name="author" content="Ehsan M. Kermani">
 <meta name="dcterms.date" content="2027-01-01">
-<meta name="description" content="My 2013 thesis turned collided points into Young diagrams. A new paper marks some of those points, lets everything collide, and finds that a block of diagrams can go missing. The algebra is checked in Lean.">
+<meta name="description" content="I went back to my 2013 master’s thesis to see how far AI could push it. The result is a new paper, with its core algebra checked in Lean.">
 
 <title>The Missing Corner: Going Back to My Thesis with Lean and AI – Ehsan’s Blog</title>
 <style>
@@ -423,9 +423,9 @@ window.Quarto = {
    
   <ul>
   <li><a href="#why-mark-points-on-two-curves" id="toc-why-mark-points-on-two-curves" class="nav-link active" data-scroll-target="#why-mark-points-on-two-curves">Why mark points on two curves?</a></li>
-  <li><a href="#collided-points-keep-a-memory" id="toc-collided-points-keep-a-memory" class="nav-link" data-scroll-target="#collided-points-keep-a-memory">Collided points keep a memory</a></li>
+  <li><a href="#schemes-and-length" id="toc-schemes-and-length" class="nav-link" data-scroll-target="#schemes-and-length">Schemes and length</a></li>
   <li><a href="#five-boxes-instead-of-six" id="toc-five-boxes-instead-of-six" class="nav-link" data-scroll-target="#five-boxes-instead-of-six">Five boxes instead of six</a></li>
-  <li><a href="#where-the-corner-goes" id="toc-where-the-corner-goes" class="nav-link" data-scroll-target="#where-the-corner-goes">Where the corner goes</a></li>
+  <li><a href="#why-the-corner-is-missing" id="toc-why-the-corner-is-missing" class="nav-link" data-scroll-target="#why-the-corner-is-missing">Why the corner is missing</a></li>
   <li><a href="#when-the-corner-stays" id="toc-when-the-corner-stays" class="nav-link" data-scroll-target="#when-the-corner-stays">When the corner stays</a></li>
   <li><a href="#more-marks-and-young-diagrams" id="toc-more-marks-and-young-diagrams" class="nav-link" data-scroll-target="#more-marks-and-young-diagrams">More marks, and Young diagrams</a></li>
   <li><a href="#more-axes" id="toc-more-axes" class="nav-link" data-scroll-target="#more-axes">More axes</a></li>
@@ -453,7 +453,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    My 2013 thesis turned collided points into Young diagrams. A new paper marks some of those points, lets everything collide, and finds that a block of diagrams can go missing. The algebra is checked in Lean.
+    I went back to my 2013 master’s thesis to see how far AI could push it. The result is a new paper, with its core algebra checked in Lean.
   </div>
 </div>
 
@@ -492,15 +492,15 @@ body:not(.quarto-dark) .fig img.night, body.quarto-dark .fig img.day { display: 
 @media (max-width: 600px) { object.paper { display: none; } }
 </style>
 <p>In 2013 I wrote <a href="https://open.library.ubc.ca/soa/cIRcle/collections/ubctheses/24/items/1.0074268">a master’s thesis at UBC</a> about what the derived McKay correspondence does to clusters of points on a surface. For the most symmetric clusters, the answer is pure combinatorics: partitions go in, and colored skew partitions come out. (There’s <a href="../../posts/2013-09-09-hilbert-scheme-mckay-correspondence/index.html">an older post</a> about it.)</p>
-<p>Those symmetric clusters are isolated examples, though. A cluster can move, and its points can slide along curves, run into each other and separate again. The thesis didn’t say what happens then. The new paper, <a href="mckay_moduli_v7.pdf"><em>Cartier defects and Schubert blocks in incidence moduli and McKay geometry</em></a>, takes up one precise version of that question, and Young diagrams turn up again in the answer.</p>
-<p>The first versions came out of a few iterations with Astra. I then completed the paper with Claude Opus 5.6, which checked the earlier version, extended it from two axes to any number, and wrote the Lean proofs. The paper, the Lean project and the Macaulay2 scripts are all <a href="#files">at the end of this post</a>.</p>
+<p>The thesis treated those symmetric clusters one at a time. The new paper, <a href="mckay_moduli_v7.pdf"><em>Cartier defects and Schubert blocks in incidence moduli and McKay geometry</em></a>, looks at clusters that vary in families, with some of their points marked on coordinate axes. It computes what happens to the marks when all the points come together at the origin, and the answer is again given by Young diagrams.</p>
+<p>I went back to the thesis because I was curious how far I could push AI on a problem like this. At first it was stuck in small cases. After a few rounds of asking for more generality, it turned into something I like. The early iterations were with GPT-6 Astra. I then completed the paper with Claude Opus 5.6, which checked the earlier version, extended it from two axes to any number, and wrote the Lean proofs. The paper, the Lean project and the Macaulay2 scripts are all <a href="#files">at the end of this post</a>.</p>
 <section id="why-mark-points-on-two-curves" class="level2">
 <h2 class="anchored" data-anchor-id="why-mark-points-on-two-curves">Why mark points on two curves?</h2>
 <p>The McKay correspondence starts with the plane divided by a cyclic group, <span class="math inline">\(\mathbb{C}^2/\mu_r\)</span>. That quotient has a singular point at the origin. Resolving it replaces the point with a chain of curves, and where two neighboring curves cross, the surface looks like an ordinary plane with coordinates <span class="math inline">\(u\)</span> and <span class="math inline">\(v\)</span>. The two curves are the two axes.</p>
 <p>So take a cluster of points <span class="math inline">\(Z\)</span> sitting at that crossing. The correspondence turns it into a module, and the basic numbers of that module depend on how <span class="math inline">\(Z\)</span> meets the two curves. That makes it natural to keep track of which points of <span class="math inline">\(Z\)</span> lie on each curve. Mark a few of them, then ask how much of the marking is left once everything has collided at the crossing.</p>
 </section>
-<section id="collided-points-keep-a-memory" class="level2">
-<h2 class="anchored" data-anchor-id="collided-points-keep-a-memory">Collided points keep a memory</h2>
+<section id="schemes-and-length" class="level2">
+<h2 class="anchored" data-anchor-id="schemes-and-length">Schemes and length</h2>
 <p>Put two points on a line at <span class="math inline">\(0\)</span> and <span class="math inline">\(\varepsilon\)</span>. They are the solutions of <span class="math inline">\(x(x-\varepsilon)=0\)</span>. Let <span class="math inline">\(\varepsilon\)</span> go to zero and the equation becomes <span class="math inline">\(x^2=0\)</span>. As a set, that’s one point. As an equation it still has multiplicity two, and it can tell functions apart by their value <em>and</em> their first derivative at <span class="math inline">\(0\)</span>.</p>
 <p>A <em>scheme</em> is the object that keeps this extra information, and its <em>length</em> counts how much there is. In the plane, the equations</p>
 <p><span class="math display">\[u^3=0,\qquad v^2=0\]</span></p>
@@ -510,19 +510,19 @@ body:not(.quarto-dark) .fig img.night, body.quarto-dark .fig img.day { display: 
 </section>
 <section id="five-boxes-instead-of-six" class="level2">
 <h2 class="anchored" data-anchor-id="five-boxes-instead-of-six">Five boxes instead of six</h2>
-<p>Each axis on its own is easy. The cluster meets the <span class="math inline">\(u\)</span>-axis in <span class="math inline">\(u^3=0\)</span>, and a mark at <span class="math inline">\(x\)</span> has to satisfy <span class="math inline">\(x^3=0\)</span>. On the other axis, <span class="math inline">\(y^2=0\)</span>. If the axes knew nothing about each other, there would be <span class="math inline">\(3\times2=6\)</span> monomials in <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>.</p>
+<p>The cluster meets the <span class="math inline">\(u\)</span>-axis in <span class="math inline">\(u^3=0\)</span>, and a mark at <span class="math inline">\(x\)</span> has to satisfy <span class="math inline">\(x^3=0\)</span>. On the other axis, <span class="math inline">\(y^2=0\)</span>. If the two conditions were independent, there would be <span class="math inline">\(3\times2=6\)</span> monomials in <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>.</p>
 <p>If we define the space of markings by letting the marks slide in from outside, as the paper does, the answer is</p>
 <p><span class="math display">\[\mathbb{C}[x,y]\,/\,(x^3,\;y^2,\;x^2y),\]</span></p>
-<p>which has length five. The corner <span class="math inline">\(x^2y\)</span> is gone.</p>
+<p>which has length five, because <span class="math inline">\(x^2y\)</span> is now zero.</p>
 <div class="fig mid">
 <p><img src="images/first-day.svg" class="day img-fluid" alt="Left: a 3 by 2 rectangle of boxes with the monomials 1, u, u squared, v, uv, u squared v. Right: the same rectangle for x and y, with the corner box x squared y crossed out."> <img src="images/first-night.svg" class="night img-fluid" alt="Left: a 3 by 2 rectangle of boxes with the monomials 1, u, u squared, v, uv, u squared v. Right: the same rectangle for x and y, with the corner box x squared y crossed out."></p>
 <p>On the left, the six monomials of the cluster. On the right, the five that survive for the marks.</p>
 </div>
 </section>
-<section id="where-the-corner-goes" class="level2">
-<h2 class="anchored" data-anchor-id="where-the-corner-goes">Where the corner goes</h2>
-<p>The two axes share one thing, which is the origin. A function on the plane has a single value there, no matter which axis you restrict it to, and that’s enough to kill the corner.</p>
-<p>To see it, let the cluster move a little. Its equations become <span class="math inline">\(\widetilde F_1=u^3+\cdots\)</span> and <span class="math inline">\(\widetilde F_2=v^2+\cdots\)</span>, where the dots are small corrections. Saying that the mark <span class="math inline">\(x\)</span> lies on the cluster means that <span class="math inline">\(u-x\)</span> divides both equations along the <span class="math inline">\(u\)</span>-axis, and the same goes for <span class="math inline">\(v-y\)</span> along the <span class="math inline">\(v\)</span>-axis:</p>
+<section id="why-the-corner-is-missing" class="level2">
+<h2 class="anchored" data-anchor-id="why-the-corner-is-missing">Why the corner is missing</h2>
+<p>The two axes meet at the origin, and a function on the plane has the same value there whichever axis you restrict it to. This gives an extra equation.</p>
+<p>To find it, let the cluster move a little. Its equations become <span class="math inline">\(\widetilde F_1=u^3+\cdots\)</span> and <span class="math inline">\(\widetilde F_2=v^2+\cdots\)</span>, where the dots are small corrections. Saying that the mark <span class="math inline">\(x\)</span> lies on the cluster means that <span class="math inline">\(u-x\)</span> divides both equations along the <span class="math inline">\(u\)</span>-axis, and the same goes for <span class="math inline">\(v-y\)</span> along the <span class="math inline">\(v\)</span>-axis:</p>
 <p><span class="math display">\[\widetilde F_j(u,0)=(u-x)\,A_j(u),\qquad \widetilde F_j(0,v)=(v-y)\,B_j(v).\]</span></p>
 <p>Write <span class="math inline">\(a_j=A_j(0)\)</span> and <span class="math inline">\(b_j=B_j(0)\)</span>. At the origin both lines compute the same number <span class="math inline">\(\widetilde F_j(0,0)\)</span>, so</p>
 <p><span class="math display">\[x\,a_j=y\,b_j\qquad\text{for } j=1,2.\]</span></p>
@@ -535,12 +535,12 @@ body:not(.quarto-dark) .fig img.night, body.quarto-dark .fig img.day { display: 
 </section>
 <section id="when-the-corner-stays" class="level2">
 <h2 class="anchored" data-anchor-id="when-the-corner-stays">When the corner stays</h2>
-<p>Try a different cluster, <span class="math inline">\(u^3+v^2=0\)</span> and <span class="math inline">\(uv=0\)</span>. It meets the axes in the same lengths, three and two. This time the second equation vanishes on both axes, so <span class="math inline">\(a_2=b_2=0\)</span>, the determinant is zero for free, and <span class="math inline">\(x^2y\)</span> survives.</p>
+<p>Try a different cluster, <span class="math inline">\(u^3+v^2=0\)</span> and <span class="math inline">\(uv=0\)</span>. It meets the axes in the same lengths, three and two. This time the second equation vanishes on both axes, so <span class="math inline">\(a_2=b_2=0\)</span>, the determinant is zero whatever <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are, and <span class="math inline">\(x^2y\)</span> survives.</p>
 <p>What separates the two clusters is how many equations it takes to cut them out on the cross <span class="math inline">\(uv=0\)</span> formed by the axes. The second cluster needs one, <span class="math inline">\(u^3+v^2\)</span>. In that case its intersection with the cross is called a <em>Cartier divisor</em>. The first needs both <span class="math inline">\(u^3\)</span> and <span class="math inline">\(v^2\)</span>.</p>
 <p>You can also read this off from lengths. On the cross, the first cluster has the basis <span class="math inline">\(1,u,u^2,v\)</span> and length <span class="math inline">\(4\)</span>. The second has length <span class="math inline">\(5=3+2\)</span>. The difference</p>
 <p><span class="math display">\[\epsilon=c_1+c_2-\operatorname{length}(Z\cap\{uv=0\}),\]</span></p>
 <p>where <span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> are the lengths on the two axes, is <span class="math inline">\(1\)</span> for the first cluster and <span class="math inline">\(0\)</span> for the second. I call it the Cartier defect. For two axes it’s always <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>, and it decides whether the corner is there.</p>
-<p>The shape of the picture has a meaning too. The full rectangle has one outer corner, and the five-box shape has two, <span class="math inline">\(x^2\)</span> and <span class="math inline">\(xy\)</span>. Rings with a single outer corner in this sense are called <em>Gorenstein</em>. They have a built-in duality that matches each box with a partner, and the five-box shape has lost it.</p>
+<p>The full rectangle has one outer corner, and the five-box shape has two, <span class="math inline">\(x^2\)</span> and <span class="math inline">\(xy\)</span>. Rings with a single outer corner in this sense are called <em>Gorenstein</em>. They have a built-in duality that matches each box with a partner, and the five-box shape has lost it.</p>
 </section>
 <section id="more-marks-and-young-diagrams" class="level2">
 <h2 class="anchored" data-anchor-id="more-marks-and-young-diagrams">More marks, and Young diagrams</h2>
@@ -567,12 +567,12 @@ body:not(.quarto-dark) .fig img.night, body.quarto-dark .fig img.day { display: 
 <h2 class="anchored" data-anchor-id="more-axes">More axes</h2>
 <p>The paper works in <span class="math inline">\(d\)</span>-dimensional space with <span class="math inline">\(n\)</span> coordinate axes, for any <span class="math inline">\(2\le n\le d\)</span> and any cluster at the origin cut out by <span class="math inline">\(d\)</span> equations. Each axis gets at least one mark, and fewer marks than the cluster’s length there. Record how the equations start on each axis:</p>
 <p><span class="math display">\[F_j|_{D_i}=a_{ji}\,x_i^{c_i}+\cdots.\]</span></p>
-<p>The numbers <span class="math inline">\(a_{ji}\)</span> form a matrix with one column per axis. Each pair of axes gives one relation of the kind we just saw, and its coefficients are the <span class="math inline">\(2\times2\)</span> minors of the two columns. If the columns are proportional, the minors vanish and the two axes don’t get in each other’s way.</p>
+<p>The numbers <span class="math inline">\(a_{ji}\)</span> form a matrix with one column per axis. Each pair of axes gives one relation of the kind we just saw, and its coefficients are the <span class="math inline">\(2\times2\)</span> minors of the two columns. If the columns are proportional, the minors vanish and the two axes don’t affect each other.</p>
 <p>Proportional columns sort the axes into groups, which the paper calls blocks. A tuple of Young diagrams survives when all the axes with a full first row belong to the same group.</p>
 <p>The smallest interesting case is in three-dimensional space, with one mark per axis and the cluster</p>
 <p><span class="math display">\[x^2+y^2+z^2=0,\qquad t\,y^2+xz+yz=0,\qquad s\,z^2+xy=0,\]</span></p>
 <p><span class="math display">\[\begin{pmatrix}a_{ji}\end{pmatrix}=\begin{pmatrix}1&amp;1&amp;1\\0&amp;t&amp;0\\0&amp;0&amp;s\end{pmatrix}.\]</span></p>
-<p>There are eight possible monomials, the corners of a cube. When <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> are both nonzero, no two columns are proportional and four survive. On the line <span class="math inline">\(t=0\)</span> the first two axes join up and there are five, and on the line <span class="math inline">\(s=0\)</span> the first and third do, again giving five. At <span class="math inline">\(s=t=0\)</span> all three columns agree and all eight come back at once.</p>
+<p>There are eight possible monomials, the corners of a cube. When <span class="math inline">\(s\)</span> and <span class="math inline">\(t\)</span> are both nonzero, no two columns are proportional and four survive. On the line <span class="math inline">\(t=0\)</span> the first two axes join up and there are five, and on the line <span class="math inline">\(s=0\)</span> the first and third do, again giving five. At <span class="math inline">\(s=t=0\)</span> all three columns are equal and all eight survive.</p>
 <div class="fig">
 <p><img src="images/cube-day.svg" class="day img-fluid" alt="Four cubes with colored vertices. The number of surviving vertices is 4 for st nonzero, 5 for t=0, 5 for s=0, and 8 for s=t=0."> <img src="images/cube-night.svg" class="night img-fluid" alt="Four cubes with colored vertices. The number of surviving vertices is 4 for st nonzero, 5 for t=0, 5 for s=0, and 8 for s=t=0."></p>
 <p>Teal corners always survive. Orange ones survive because their axes are in the same group, and hollow ones vanish.</p>
@@ -580,7 +580,7 @@ body:not(.quarto-dark) .fig img.night, body.quarto-dark .fig img.day { display: 
 </section>
 <section id="the-three-theorems" class="level2">
 <h2 class="anchored" data-anchor-id="the-three-theorems">The three theorems</h2>
-<p><strong>Theorem A</strong> describes the whole space of marked clusters near a given one, after normalization. Normalizing is a mild way to repair a space: it separates branches that run into each other and smooths out some of the singularities. The result is an explicit toric variety <span class="math inline">\(X_{d,n}\)</span> times an affine space,</p>
+<p><strong>Theorem A</strong> describes the whole space of marked clusters near a given one, after normalization. Normalization separates branches that cross and removes singularities in codimension one. The result is an explicit toric variety <span class="math inline">\(X_{d,n}\)</span> times an affine space,</p>
 <p><span class="math display">\[X_{d,n}\times\mathbb{A}^s .\]</span></p>
 <p>For two axes, <span class="math inline">\(X_{d,2}\)</span> is the cone over <span class="math inline">\(\mathbb{P}^d\times\mathbb{P}^1\)</span>. The equations of this cone are the relation <span class="math inline">\(a_1b_2-a_2b_1=0\)</span> from before, together with <span class="math inline">\(x\,a_j=y\,b_j\)</span>.</p>
 <p><strong>Theorem B</strong> handles families. Let the cluster vary over a base with coordinate ring <span class="math inline">\(B\)</span>, keeping its intersection with each axis fixed. For two axes, let <span class="math inline">\(J\subseteq B\)</span> be the ideal generated by the <span class="math inline">\(2\times2\)</span> minors. Then the functions on the space of markings split, as a <span class="math inline">\(B\)</span>-module, into</p>
@@ -589,7 +589,7 @@ body:not(.quarto-dark) .fig img.night, body.quarto-dark .fig img.day { display: 
 <p>There are <span class="math inline">\(N\)</span> pairs of diagrams in total, and <span class="math inline">\(K\)</span> of them have two full first rows. In the example with the parameter <span class="math inline">\(t\)</span>, this is <span class="math inline">\(B^{27}\oplus(B/(t))^9\)</span>.</p>
 <div class="fig">
 <p><img src="images/mechanism-day.svg" class="day img-fluid" alt="A rectangle of all pairs of partitions. The upper right block, pairs with two full first rows, has coefficients in B/J. The rest has coefficients in B."> <img src="images/mechanism-night.svg" class="night img-fluid" alt="A rectangle of all pairs of partitions. The upper right block, pairs with two full first rows, has coefficients in B/J. The rest has coefficients in B."></p>
-<p>The same picture for any number of marks on two axes. Only the orange block notices the cluster moving.</p>
+<p>The same picture for any number of marks on two axes. Only the orange block depends on <span class="math inline">\(J\)</span>.</p>
 </div>
 <p><strong>Theorem C</strong> is about a single cluster with any number of axes. It gives the length of the space of markings and the number of its outer corners, which is the number of groups of axes. It follows that the space is Gorenstein exactly when the cluster meets the axes in a Cartier divisor.</p>
 </section>
@@ -602,7 +602,7 @@ body:not(.quarto-dark) .fig img.night, body.quarto-dark .fig img.day { display: 
 </section>
 <section id="what-has-been-checked" class="level2">
 <h2 class="anchored" data-anchor-id="what-has-been-checked">What has been checked</h2>
-<p>AI did a large part of the mathematics here, including derivations and proofs, so it’s fair to ask how much of it has been verified.</p>
+<p>AI did a large part of the mathematics here, including derivations and proofs. This is what has been verified and what hasn’t.</p>
 <p>The algebra behind all three theorems is proved in Lean 4, with no <code>sorry</code> and no axioms beyond Lean’s three standard ones. That covers the Schubert basis, the closure and its normality, the splitting in Theorem B, the lengths and outer corners in Theorem C, and the McKay ranks.</p>
 <p>Lean doesn’t cover the step from this algebra to the actual Hilbert scheme, the space that parametrizes clusters. That step uses deformation theory, and Lean’s mathematics library doesn’t have Hilbert schemes yet. A density statement that relies on Bertini’s theorem and some smaller items are also outside Lean. The paper gives a proof or a reference for each of these, and Section 10 has the full list.</p>
 <p>Separately, Macaulay2 and Python scripts test particular cases. One of them starts from the definition of the marked space, without using the final formula, and checks 23 cases with two axes.</p>
@@ -622,6 +622,7 @@ body:not(.quarto-dark) .fig img.night, body.quarto-dark .fig img.day { display: 
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run paper     <span class="co"># compile the PDF</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">pixi</span> run figures   <span class="co"># export the figures</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The checks take about half a minute. The Lean build downloads several GB the first time, and everything together needs about 13 GB of disk space. It has only been tested on Linux x86-64. On Windows, the Macaulay2 checks need WSL.</p>
+<p>The code is under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a> license, and the paper and its figures are under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 </section>
 <section id="the-paper" class="level2">
 <h2 class="anchored" data-anchor-id="the-paper">The paper</h2>
