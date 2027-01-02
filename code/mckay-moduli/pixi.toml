@@ -1,0 +1,31 @@
+[workspace]
+name = "mckay-moduli"
+version = "7.0.0"
+description = "Cartier defects and Schubert blocks in incidence moduli and McKay geometry: paper, Lean proofs, and computer algebra checks"
+authors = ["Ehsan M. Kermani"]
+channels = ["conda-forge"]
+platforms = ["linux-64", "linux-aarch64", "osx-64", "osx-arm64", "win-64"]
+
+[dependencies]
+python = ">=3.14,<3.15"     # the scripts use only the standard library
+tectonic = ">=0.15"         # TeX engine; fetches the packages it needs on first use
+poppler = ">=25"            # pdftocairo, for the SVG and PNG figures
+git = ">=2.40"              # used by lake to fetch mathlib
+curl = ">=8"                # used by mathlib's cache
+
+[tasks]
+# one command for everything
+all = { depends-on = ["paper", "figures", "checks", "lean"], description = "Paper, figures, computer algebra checks, and Lean" }
+
+paper = { cmd = "tectonic paper/mckay_moduli.tex", env = { SOURCE_DATE_EPOCH = "1798761600" }, description = "Compile the paper to paper/mckay_moduli.pdf" }
+figures = { cmd = "python scripts/figures.py", env = { SOURCE_DATE_EPOCH = "1798761600" }, description = "Export the figures as PDF, SVG and PNG" }
+
+lean = { depends-on = ["lean-build", "lean-audit"], description = "Build the Lean project and audit its axioms" }
+setup-lean = { cmd = "python scripts/get_tools.py lean", description = "Download Lean 4.37.0 into .tools/" }
+lean-cache = { cmd = "python scripts/lean.py cache", depends-on = ["setup-lean"], description = "Download compiled mathlib" }
+lean-build = { cmd = "python scripts/lean.py build", depends-on = ["lean-cache"], description = "Check every Lean proof" }
+lean-audit = { cmd = "python scripts/lean.py audit", depends-on = ["lean-build"], description = "Fail on sorry or on a nonstandard axiom" }
+
+checks = { cmd = "python checks/run_all.py", depends-on = ["setup-m2"], description = "Run all 16 Macaulay2 and Python checks" }
+checks-python = { cmd = "python checks/run_all.py --python-only", description = "Run only the 3 Python checks" }
+setup-m2 = { cmd = "python scripts/get_tools.py m2", description = "Download Macaulay2 1.26.11 into .tools/" }

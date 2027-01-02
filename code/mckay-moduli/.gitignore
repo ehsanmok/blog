@@ -1,0 +1,8 @@
+.pixi/
+.tools/
+lean/.lake/
+__pycache__/
+*.aux
+*.out
+paper/*.log
+lean/build.log

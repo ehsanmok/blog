@@ -1,0 +1,6 @@
+(chart, 7, 11)
+(marked, 40, 5)
+(fiber, 4)
+                                                        2             2        2
+ideal (c3, c2, c1, c0, b3, b2, b1, b0, a3, a2, a1, a0, y , p*y, s*y, p , s*p, s  - p)
+PASS: direct non-complete-intersection (3,1) marked fibre equals predicted length four algebra

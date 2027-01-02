@@ -1,0 +1,19 @@
+marked mixed incidence at m^2
+                    2                    2                                                       2                                                        2                      2
+ideal (h*x - i*y + y , e*x - f*y, b*x - x  - c*y, f*h - e*i + e*y, c*h - b*i + i*x + b*y - x*y, f  - c*i - f*x + c*y, e*f - b*i + i*x + b*y - f*y - x*y, e  - b*h - e*y + i*y - y , c*e - b*f + f*x)
+           0 1  2 3 4
+(4, total: 1 9 16 9 1)
+        0: 1 .  . . .
+        1: . 9 16 9 .
+        2: . .  . . 1
+singular radical
+ideal (y, x, i, h, f, e, c, b)
+fiber
+                          2        2
+ideal (i, h, f, e, c, b, y , x*y, x )
+3
+image
+        2             2                       2    3    2            3                       2    2      2              2
+ideal (e f - c*e*h + f h - e*f*i, 2c*e*f - b*f  + f  - c h - c*f*i, e  - b*e*h + 2e*f*h - c*h  - e i, c*e  - b*e*f + e*f  - c*f*h)
+EXACT IDENTIFICATION: cone over P1 x P1 x P1
+ALL NON-COMPLETE-INTERSECTION CHECKS PASSED

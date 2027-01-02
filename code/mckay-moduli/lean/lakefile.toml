@@ -1,0 +1,17 @@
+name = "McKayModuli"
+version = "7.0.0"
+defaultTargets = ["McKayModuli"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.0"
+
+[[lean_lib]]
+name = "McKayModuli"
+leanOptions = [
+  { name = "linter.unusedSectionVars", value = false },
+  { name = "linter.unusedVariables", value = false },
+  { name = "linter.unusedSimpArgs", value = false },
+  { name = "linter.style.haveILetI", value = false },
+]

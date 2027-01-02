@@ -1,0 +1,7445 @@
+{
+  "cases": [
+    {
+      "c": 2,
+      "r": 2,
+      "p": 1,
+      "q": 1,
+      "cartier": 4,
+      "non_cartier": 3,
+      "removed": 1
+    },
+    {
+      "c": 2,
+      "r": 3,
+      "p": 1,
+      "q": 1,
+      "cartier": 6,
+      "non_cartier": 5,
+      "removed": 1
+    },
+    {
+      "c": 2,
+      "r": 3,
+      "p": 1,
+      "q": 2,
+      "cartier": 6,
+      "non_cartier": 4,
+      "removed": 2
+    },
+    {
+      "c": 2,
+      "r": 4,
+      "p": 1,
+      "q": 1,
+      "cartier": 8,
+      "non_cartier": 7,
+      "removed": 1
+    },
+    {
+      "c": 2,
+      "r": 4,
+      "p": 1,
+      "q": 2,
+      "cartier": 12,
+      "non_cartier": 9,
+      "removed": 3
+    },
+    {
+      "c": 2,
+      "r": 4,
+      "p": 1,
+      "q": 3,
+      "cartier": 8,
+      "non_cartier": 5,
+      "removed": 3
+    },
+    {
+      "c": 2,
+      "r": 5,
+      "p": 1,
+      "q": 1,
+      "cartier": 10,
+      "non_cartier": 9,
+      "removed": 1
+    },
+    {
+      "c": 2,
+      "r": 5,
+      "p": 1,
+      "q": 2,
+      "cartier": 20,
+      "non_cartier": 16,
+      "removed": 4
+    },
+    {
+      "c": 2,
+      "r": 5,
+      "p": 1,
+      "q": 3,
+      "cartier": 20,
+      "non_cartier": 14,
+      "removed": 6
+    },
+    {
+      "c": 2,
+      "r": 5,
+      "p": 1,
+      "q": 4,
+      "cartier": 10,
+      "non_cartier": 6,
+      "removed": 4
+    },
+    {
+      "c": 2,
+      "r": 6,
+      "p": 1,
+      "q": 1,
+      "cartier": 12,
+      "non_cartier": 11,
+      "removed": 1
+    },
+    {
+      "c": 2,
+      "r": 6,
+      "p": 1,
+      "q": 2,
+      "cartier": 30,
+      "non_cartier": 25,
+      "removed": 5
+    },
+    {
+      "c": 2,
+      "r": 6,
+      "p": 1,
+      "q": 3,
+      "cartier": 40,
+      "non_cartier": 30,
+      "removed": 10
+    },
+    {
+      "c": 2,
+      "r": 6,
+      "p": 1,
+      "q": 4,
+      "cartier": 30,
+      "non_cartier": 20,
+      "removed": 10
+    },
+    {
+      "c": 2,
+      "r": 6,
+      "p": 1,
+      "q": 5,
+      "cartier": 12,
+      "non_cartier": 7,
+      "removed": 5
+    },
+    {
+      "c": 2,
+      "r": 7,
+      "p": 1,
+      "q": 1,
+      "cartier": 14,
+      "non_cartier": 13,
+      "removed": 1
+    },
+    {
+      "c": 2,
+      "r": 7,
+      "p": 1,
+      "q": 2,
+      "cartier": 42,
+      "non_cartier": 36,
+      "removed": 6
+    },
+    {
+      "c": 2,
+      "r": 7,
+      "p": 1,
+      "q": 3,
+      "cartier": 70,
+      "non_cartier": 55,
+      "removed": 15
+    },
+    {
+      "c": 2,
+      "r": 7,
+      "p": 1,
+      "q": 4,
+      "cartier": 70,
+      "non_cartier": 50,
+      "removed": 20
+    },
+    {
+      "c": 2,
+      "r": 7,
+      "p": 1,
+      "q": 5,
+      "cartier": 42,
+      "non_cartier": 27,
+      "removed": 15
+    },
+    {
+      "c": 2,
+      "r": 7,
+      "p": 1,
+      "q": 6,
+      "cartier": 14,
+      "non_cartier": 8,
+      "removed": 6
+    },
+    {
+      "c": 2,
+      "r": 8,
+      "p": 1,
+      "q": 1,
+      "cartier": 16,
+      "non_cartier": 15,
+      "removed": 1
+    },
+    {
+      "c": 2,
+      "r": 8,
+      "p": 1,
+      "q": 2,
+      "cartier": 56,
+      "non_cartier": 49,
+      "removed": 7
+    },
+    {
+      "c": 2,
+      "r": 8,
+      "p": 1,
+      "q": 3,
+      "cartier": 112,
+      "non_cartier": 91,
+      "removed": 21
+    },
+    {
+      "c": 2,
+      "r": 8,
+      "p": 1,
+      "q": 4,
+      "cartier": 140,
+      "non_cartier": 105,
+      "removed": 35
+    },
+    {
+      "c": 2,
+      "r": 8,
+      "p": 1,
+      "q": 5,
+      "cartier": 112,
+      "non_cartier": 77,
+      "removed": 35
+    },
+    {
+      "c": 2,
+      "r": 8,
+      "p": 1,
+      "q": 6,
+      "cartier": 56,
+      "non_cartier": 35,
+      "removed": 21
+    },
+    {
+      "c": 2,
+      "r": 8,
+      "p": 1,
+      "q": 7,
+      "cartier": 16,
+      "non_cartier": 9,
+      "removed": 7
+    },
+    {
+      "c": 3,
+      "r": 2,
+      "p": 1,
+      "q": 1,
+      "cartier": 6,
+      "non_cartier": 5,
+      "removed": 1
+    },
+    {
+      "c": 3,
+      "r": 2,
+      "p": 2,
+      "q": 1,
+      "cartier": 6,
+      "non_cartier": 4,
+      "removed": 2
+    },
+    {
+      "c": 3,
+      "r": 3,
+      "p": 1,
+      "q": 1,
+      "cartier": 9,
+      "non_cartier": 8,
+      "removed": 1
+    },
+    {
+      "c": 3,
+      "r": 3,
+      "p": 1,
+      "q": 2,
+      "cartier": 9,
+      "non_cartier": 7,
+      "removed": 2
+    },
+    {
+      "c": 3,
+      "r": 3,
+      "p": 2,
+      "q": 1,
+      "cartier": 9,
+      "non_cartier": 7,
+      "removed": 2
+    },
+    {
+      "c": 3,
+      "r": 3,
+      "p": 2,
+      "q": 2,
+      "cartier": 9,
+      "non_cartier": 5,
+      "removed": 4
+    },
+    {
+      "c": 3,
+      "r": 4,
+      "p": 1,
+      "q": 1,
+      "cartier": 12,
+      "non_cartier": 11,
+      "removed": 1
+    },
+    {
+      "c": 3,
+      "r": 4,
+      "p": 1,
+      "q": 2,
+      "cartier": 18,
+      "non_cartier": 15,
+      "removed": 3
+    },
+    {
+      "c": 3,
+      "r": 4,
+      "p": 1,
+      "q": 3,
+      "cartier": 12,
+      "non_cartier": 9,
+      "removed": 3
+    },
+    {
+      "c": 3,
+      "r": 4,
+      "p": 2,
+      "q": 1,
+      "cartier": 12,
+      "non_cartier": 10,
+      "removed": 2
+    },
+    {
+      "c": 3,
+      "r": 4,
+      "p": 2,
+      "q": 2,
+      "cartier": 18,
+      "non_cartier": 12,
+      "removed": 6
+    },
+    {
+      "c": 3,
+      "r": 4,
+      "p": 2,
+      "q": 3,
+      "cartier": 12,
+      "non_cartier": 6,
+      "removed": 6
+    },
+    {
+      "c": 3,
+      "r": 5,
+      "p": 1,
+      "q": 1,
+      "cartier": 15,
+      "non_cartier": 14,
+      "removed": 1
+    },
+    {
+      "c": 3,
+      "r": 5,
+      "p": 1,
+      "q": 2,
+      "cartier": 30,
+      "non_cartier": 26,
+      "removed": 4
+    },
+    {
+      "c": 3,
+      "r": 5,
+      "p": 1,
+      "q": 3,
+      "cartier": 30,
+      "non_cartier": 24,
+      "removed": 6
+    },
+    {
+      "c": 3,
+      "r": 5,
+      "p": 1,
+      "q": 4,
+      "cartier": 15,
+      "non_cartier": 11,
+      "removed": 4
+    },
+    {
+      "c": 3,
+      "r": 5,
+      "p": 2,
+      "q": 1,
+      "cartier": 15,
+      "non_cartier": 13,
+      "removed": 2
+    },
+    {
+      "c": 3,
+      "r": 5,
+      "p": 2,
+      "q": 2,
+      "cartier": 30,
+      "non_cartier": 22,
+      "removed": 8
+    },
+    {
+      "c": 3,
+      "r": 5,
+      "p": 2,
+      "q": 3,
+      "cartier": 30,
+      "non_cartier": 18,
+      "removed": 12
+    },
+    {
+      "c": 3,
+      "r": 5,
+      "p": 2,
+      "q": 4,
+      "cartier": 15,
+      "non_cartier": 7,
+      "removed": 8
+    },
+    {
+      "c": 3,
+      "r": 6,
+      "p": 1,
+      "q": 1,
+      "cartier": 18,
+      "non_cartier": 17,
+      "removed": 1
+    },
+    {
+      "c": 3,
+      "r": 6,
+      "p": 1,
+      "q": 2,
+      "cartier": 45,
+      "non_cartier": 40,
+      "removed": 5
+    },
+    {
+      "c": 3,
+      "r": 6,
+      "p": 1,
+      "q": 3,
+      "cartier": 60,
+      "non_cartier": 50,
+      "removed": 10
+    },
+    {
+      "c": 3,
+      "r": 6,
+      "p": 1,
+      "q": 4,
+      "cartier": 45,
+      "non_cartier": 35,
+      "removed": 10
+    },
+    {
+      "c": 3,
+      "r": 6,
+      "p": 1,
+      "q": 5,
+      "cartier": 18,
+      "non_cartier": 13,
+      "removed": 5
+    },
+    {
+      "c": 3,
+      "r": 6,
+      "p": 2,
+      "q": 1,
+      "cartier": 18,
+      "non_cartier": 16,
+      "removed": 2
+    },
+    {
+      "c": 3,
+      "r": 6,
+      "p": 2,
+      "q": 2,
+      "cartier": 45,
+      "non_cartier": 35,
+      "removed": 10
+    },
+    {
+      "c": 3,
+      "r": 6,
+      "p": 2,
+      "q": 3,
+      "cartier": 60,
+      "non_cartier": 40,
+      "removed": 20
+    },
+    {
+      "c": 3,
+      "r": 6,
+      "p": 2,
+      "q": 4,
+      "cartier": 45,
+      "non_cartier": 25,
+      "removed": 20
+    },
+    {
+      "c": 3,
+      "r": 6,
+      "p": 2,
+      "q": 5,
+      "cartier": 18,
+      "non_cartier": 8,
+      "removed": 10
+    },
+    {
+      "c": 3,
+      "r": 7,
+      "p": 1,
+      "q": 1,
+      "cartier": 21,
+      "non_cartier": 20,
+      "removed": 1
+    },
+    {
+      "c": 3,
+      "r": 7,
+      "p": 1,
+      "q": 2,
+      "cartier": 63,
+      "non_cartier": 57,
+      "removed": 6
+    },
+    {
+      "c": 3,
+      "r": 7,
+      "p": 1,
+      "q": 3,
+      "cartier": 105,
+      "non_cartier": 90,
+      "removed": 15
+    },
+    {
+      "c": 3,
+      "r": 7,
+      "p": 1,
+      "q": 4,
+      "cartier": 105,
+      "non_cartier": 85,
+      "removed": 20
+    },
+    {
+      "c": 3,
+      "r": 7,
+      "p": 1,
+      "q": 5,
+      "cartier": 63,
+      "non_cartier": 48,
+      "removed": 15
+    },
+    {
+      "c": 3,
+      "r": 7,
+      "p": 1,
+      "q": 6,
+      "cartier": 21,
+      "non_cartier": 15,
+      "removed": 6
+    },
+    {
+      "c": 3,
+      "r": 7,
+      "p": 2,
+      "q": 1,
+      "cartier": 21,
+      "non_cartier": 19,
+      "removed": 2
+    },
+    {
+      "c": 3,
+      "r": 7,
+      "p": 2,
+      "q": 2,
+      "cartier": 63,
+      "non_cartier": 51,
+      "removed": 12
+    },
+    {
+      "c": 3,
+      "r": 7,
+      "p": 2,
+      "q": 3,
+      "cartier": 105,
+      "non_cartier": 75,
+      "removed": 30
+    },
+    {
+      "c": 3,
+      "r": 7,
+      "p": 2,
+      "q": 4,
+      "cartier": 105,
+      "non_cartier": 65,
+      "removed": 40
+    },
+    {
+      "c": 3,
+      "r": 7,
+      "p": 2,
+      "q": 5,
+      "cartier": 63,
+      "non_cartier": 33,
+      "removed": 30
+    },
+    {
+      "c": 3,
+      "r": 7,
+      "p": 2,
+      "q": 6,
+      "cartier": 21,
+      "non_cartier": 9,
+      "removed": 12
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 1,
+      "q": 1,
+      "cartier": 24,
+      "non_cartier": 23,
+      "removed": 1
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 1,
+      "q": 2,
+      "cartier": 84,
+      "non_cartier": 77,
+      "removed": 7
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 1,
+      "q": 3,
+      "cartier": 168,
+      "non_cartier": 147,
+      "removed": 21
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 1,
+      "q": 4,
+      "cartier": 210,
+      "non_cartier": 175,
+      "removed": 35
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 1,
+      "q": 5,
+      "cartier": 168,
+      "non_cartier": 133,
+      "removed": 35
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 1,
+      "q": 6,
+      "cartier": 84,
+      "non_cartier": 63,
+      "removed": 21
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 1,
+      "q": 7,
+      "cartier": 24,
+      "non_cartier": 17,
+      "removed": 7
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 2,
+      "q": 1,
+      "cartier": 24,
+      "non_cartier": 22,
+      "removed": 2
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 2,
+      "q": 2,
+      "cartier": 84,
+      "non_cartier": 70,
+      "removed": 14
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 2,
+      "q": 3,
+      "cartier": 168,
+      "non_cartier": 126,
+      "removed": 42
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 2,
+      "q": 4,
+      "cartier": 210,
+      "non_cartier": 140,
+      "removed": 70
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 2,
+      "q": 5,
+      "cartier": 168,
+      "non_cartier": 98,
+      "removed": 70
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 2,
+      "q": 6,
+      "cartier": 84,
+      "non_cartier": 42,
+      "removed": 42
+    },
+    {
+      "c": 3,
+      "r": 8,
+      "p": 2,
+      "q": 7,
+      "cartier": 24,
+      "non_cartier": 10,
+      "removed": 14
+    },
+    {
+      "c": 4,
+      "r": 2,
+      "p": 1,
+      "q": 1,
+      "cartier": 8,
+      "non_cartier": 7,
+      "removed": 1
+    },
+    {
+      "c": 4,
+      "r": 2,
+      "p": 2,
+      "q": 1,
+      "cartier": 12,
+      "non_cartier": 9,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 2,
+      "p": 3,
+      "q": 1,
+      "cartier": 8,
+      "non_cartier": 5,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 3,
+      "p": 1,
+      "q": 1,
+      "cartier": 12,
+      "non_cartier": 11,
+      "removed": 1
+    },
+    {
+      "c": 4,
+      "r": 3,
+      "p": 1,
+      "q": 2,
+      "cartier": 12,
+      "non_cartier": 10,
+      "removed": 2
+    },
+    {
+      "c": 4,
+      "r": 3,
+      "p": 2,
+      "q": 1,
+      "cartier": 18,
+      "non_cartier": 15,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 3,
+      "p": 2,
+      "q": 2,
+      "cartier": 18,
+      "non_cartier": 12,
+      "removed": 6
+    },
+    {
+      "c": 4,
+      "r": 3,
+      "p": 3,
+      "q": 1,
+      "cartier": 12,
+      "non_cartier": 9,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 3,
+      "p": 3,
+      "q": 2,
+      "cartier": 12,
+      "non_cartier": 6,
+      "removed": 6
+    },
+    {
+      "c": 4,
+      "r": 4,
+      "p": 1,
+      "q": 1,
+      "cartier": 16,
+      "non_cartier": 15,
+      "removed": 1
+    },
+    {
+      "c": 4,
+      "r": 4,
+      "p": 1,
+      "q": 2,
+      "cartier": 24,
+      "non_cartier": 21,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 4,
+      "p": 1,
+      "q": 3,
+      "cartier": 16,
+      "non_cartier": 13,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 4,
+      "p": 2,
+      "q": 1,
+      "cartier": 24,
+      "non_cartier": 21,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 4,
+      "p": 2,
+      "q": 2,
+      "cartier": 36,
+      "non_cartier": 27,
+      "removed": 9
+    },
+    {
+      "c": 4,
+      "r": 4,
+      "p": 2,
+      "q": 3,
+      "cartier": 24,
+      "non_cartier": 15,
+      "removed": 9
+    },
+    {
+      "c": 4,
+      "r": 4,
+      "p": 3,
+      "q": 1,
+      "cartier": 16,
+      "non_cartier": 13,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 4,
+      "p": 3,
+      "q": 2,
+      "cartier": 24,
+      "non_cartier": 15,
+      "removed": 9
+    },
+    {
+      "c": 4,
+      "r": 4,
+      "p": 3,
+      "q": 3,
+      "cartier": 16,
+      "non_cartier": 7,
+      "removed": 9
+    },
+    {
+      "c": 4,
+      "r": 5,
+      "p": 1,
+      "q": 1,
+      "cartier": 20,
+      "non_cartier": 19,
+      "removed": 1
+    },
+    {
+      "c": 4,
+      "r": 5,
+      "p": 1,
+      "q": 2,
+      "cartier": 40,
+      "non_cartier": 36,
+      "removed": 4
+    },
+    {
+      "c": 4,
+      "r": 5,
+      "p": 1,
+      "q": 3,
+      "cartier": 40,
+      "non_cartier": 34,
+      "removed": 6
+    },
+    {
+      "c": 4,
+      "r": 5,
+      "p": 1,
+      "q": 4,
+      "cartier": 20,
+      "non_cartier": 16,
+      "removed": 4
+    },
+    {
+      "c": 4,
+      "r": 5,
+      "p": 2,
+      "q": 1,
+      "cartier": 30,
+      "non_cartier": 27,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 5,
+      "p": 2,
+      "q": 2,
+      "cartier": 60,
+      "non_cartier": 48,
+      "removed": 12
+    },
+    {
+      "c": 4,
+      "r": 5,
+      "p": 2,
+      "q": 3,
+      "cartier": 60,
+      "non_cartier": 42,
+      "removed": 18
+    },
+    {
+      "c": 4,
+      "r": 5,
+      "p": 2,
+      "q": 4,
+      "cartier": 30,
+      "non_cartier": 18,
+      "removed": 12
+    },
+    {
+      "c": 4,
+      "r": 5,
+      "p": 3,
+      "q": 1,
+      "cartier": 20,
+      "non_cartier": 17,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 5,
+      "p": 3,
+      "q": 2,
+      "cartier": 40,
+      "non_cartier": 28,
+      "removed": 12
+    },
+    {
+      "c": 4,
+      "r": 5,
+      "p": 3,
+      "q": 3,
+      "cartier": 40,
+      "non_cartier": 22,
+      "removed": 18
+    },
+    {
+      "c": 4,
+      "r": 5,
+      "p": 3,
+      "q": 4,
+      "cartier": 20,
+      "non_cartier": 8,
+      "removed": 12
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 1,
+      "q": 1,
+      "cartier": 24,
+      "non_cartier": 23,
+      "removed": 1
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 1,
+      "q": 2,
+      "cartier": 60,
+      "non_cartier": 55,
+      "removed": 5
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 1,
+      "q": 3,
+      "cartier": 80,
+      "non_cartier": 70,
+      "removed": 10
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 1,
+      "q": 4,
+      "cartier": 60,
+      "non_cartier": 50,
+      "removed": 10
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 1,
+      "q": 5,
+      "cartier": 24,
+      "non_cartier": 19,
+      "removed": 5
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 2,
+      "q": 1,
+      "cartier": 36,
+      "non_cartier": 33,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 2,
+      "q": 2,
+      "cartier": 90,
+      "non_cartier": 75,
+      "removed": 15
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 2,
+      "q": 3,
+      "cartier": 120,
+      "non_cartier": 90,
+      "removed": 30
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 2,
+      "q": 4,
+      "cartier": 90,
+      "non_cartier": 60,
+      "removed": 30
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 2,
+      "q": 5,
+      "cartier": 36,
+      "non_cartier": 21,
+      "removed": 15
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 3,
+      "q": 1,
+      "cartier": 24,
+      "non_cartier": 21,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 3,
+      "q": 2,
+      "cartier": 60,
+      "non_cartier": 45,
+      "removed": 15
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 3,
+      "q": 3,
+      "cartier": 80,
+      "non_cartier": 50,
+      "removed": 30
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 3,
+      "q": 4,
+      "cartier": 60,
+      "non_cartier": 30,
+      "removed": 30
+    },
+    {
+      "c": 4,
+      "r": 6,
+      "p": 3,
+      "q": 5,
+      "cartier": 24,
+      "non_cartier": 9,
+      "removed": 15
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 1,
+      "q": 1,
+      "cartier": 28,
+      "non_cartier": 27,
+      "removed": 1
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 1,
+      "q": 2,
+      "cartier": 84,
+      "non_cartier": 78,
+      "removed": 6
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 1,
+      "q": 3,
+      "cartier": 140,
+      "non_cartier": 125,
+      "removed": 15
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 1,
+      "q": 4,
+      "cartier": 140,
+      "non_cartier": 120,
+      "removed": 20
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 1,
+      "q": 5,
+      "cartier": 84,
+      "non_cartier": 69,
+      "removed": 15
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 1,
+      "q": 6,
+      "cartier": 28,
+      "non_cartier": 22,
+      "removed": 6
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 2,
+      "q": 1,
+      "cartier": 42,
+      "non_cartier": 39,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 2,
+      "q": 2,
+      "cartier": 126,
+      "non_cartier": 108,
+      "removed": 18
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 2,
+      "q": 3,
+      "cartier": 210,
+      "non_cartier": 165,
+      "removed": 45
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 2,
+      "q": 4,
+      "cartier": 210,
+      "non_cartier": 150,
+      "removed": 60
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 2,
+      "q": 5,
+      "cartier": 126,
+      "non_cartier": 81,
+      "removed": 45
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 2,
+      "q": 6,
+      "cartier": 42,
+      "non_cartier": 24,
+      "removed": 18
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 3,
+      "q": 1,
+      "cartier": 28,
+      "non_cartier": 25,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 3,
+      "q": 2,
+      "cartier": 84,
+      "non_cartier": 66,
+      "removed": 18
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 3,
+      "q": 3,
+      "cartier": 140,
+      "non_cartier": 95,
+      "removed": 45
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 3,
+      "q": 4,
+      "cartier": 140,
+      "non_cartier": 80,
+      "removed": 60
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 3,
+      "q": 5,
+      "cartier": 84,
+      "non_cartier": 39,
+      "removed": 45
+    },
+    {
+      "c": 4,
+      "r": 7,
+      "p": 3,
+      "q": 6,
+      "cartier": 28,
+      "non_cartier": 10,
+      "removed": 18
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 1,
+      "q": 1,
+      "cartier": 32,
+      "non_cartier": 31,
+      "removed": 1
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 1,
+      "q": 2,
+      "cartier": 112,
+      "non_cartier": 105,
+      "removed": 7
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 1,
+      "q": 3,
+      "cartier": 224,
+      "non_cartier": 203,
+      "removed": 21
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 1,
+      "q": 4,
+      "cartier": 280,
+      "non_cartier": 245,
+      "removed": 35
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 1,
+      "q": 5,
+      "cartier": 224,
+      "non_cartier": 189,
+      "removed": 35
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 1,
+      "q": 6,
+      "cartier": 112,
+      "non_cartier": 91,
+      "removed": 21
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 1,
+      "q": 7,
+      "cartier": 32,
+      "non_cartier": 25,
+      "removed": 7
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 2,
+      "q": 1,
+      "cartier": 48,
+      "non_cartier": 45,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 2,
+      "q": 2,
+      "cartier": 168,
+      "non_cartier": 147,
+      "removed": 21
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 2,
+      "q": 3,
+      "cartier": 336,
+      "non_cartier": 273,
+      "removed": 63
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 2,
+      "q": 4,
+      "cartier": 420,
+      "non_cartier": 315,
+      "removed": 105
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 2,
+      "q": 5,
+      "cartier": 336,
+      "non_cartier": 231,
+      "removed": 105
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 2,
+      "q": 6,
+      "cartier": 168,
+      "non_cartier": 105,
+      "removed": 63
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 2,
+      "q": 7,
+      "cartier": 48,
+      "non_cartier": 27,
+      "removed": 21
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 3,
+      "q": 1,
+      "cartier": 32,
+      "non_cartier": 29,
+      "removed": 3
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 3,
+      "q": 2,
+      "cartier": 112,
+      "non_cartier": 91,
+      "removed": 21
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 3,
+      "q": 3,
+      "cartier": 224,
+      "non_cartier": 161,
+      "removed": 63
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 3,
+      "q": 4,
+      "cartier": 280,
+      "non_cartier": 175,
+      "removed": 105
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 3,
+      "q": 5,
+      "cartier": 224,
+      "non_cartier": 119,
+      "removed": 105
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 3,
+      "q": 6,
+      "cartier": 112,
+      "non_cartier": 49,
+      "removed": 63
+    },
+    {
+      "c": 4,
+      "r": 8,
+      "p": 3,
+      "q": 7,
+      "cartier": 32,
+      "non_cartier": 11,
+      "removed": 21
+    },
+    {
+      "c": 5,
+      "r": 2,
+      "p": 1,
+      "q": 1,
+      "cartier": 10,
+      "non_cartier": 9,
+      "removed": 1
+    },
+    {
+      "c": 5,
+      "r": 2,
+      "p": 2,
+      "q": 1,
+      "cartier": 20,
+      "non_cartier": 16,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 2,
+      "p": 3,
+      "q": 1,
+      "cartier": 20,
+      "non_cartier": 14,
+      "removed": 6
+    },
+    {
+      "c": 5,
+      "r": 2,
+      "p": 4,
+      "q": 1,
+      "cartier": 10,
+      "non_cartier": 6,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 3,
+      "p": 1,
+      "q": 1,
+      "cartier": 15,
+      "non_cartier": 14,
+      "removed": 1
+    },
+    {
+      "c": 5,
+      "r": 3,
+      "p": 1,
+      "q": 2,
+      "cartier": 15,
+      "non_cartier": 13,
+      "removed": 2
+    },
+    {
+      "c": 5,
+      "r": 3,
+      "p": 2,
+      "q": 1,
+      "cartier": 30,
+      "non_cartier": 26,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 3,
+      "p": 2,
+      "q": 2,
+      "cartier": 30,
+      "non_cartier": 22,
+      "removed": 8
+    },
+    {
+      "c": 5,
+      "r": 3,
+      "p": 3,
+      "q": 1,
+      "cartier": 30,
+      "non_cartier": 24,
+      "removed": 6
+    },
+    {
+      "c": 5,
+      "r": 3,
+      "p": 3,
+      "q": 2,
+      "cartier": 30,
+      "non_cartier": 18,
+      "removed": 12
+    },
+    {
+      "c": 5,
+      "r": 3,
+      "p": 4,
+      "q": 1,
+      "cartier": 15,
+      "non_cartier": 11,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 3,
+      "p": 4,
+      "q": 2,
+      "cartier": 15,
+      "non_cartier": 7,
+      "removed": 8
+    },
+    {
+      "c": 5,
+      "r": 4,
+      "p": 1,
+      "q": 1,
+      "cartier": 20,
+      "non_cartier": 19,
+      "removed": 1
+    },
+    {
+      "c": 5,
+      "r": 4,
+      "p": 1,
+      "q": 2,
+      "cartier": 30,
+      "non_cartier": 27,
+      "removed": 3
+    },
+    {
+      "c": 5,
+      "r": 4,
+      "p": 1,
+      "q": 3,
+      "cartier": 20,
+      "non_cartier": 17,
+      "removed": 3
+    },
+    {
+      "c": 5,
+      "r": 4,
+      "p": 2,
+      "q": 1,
+      "cartier": 40,
+      "non_cartier": 36,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 4,
+      "p": 2,
+      "q": 2,
+      "cartier": 60,
+      "non_cartier": 48,
+      "removed": 12
+    },
+    {
+      "c": 5,
+      "r": 4,
+      "p": 2,
+      "q": 3,
+      "cartier": 40,
+      "non_cartier": 28,
+      "removed": 12
+    },
+    {
+      "c": 5,
+      "r": 4,
+      "p": 3,
+      "q": 1,
+      "cartier": 40,
+      "non_cartier": 34,
+      "removed": 6
+    },
+    {
+      "c": 5,
+      "r": 4,
+      "p": 3,
+      "q": 2,
+      "cartier": 60,
+      "non_cartier": 42,
+      "removed": 18
+    },
+    {
+      "c": 5,
+      "r": 4,
+      "p": 3,
+      "q": 3,
+      "cartier": 40,
+      "non_cartier": 22,
+      "removed": 18
+    },
+    {
+      "c": 5,
+      "r": 4,
+      "p": 4,
+      "q": 1,
+      "cartier": 20,
+      "non_cartier": 16,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 4,
+      "p": 4,
+      "q": 2,
+      "cartier": 30,
+      "non_cartier": 18,
+      "removed": 12
+    },
+    {
+      "c": 5,
+      "r": 4,
+      "p": 4,
+      "q": 3,
+      "cartier": 20,
+      "non_cartier": 8,
+      "removed": 12
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 1,
+      "q": 1,
+      "cartier": 25,
+      "non_cartier": 24,
+      "removed": 1
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 1,
+      "q": 2,
+      "cartier": 50,
+      "non_cartier": 46,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 1,
+      "q": 3,
+      "cartier": 50,
+      "non_cartier": 44,
+      "removed": 6
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 1,
+      "q": 4,
+      "cartier": 25,
+      "non_cartier": 21,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 2,
+      "q": 1,
+      "cartier": 50,
+      "non_cartier": 46,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 2,
+      "q": 2,
+      "cartier": 100,
+      "non_cartier": 84,
+      "removed": 16
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 2,
+      "q": 3,
+      "cartier": 100,
+      "non_cartier": 76,
+      "removed": 24
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 2,
+      "q": 4,
+      "cartier": 50,
+      "non_cartier": 34,
+      "removed": 16
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 3,
+      "q": 1,
+      "cartier": 50,
+      "non_cartier": 44,
+      "removed": 6
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 3,
+      "q": 2,
+      "cartier": 100,
+      "non_cartier": 76,
+      "removed": 24
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 3,
+      "q": 3,
+      "cartier": 100,
+      "non_cartier": 64,
+      "removed": 36
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 3,
+      "q": 4,
+      "cartier": 50,
+      "non_cartier": 26,
+      "removed": 24
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 4,
+      "q": 1,
+      "cartier": 25,
+      "non_cartier": 21,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 4,
+      "q": 2,
+      "cartier": 50,
+      "non_cartier": 34,
+      "removed": 16
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 4,
+      "q": 3,
+      "cartier": 50,
+      "non_cartier": 26,
+      "removed": 24
+    },
+    {
+      "c": 5,
+      "r": 5,
+      "p": 4,
+      "q": 4,
+      "cartier": 25,
+      "non_cartier": 9,
+      "removed": 16
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 1,
+      "q": 1,
+      "cartier": 30,
+      "non_cartier": 29,
+      "removed": 1
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 1,
+      "q": 2,
+      "cartier": 75,
+      "non_cartier": 70,
+      "removed": 5
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 1,
+      "q": 3,
+      "cartier": 100,
+      "non_cartier": 90,
+      "removed": 10
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 1,
+      "q": 4,
+      "cartier": 75,
+      "non_cartier": 65,
+      "removed": 10
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 1,
+      "q": 5,
+      "cartier": 30,
+      "non_cartier": 25,
+      "removed": 5
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 2,
+      "q": 1,
+      "cartier": 60,
+      "non_cartier": 56,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 2,
+      "q": 2,
+      "cartier": 150,
+      "non_cartier": 130,
+      "removed": 20
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 2,
+      "q": 3,
+      "cartier": 200,
+      "non_cartier": 160,
+      "removed": 40
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 2,
+      "q": 4,
+      "cartier": 150,
+      "non_cartier": 110,
+      "removed": 40
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 2,
+      "q": 5,
+      "cartier": 60,
+      "non_cartier": 40,
+      "removed": 20
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 3,
+      "q": 1,
+      "cartier": 60,
+      "non_cartier": 54,
+      "removed": 6
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 3,
+      "q": 2,
+      "cartier": 150,
+      "non_cartier": 120,
+      "removed": 30
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 3,
+      "q": 3,
+      "cartier": 200,
+      "non_cartier": 140,
+      "removed": 60
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 3,
+      "q": 4,
+      "cartier": 150,
+      "non_cartier": 90,
+      "removed": 60
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 3,
+      "q": 5,
+      "cartier": 60,
+      "non_cartier": 30,
+      "removed": 30
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 4,
+      "q": 1,
+      "cartier": 30,
+      "non_cartier": 26,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 4,
+      "q": 2,
+      "cartier": 75,
+      "non_cartier": 55,
+      "removed": 20
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 4,
+      "q": 3,
+      "cartier": 100,
+      "non_cartier": 60,
+      "removed": 40
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 4,
+      "q": 4,
+      "cartier": 75,
+      "non_cartier": 35,
+      "removed": 40
+    },
+    {
+      "c": 5,
+      "r": 6,
+      "p": 4,
+      "q": 5,
+      "cartier": 30,
+      "non_cartier": 10,
+      "removed": 20
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 1,
+      "q": 1,
+      "cartier": 35,
+      "non_cartier": 34,
+      "removed": 1
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 1,
+      "q": 2,
+      "cartier": 105,
+      "non_cartier": 99,
+      "removed": 6
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 1,
+      "q": 3,
+      "cartier": 175,
+      "non_cartier": 160,
+      "removed": 15
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 1,
+      "q": 4,
+      "cartier": 175,
+      "non_cartier": 155,
+      "removed": 20
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 1,
+      "q": 5,
+      "cartier": 105,
+      "non_cartier": 90,
+      "removed": 15
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 1,
+      "q": 6,
+      "cartier": 35,
+      "non_cartier": 29,
+      "removed": 6
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 2,
+      "q": 1,
+      "cartier": 70,
+      "non_cartier": 66,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 2,
+      "q": 2,
+      "cartier": 210,
+      "non_cartier": 186,
+      "removed": 24
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 2,
+      "q": 3,
+      "cartier": 350,
+      "non_cartier": 290,
+      "removed": 60
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 2,
+      "q": 4,
+      "cartier": 350,
+      "non_cartier": 270,
+      "removed": 80
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 2,
+      "q": 5,
+      "cartier": 210,
+      "non_cartier": 150,
+      "removed": 60
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 2,
+      "q": 6,
+      "cartier": 70,
+      "non_cartier": 46,
+      "removed": 24
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 3,
+      "q": 1,
+      "cartier": 70,
+      "non_cartier": 64,
+      "removed": 6
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 3,
+      "q": 2,
+      "cartier": 210,
+      "non_cartier": 174,
+      "removed": 36
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 3,
+      "q": 3,
+      "cartier": 350,
+      "non_cartier": 260,
+      "removed": 90
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 3,
+      "q": 4,
+      "cartier": 350,
+      "non_cartier": 230,
+      "removed": 120
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 3,
+      "q": 5,
+      "cartier": 210,
+      "non_cartier": 120,
+      "removed": 90
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 3,
+      "q": 6,
+      "cartier": 70,
+      "non_cartier": 34,
+      "removed": 36
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 4,
+      "q": 1,
+      "cartier": 35,
+      "non_cartier": 31,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 4,
+      "q": 2,
+      "cartier": 105,
+      "non_cartier": 81,
+      "removed": 24
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 4,
+      "q": 3,
+      "cartier": 175,
+      "non_cartier": 115,
+      "removed": 60
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 4,
+      "q": 4,
+      "cartier": 175,
+      "non_cartier": 95,
+      "removed": 80
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 4,
+      "q": 5,
+      "cartier": 105,
+      "non_cartier": 45,
+      "removed": 60
+    },
+    {
+      "c": 5,
+      "r": 7,
+      "p": 4,
+      "q": 6,
+      "cartier": 35,
+      "non_cartier": 11,
+      "removed": 24
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 1,
+      "q": 1,
+      "cartier": 40,
+      "non_cartier": 39,
+      "removed": 1
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 1,
+      "q": 2,
+      "cartier": 140,
+      "non_cartier": 133,
+      "removed": 7
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 1,
+      "q": 3,
+      "cartier": 280,
+      "non_cartier": 259,
+      "removed": 21
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 1,
+      "q": 4,
+      "cartier": 350,
+      "non_cartier": 315,
+      "removed": 35
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 1,
+      "q": 5,
+      "cartier": 280,
+      "non_cartier": 245,
+      "removed": 35
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 1,
+      "q": 6,
+      "cartier": 140,
+      "non_cartier": 119,
+      "removed": 21
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 1,
+      "q": 7,
+      "cartier": 40,
+      "non_cartier": 33,
+      "removed": 7
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 2,
+      "q": 1,
+      "cartier": 80,
+      "non_cartier": 76,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 2,
+      "q": 2,
+      "cartier": 280,
+      "non_cartier": 252,
+      "removed": 28
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 2,
+      "q": 3,
+      "cartier": 560,
+      "non_cartier": 476,
+      "removed": 84
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 2,
+      "q": 4,
+      "cartier": 700,
+      "non_cartier": 560,
+      "removed": 140
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 2,
+      "q": 5,
+      "cartier": 560,
+      "non_cartier": 420,
+      "removed": 140
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 2,
+      "q": 6,
+      "cartier": 280,
+      "non_cartier": 196,
+      "removed": 84
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 2,
+      "q": 7,
+      "cartier": 80,
+      "non_cartier": 52,
+      "removed": 28
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 3,
+      "q": 1,
+      "cartier": 80,
+      "non_cartier": 74,
+      "removed": 6
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 3,
+      "q": 2,
+      "cartier": 280,
+      "non_cartier": 238,
+      "removed": 42
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 3,
+      "q": 3,
+      "cartier": 560,
+      "non_cartier": 434,
+      "removed": 126
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 3,
+      "q": 4,
+      "cartier": 700,
+      "non_cartier": 490,
+      "removed": 210
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 3,
+      "q": 5,
+      "cartier": 560,
+      "non_cartier": 350,
+      "removed": 210
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 3,
+      "q": 6,
+      "cartier": 280,
+      "non_cartier": 154,
+      "removed": 126
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 3,
+      "q": 7,
+      "cartier": 80,
+      "non_cartier": 38,
+      "removed": 42
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 4,
+      "q": 1,
+      "cartier": 40,
+      "non_cartier": 36,
+      "removed": 4
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 4,
+      "q": 2,
+      "cartier": 140,
+      "non_cartier": 112,
+      "removed": 28
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 4,
+      "q": 3,
+      "cartier": 280,
+      "non_cartier": 196,
+      "removed": 84
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 4,
+      "q": 4,
+      "cartier": 350,
+      "non_cartier": 210,
+      "removed": 140
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 4,
+      "q": 5,
+      "cartier": 280,
+      "non_cartier": 140,
+      "removed": 140
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 4,
+      "q": 6,
+      "cartier": 140,
+      "non_cartier": 56,
+      "removed": 84
+    },
+    {
+      "c": 5,
+      "r": 8,
+      "p": 4,
+      "q": 7,
+      "cartier": 40,
+      "non_cartier": 12,
+      "removed": 28
+    },
+    {
+      "c": 6,
+      "r": 2,
+      "p": 1,
+      "q": 1,
+      "cartier": 12,
+      "non_cartier": 11,
+      "removed": 1
+    },
+    {
+      "c": 6,
+      "r": 2,
+      "p": 2,
+      "q": 1,
+      "cartier": 30,
+      "non_cartier": 25,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 2,
+      "p": 3,
+      "q": 1,
+      "cartier": 40,
+      "non_cartier": 30,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 2,
+      "p": 4,
+      "q": 1,
+      "cartier": 30,
+      "non_cartier": 20,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 2,
+      "p": 5,
+      "q": 1,
+      "cartier": 12,
+      "non_cartier": 7,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 3,
+      "p": 1,
+      "q": 1,
+      "cartier": 18,
+      "non_cartier": 17,
+      "removed": 1
+    },
+    {
+      "c": 6,
+      "r": 3,
+      "p": 1,
+      "q": 2,
+      "cartier": 18,
+      "non_cartier": 16,
+      "removed": 2
+    },
+    {
+      "c": 6,
+      "r": 3,
+      "p": 2,
+      "q": 1,
+      "cartier": 45,
+      "non_cartier": 40,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 3,
+      "p": 2,
+      "q": 2,
+      "cartier": 45,
+      "non_cartier": 35,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 3,
+      "p": 3,
+      "q": 1,
+      "cartier": 60,
+      "non_cartier": 50,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 3,
+      "p": 3,
+      "q": 2,
+      "cartier": 60,
+      "non_cartier": 40,
+      "removed": 20
+    },
+    {
+      "c": 6,
+      "r": 3,
+      "p": 4,
+      "q": 1,
+      "cartier": 45,
+      "non_cartier": 35,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 3,
+      "p": 4,
+      "q": 2,
+      "cartier": 45,
+      "non_cartier": 25,
+      "removed": 20
+    },
+    {
+      "c": 6,
+      "r": 3,
+      "p": 5,
+      "q": 1,
+      "cartier": 18,
+      "non_cartier": 13,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 3,
+      "p": 5,
+      "q": 2,
+      "cartier": 18,
+      "non_cartier": 8,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 1,
+      "q": 1,
+      "cartier": 24,
+      "non_cartier": 23,
+      "removed": 1
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 1,
+      "q": 2,
+      "cartier": 36,
+      "non_cartier": 33,
+      "removed": 3
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 1,
+      "q": 3,
+      "cartier": 24,
+      "non_cartier": 21,
+      "removed": 3
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 2,
+      "q": 1,
+      "cartier": 60,
+      "non_cartier": 55,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 2,
+      "q": 2,
+      "cartier": 90,
+      "non_cartier": 75,
+      "removed": 15
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 2,
+      "q": 3,
+      "cartier": 60,
+      "non_cartier": 45,
+      "removed": 15
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 3,
+      "q": 1,
+      "cartier": 80,
+      "non_cartier": 70,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 3,
+      "q": 2,
+      "cartier": 120,
+      "non_cartier": 90,
+      "removed": 30
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 3,
+      "q": 3,
+      "cartier": 80,
+      "non_cartier": 50,
+      "removed": 30
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 4,
+      "q": 1,
+      "cartier": 60,
+      "non_cartier": 50,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 4,
+      "q": 2,
+      "cartier": 90,
+      "non_cartier": 60,
+      "removed": 30
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 4,
+      "q": 3,
+      "cartier": 60,
+      "non_cartier": 30,
+      "removed": 30
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 5,
+      "q": 1,
+      "cartier": 24,
+      "non_cartier": 19,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 5,
+      "q": 2,
+      "cartier": 36,
+      "non_cartier": 21,
+      "removed": 15
+    },
+    {
+      "c": 6,
+      "r": 4,
+      "p": 5,
+      "q": 3,
+      "cartier": 24,
+      "non_cartier": 9,
+      "removed": 15
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 1,
+      "q": 1,
+      "cartier": 30,
+      "non_cartier": 29,
+      "removed": 1
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 1,
+      "q": 2,
+      "cartier": 60,
+      "non_cartier": 56,
+      "removed": 4
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 1,
+      "q": 3,
+      "cartier": 60,
+      "non_cartier": 54,
+      "removed": 6
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 1,
+      "q": 4,
+      "cartier": 30,
+      "non_cartier": 26,
+      "removed": 4
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 2,
+      "q": 1,
+      "cartier": 75,
+      "non_cartier": 70,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 2,
+      "q": 2,
+      "cartier": 150,
+      "non_cartier": 130,
+      "removed": 20
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 2,
+      "q": 3,
+      "cartier": 150,
+      "non_cartier": 120,
+      "removed": 30
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 2,
+      "q": 4,
+      "cartier": 75,
+      "non_cartier": 55,
+      "removed": 20
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 3,
+      "q": 1,
+      "cartier": 100,
+      "non_cartier": 90,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 3,
+      "q": 2,
+      "cartier": 200,
+      "non_cartier": 160,
+      "removed": 40
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 3,
+      "q": 3,
+      "cartier": 200,
+      "non_cartier": 140,
+      "removed": 60
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 3,
+      "q": 4,
+      "cartier": 100,
+      "non_cartier": 60,
+      "removed": 40
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 4,
+      "q": 1,
+      "cartier": 75,
+      "non_cartier": 65,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 4,
+      "q": 2,
+      "cartier": 150,
+      "non_cartier": 110,
+      "removed": 40
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 4,
+      "q": 3,
+      "cartier": 150,
+      "non_cartier": 90,
+      "removed": 60
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 4,
+      "q": 4,
+      "cartier": 75,
+      "non_cartier": 35,
+      "removed": 40
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 5,
+      "q": 1,
+      "cartier": 30,
+      "non_cartier": 25,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 5,
+      "q": 2,
+      "cartier": 60,
+      "non_cartier": 40,
+      "removed": 20
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 5,
+      "q": 3,
+      "cartier": 60,
+      "non_cartier": 30,
+      "removed": 30
+    },
+    {
+      "c": 6,
+      "r": 5,
+      "p": 5,
+      "q": 4,
+      "cartier": 30,
+      "non_cartier": 10,
+      "removed": 20
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 1,
+      "q": 1,
+      "cartier": 36,
+      "non_cartier": 35,
+      "removed": 1
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 1,
+      "q": 2,
+      "cartier": 90,
+      "non_cartier": 85,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 1,
+      "q": 3,
+      "cartier": 120,
+      "non_cartier": 110,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 1,
+      "q": 4,
+      "cartier": 90,
+      "non_cartier": 80,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 1,
+      "q": 5,
+      "cartier": 36,
+      "non_cartier": 31,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 2,
+      "q": 1,
+      "cartier": 90,
+      "non_cartier": 85,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 2,
+      "q": 2,
+      "cartier": 225,
+      "non_cartier": 200,
+      "removed": 25
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 2,
+      "q": 3,
+      "cartier": 300,
+      "non_cartier": 250,
+      "removed": 50
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 2,
+      "q": 4,
+      "cartier": 225,
+      "non_cartier": 175,
+      "removed": 50
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 2,
+      "q": 5,
+      "cartier": 90,
+      "non_cartier": 65,
+      "removed": 25
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 3,
+      "q": 1,
+      "cartier": 120,
+      "non_cartier": 110,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 3,
+      "q": 2,
+      "cartier": 300,
+      "non_cartier": 250,
+      "removed": 50
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 3,
+      "q": 3,
+      "cartier": 400,
+      "non_cartier": 300,
+      "removed": 100
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 3,
+      "q": 4,
+      "cartier": 300,
+      "non_cartier": 200,
+      "removed": 100
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 3,
+      "q": 5,
+      "cartier": 120,
+      "non_cartier": 70,
+      "removed": 50
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 4,
+      "q": 1,
+      "cartier": 90,
+      "non_cartier": 80,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 4,
+      "q": 2,
+      "cartier": 225,
+      "non_cartier": 175,
+      "removed": 50
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 4,
+      "q": 3,
+      "cartier": 300,
+      "non_cartier": 200,
+      "removed": 100
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 4,
+      "q": 4,
+      "cartier": 225,
+      "non_cartier": 125,
+      "removed": 100
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 4,
+      "q": 5,
+      "cartier": 90,
+      "non_cartier": 40,
+      "removed": 50
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 5,
+      "q": 1,
+      "cartier": 36,
+      "non_cartier": 31,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 5,
+      "q": 2,
+      "cartier": 90,
+      "non_cartier": 65,
+      "removed": 25
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 5,
+      "q": 3,
+      "cartier": 120,
+      "non_cartier": 70,
+      "removed": 50
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 5,
+      "q": 4,
+      "cartier": 90,
+      "non_cartier": 40,
+      "removed": 50
+    },
+    {
+      "c": 6,
+      "r": 6,
+      "p": 5,
+      "q": 5,
+      "cartier": 36,
+      "non_cartier": 11,
+      "removed": 25
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 1,
+      "q": 1,
+      "cartier": 42,
+      "non_cartier": 41,
+      "removed": 1
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 1,
+      "q": 2,
+      "cartier": 126,
+      "non_cartier": 120,
+      "removed": 6
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 1,
+      "q": 3,
+      "cartier": 210,
+      "non_cartier": 195,
+      "removed": 15
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 1,
+      "q": 4,
+      "cartier": 210,
+      "non_cartier": 190,
+      "removed": 20
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 1,
+      "q": 5,
+      "cartier": 126,
+      "non_cartier": 111,
+      "removed": 15
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 1,
+      "q": 6,
+      "cartier": 42,
+      "non_cartier": 36,
+      "removed": 6
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 2,
+      "q": 1,
+      "cartier": 105,
+      "non_cartier": 100,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 2,
+      "q": 2,
+      "cartier": 315,
+      "non_cartier": 285,
+      "removed": 30
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 2,
+      "q": 3,
+      "cartier": 525,
+      "non_cartier": 450,
+      "removed": 75
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 2,
+      "q": 4,
+      "cartier": 525,
+      "non_cartier": 425,
+      "removed": 100
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 2,
+      "q": 5,
+      "cartier": 315,
+      "non_cartier": 240,
+      "removed": 75
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 2,
+      "q": 6,
+      "cartier": 105,
+      "non_cartier": 75,
+      "removed": 30
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 3,
+      "q": 1,
+      "cartier": 140,
+      "non_cartier": 130,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 3,
+      "q": 2,
+      "cartier": 420,
+      "non_cartier": 360,
+      "removed": 60
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 3,
+      "q": 3,
+      "cartier": 700,
+      "non_cartier": 550,
+      "removed": 150
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 3,
+      "q": 4,
+      "cartier": 700,
+      "non_cartier": 500,
+      "removed": 200
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 3,
+      "q": 5,
+      "cartier": 420,
+      "non_cartier": 270,
+      "removed": 150
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 3,
+      "q": 6,
+      "cartier": 140,
+      "non_cartier": 80,
+      "removed": 60
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 4,
+      "q": 1,
+      "cartier": 105,
+      "non_cartier": 95,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 4,
+      "q": 2,
+      "cartier": 315,
+      "non_cartier": 255,
+      "removed": 60
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 4,
+      "q": 3,
+      "cartier": 525,
+      "non_cartier": 375,
+      "removed": 150
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 4,
+      "q": 4,
+      "cartier": 525,
+      "non_cartier": 325,
+      "removed": 200
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 4,
+      "q": 5,
+      "cartier": 315,
+      "non_cartier": 165,
+      "removed": 150
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 4,
+      "q": 6,
+      "cartier": 105,
+      "non_cartier": 45,
+      "removed": 60
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 5,
+      "q": 1,
+      "cartier": 42,
+      "non_cartier": 37,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 5,
+      "q": 2,
+      "cartier": 126,
+      "non_cartier": 96,
+      "removed": 30
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 5,
+      "q": 3,
+      "cartier": 210,
+      "non_cartier": 135,
+      "removed": 75
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 5,
+      "q": 4,
+      "cartier": 210,
+      "non_cartier": 110,
+      "removed": 100
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 5,
+      "q": 5,
+      "cartier": 126,
+      "non_cartier": 51,
+      "removed": 75
+    },
+    {
+      "c": 6,
+      "r": 7,
+      "p": 5,
+      "q": 6,
+      "cartier": 42,
+      "non_cartier": 12,
+      "removed": 30
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 1,
+      "q": 1,
+      "cartier": 48,
+      "non_cartier": 47,
+      "removed": 1
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 1,
+      "q": 2,
+      "cartier": 168,
+      "non_cartier": 161,
+      "removed": 7
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 1,
+      "q": 3,
+      "cartier": 336,
+      "non_cartier": 315,
+      "removed": 21
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 1,
+      "q": 4,
+      "cartier": 420,
+      "non_cartier": 385,
+      "removed": 35
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 1,
+      "q": 5,
+      "cartier": 336,
+      "non_cartier": 301,
+      "removed": 35
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 1,
+      "q": 6,
+      "cartier": 168,
+      "non_cartier": 147,
+      "removed": 21
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 1,
+      "q": 7,
+      "cartier": 48,
+      "non_cartier": 41,
+      "removed": 7
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 2,
+      "q": 1,
+      "cartier": 120,
+      "non_cartier": 115,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 2,
+      "q": 2,
+      "cartier": 420,
+      "non_cartier": 385,
+      "removed": 35
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 2,
+      "q": 3,
+      "cartier": 840,
+      "non_cartier": 735,
+      "removed": 105
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 2,
+      "q": 4,
+      "cartier": 1050,
+      "non_cartier": 875,
+      "removed": 175
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 2,
+      "q": 5,
+      "cartier": 840,
+      "non_cartier": 665,
+      "removed": 175
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 2,
+      "q": 6,
+      "cartier": 420,
+      "non_cartier": 315,
+      "removed": 105
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 2,
+      "q": 7,
+      "cartier": 120,
+      "non_cartier": 85,
+      "removed": 35
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 3,
+      "q": 1,
+      "cartier": 160,
+      "non_cartier": 150,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 3,
+      "q": 2,
+      "cartier": 560,
+      "non_cartier": 490,
+      "removed": 70
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 3,
+      "q": 3,
+      "cartier": 1120,
+      "non_cartier": 910,
+      "removed": 210
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 3,
+      "q": 4,
+      "cartier": 1400,
+      "non_cartier": 1050,
+      "removed": 350
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 3,
+      "q": 5,
+      "cartier": 1120,
+      "non_cartier": 770,
+      "removed": 350
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 3,
+      "q": 6,
+      "cartier": 560,
+      "non_cartier": 350,
+      "removed": 210
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 3,
+      "q": 7,
+      "cartier": 160,
+      "non_cartier": 90,
+      "removed": 70
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 4,
+      "q": 1,
+      "cartier": 120,
+      "non_cartier": 110,
+      "removed": 10
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 4,
+      "q": 2,
+      "cartier": 420,
+      "non_cartier": 350,
+      "removed": 70
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 4,
+      "q": 3,
+      "cartier": 840,
+      "non_cartier": 630,
+      "removed": 210
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 4,
+      "q": 4,
+      "cartier": 1050,
+      "non_cartier": 700,
+      "removed": 350
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 4,
+      "q": 5,
+      "cartier": 840,
+      "non_cartier": 490,
+      "removed": 350
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 4,
+      "q": 6,
+      "cartier": 420,
+      "non_cartier": 210,
+      "removed": 210
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 4,
+      "q": 7,
+      "cartier": 120,
+      "non_cartier": 50,
+      "removed": 70
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 5,
+      "q": 1,
+      "cartier": 48,
+      "non_cartier": 43,
+      "removed": 5
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 5,
+      "q": 2,
+      "cartier": 168,
+      "non_cartier": 133,
+      "removed": 35
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 5,
+      "q": 3,
+      "cartier": 336,
+      "non_cartier": 231,
+      "removed": 105
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 5,
+      "q": 4,
+      "cartier": 420,
+      "non_cartier": 245,
+      "removed": 175
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 5,
+      "q": 5,
+      "cartier": 336,
+      "non_cartier": 161,
+      "removed": 175
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 5,
+      "q": 6,
+      "cartier": 168,
+      "non_cartier": 63,
+      "removed": 105
+    },
+    {
+      "c": 6,
+      "r": 8,
+      "p": 5,
+      "q": 7,
+      "cartier": 48,
+      "non_cartier": 13,
+      "removed": 35
+    },
+    {
+      "c": 7,
+      "r": 2,
+      "p": 1,
+      "q": 1,
+      "cartier": 14,
+      "non_cartier": 13,
+      "removed": 1
+    },
+    {
+      "c": 7,
+      "r": 2,
+      "p": 2,
+      "q": 1,
+      "cartier": 42,
+      "non_cartier": 36,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 2,
+      "p": 3,
+      "q": 1,
+      "cartier": 70,
+      "non_cartier": 55,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 2,
+      "p": 4,
+      "q": 1,
+      "cartier": 70,
+      "non_cartier": 50,
+      "removed": 20
+    },
+    {
+      "c": 7,
+      "r": 2,
+      "p": 5,
+      "q": 1,
+      "cartier": 42,
+      "non_cartier": 27,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 2,
+      "p": 6,
+      "q": 1,
+      "cartier": 14,
+      "non_cartier": 8,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 3,
+      "p": 1,
+      "q": 1,
+      "cartier": 21,
+      "non_cartier": 20,
+      "removed": 1
+    },
+    {
+      "c": 7,
+      "r": 3,
+      "p": 1,
+      "q": 2,
+      "cartier": 21,
+      "non_cartier": 19,
+      "removed": 2
+    },
+    {
+      "c": 7,
+      "r": 3,
+      "p": 2,
+      "q": 1,
+      "cartier": 63,
+      "non_cartier": 57,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 3,
+      "p": 2,
+      "q": 2,
+      "cartier": 63,
+      "non_cartier": 51,
+      "removed": 12
+    },
+    {
+      "c": 7,
+      "r": 3,
+      "p": 3,
+      "q": 1,
+      "cartier": 105,
+      "non_cartier": 90,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 3,
+      "p": 3,
+      "q": 2,
+      "cartier": 105,
+      "non_cartier": 75,
+      "removed": 30
+    },
+    {
+      "c": 7,
+      "r": 3,
+      "p": 4,
+      "q": 1,
+      "cartier": 105,
+      "non_cartier": 85,
+      "removed": 20
+    },
+    {
+      "c": 7,
+      "r": 3,
+      "p": 4,
+      "q": 2,
+      "cartier": 105,
+      "non_cartier": 65,
+      "removed": 40
+    },
+    {
+      "c": 7,
+      "r": 3,
+      "p": 5,
+      "q": 1,
+      "cartier": 63,
+      "non_cartier": 48,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 3,
+      "p": 5,
+      "q": 2,
+      "cartier": 63,
+      "non_cartier": 33,
+      "removed": 30
+    },
+    {
+      "c": 7,
+      "r": 3,
+      "p": 6,
+      "q": 1,
+      "cartier": 21,
+      "non_cartier": 15,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 3,
+      "p": 6,
+      "q": 2,
+      "cartier": 21,
+      "non_cartier": 9,
+      "removed": 12
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 1,
+      "q": 1,
+      "cartier": 28,
+      "non_cartier": 27,
+      "removed": 1
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 1,
+      "q": 2,
+      "cartier": 42,
+      "non_cartier": 39,
+      "removed": 3
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 1,
+      "q": 3,
+      "cartier": 28,
+      "non_cartier": 25,
+      "removed": 3
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 2,
+      "q": 1,
+      "cartier": 84,
+      "non_cartier": 78,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 2,
+      "q": 2,
+      "cartier": 126,
+      "non_cartier": 108,
+      "removed": 18
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 2,
+      "q": 3,
+      "cartier": 84,
+      "non_cartier": 66,
+      "removed": 18
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 3,
+      "q": 1,
+      "cartier": 140,
+      "non_cartier": 125,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 3,
+      "q": 2,
+      "cartier": 210,
+      "non_cartier": 165,
+      "removed": 45
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 3,
+      "q": 3,
+      "cartier": 140,
+      "non_cartier": 95,
+      "removed": 45
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 4,
+      "q": 1,
+      "cartier": 140,
+      "non_cartier": 120,
+      "removed": 20
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 4,
+      "q": 2,
+      "cartier": 210,
+      "non_cartier": 150,
+      "removed": 60
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 4,
+      "q": 3,
+      "cartier": 140,
+      "non_cartier": 80,
+      "removed": 60
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 5,
+      "q": 1,
+      "cartier": 84,
+      "non_cartier": 69,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 5,
+      "q": 2,
+      "cartier": 126,
+      "non_cartier": 81,
+      "removed": 45
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 5,
+      "q": 3,
+      "cartier": 84,
+      "non_cartier": 39,
+      "removed": 45
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 6,
+      "q": 1,
+      "cartier": 28,
+      "non_cartier": 22,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 6,
+      "q": 2,
+      "cartier": 42,
+      "non_cartier": 24,
+      "removed": 18
+    },
+    {
+      "c": 7,
+      "r": 4,
+      "p": 6,
+      "q": 3,
+      "cartier": 28,
+      "non_cartier": 10,
+      "removed": 18
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 1,
+      "q": 1,
+      "cartier": 35,
+      "non_cartier": 34,
+      "removed": 1
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 1,
+      "q": 2,
+      "cartier": 70,
+      "non_cartier": 66,
+      "removed": 4
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 1,
+      "q": 3,
+      "cartier": 70,
+      "non_cartier": 64,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 1,
+      "q": 4,
+      "cartier": 35,
+      "non_cartier": 31,
+      "removed": 4
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 2,
+      "q": 1,
+      "cartier": 105,
+      "non_cartier": 99,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 2,
+      "q": 2,
+      "cartier": 210,
+      "non_cartier": 186,
+      "removed": 24
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 2,
+      "q": 3,
+      "cartier": 210,
+      "non_cartier": 174,
+      "removed": 36
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 2,
+      "q": 4,
+      "cartier": 105,
+      "non_cartier": 81,
+      "removed": 24
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 3,
+      "q": 1,
+      "cartier": 175,
+      "non_cartier": 160,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 3,
+      "q": 2,
+      "cartier": 350,
+      "non_cartier": 290,
+      "removed": 60
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 3,
+      "q": 3,
+      "cartier": 350,
+      "non_cartier": 260,
+      "removed": 90
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 3,
+      "q": 4,
+      "cartier": 175,
+      "non_cartier": 115,
+      "removed": 60
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 4,
+      "q": 1,
+      "cartier": 175,
+      "non_cartier": 155,
+      "removed": 20
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 4,
+      "q": 2,
+      "cartier": 350,
+      "non_cartier": 270,
+      "removed": 80
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 4,
+      "q": 3,
+      "cartier": 350,
+      "non_cartier": 230,
+      "removed": 120
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 4,
+      "q": 4,
+      "cartier": 175,
+      "non_cartier": 95,
+      "removed": 80
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 5,
+      "q": 1,
+      "cartier": 105,
+      "non_cartier": 90,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 5,
+      "q": 2,
+      "cartier": 210,
+      "non_cartier": 150,
+      "removed": 60
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 5,
+      "q": 3,
+      "cartier": 210,
+      "non_cartier": 120,
+      "removed": 90
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 5,
+      "q": 4,
+      "cartier": 105,
+      "non_cartier": 45,
+      "removed": 60
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 6,
+      "q": 1,
+      "cartier": 35,
+      "non_cartier": 29,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 6,
+      "q": 2,
+      "cartier": 70,
+      "non_cartier": 46,
+      "removed": 24
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 6,
+      "q": 3,
+      "cartier": 70,
+      "non_cartier": 34,
+      "removed": 36
+    },
+    {
+      "c": 7,
+      "r": 5,
+      "p": 6,
+      "q": 4,
+      "cartier": 35,
+      "non_cartier": 11,
+      "removed": 24
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 1,
+      "q": 1,
+      "cartier": 42,
+      "non_cartier": 41,
+      "removed": 1
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 1,
+      "q": 2,
+      "cartier": 105,
+      "non_cartier": 100,
+      "removed": 5
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 1,
+      "q": 3,
+      "cartier": 140,
+      "non_cartier": 130,
+      "removed": 10
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 1,
+      "q": 4,
+      "cartier": 105,
+      "non_cartier": 95,
+      "removed": 10
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 1,
+      "q": 5,
+      "cartier": 42,
+      "non_cartier": 37,
+      "removed": 5
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 2,
+      "q": 1,
+      "cartier": 126,
+      "non_cartier": 120,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 2,
+      "q": 2,
+      "cartier": 315,
+      "non_cartier": 285,
+      "removed": 30
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 2,
+      "q": 3,
+      "cartier": 420,
+      "non_cartier": 360,
+      "removed": 60
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 2,
+      "q": 4,
+      "cartier": 315,
+      "non_cartier": 255,
+      "removed": 60
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 2,
+      "q": 5,
+      "cartier": 126,
+      "non_cartier": 96,
+      "removed": 30
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 3,
+      "q": 1,
+      "cartier": 210,
+      "non_cartier": 195,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 3,
+      "q": 2,
+      "cartier": 525,
+      "non_cartier": 450,
+      "removed": 75
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 3,
+      "q": 3,
+      "cartier": 700,
+      "non_cartier": 550,
+      "removed": 150
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 3,
+      "q": 4,
+      "cartier": 525,
+      "non_cartier": 375,
+      "removed": 150
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 3,
+      "q": 5,
+      "cartier": 210,
+      "non_cartier": 135,
+      "removed": 75
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 4,
+      "q": 1,
+      "cartier": 210,
+      "non_cartier": 190,
+      "removed": 20
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 4,
+      "q": 2,
+      "cartier": 525,
+      "non_cartier": 425,
+      "removed": 100
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 4,
+      "q": 3,
+      "cartier": 700,
+      "non_cartier": 500,
+      "removed": 200
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 4,
+      "q": 4,
+      "cartier": 525,
+      "non_cartier": 325,
+      "removed": 200
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 4,
+      "q": 5,
+      "cartier": 210,
+      "non_cartier": 110,
+      "removed": 100
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 5,
+      "q": 1,
+      "cartier": 126,
+      "non_cartier": 111,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 5,
+      "q": 2,
+      "cartier": 315,
+      "non_cartier": 240,
+      "removed": 75
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 5,
+      "q": 3,
+      "cartier": 420,
+      "non_cartier": 270,
+      "removed": 150
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 5,
+      "q": 4,
+      "cartier": 315,
+      "non_cartier": 165,
+      "removed": 150
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 5,
+      "q": 5,
+      "cartier": 126,
+      "non_cartier": 51,
+      "removed": 75
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 6,
+      "q": 1,
+      "cartier": 42,
+      "non_cartier": 36,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 6,
+      "q": 2,
+      "cartier": 105,
+      "non_cartier": 75,
+      "removed": 30
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 6,
+      "q": 3,
+      "cartier": 140,
+      "non_cartier": 80,
+      "removed": 60
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 6,
+      "q": 4,
+      "cartier": 105,
+      "non_cartier": 45,
+      "removed": 60
+    },
+    {
+      "c": 7,
+      "r": 6,
+      "p": 6,
+      "q": 5,
+      "cartier": 42,
+      "non_cartier": 12,
+      "removed": 30
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 1,
+      "q": 1,
+      "cartier": 49,
+      "non_cartier": 48,
+      "removed": 1
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 1,
+      "q": 2,
+      "cartier": 147,
+      "non_cartier": 141,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 1,
+      "q": 3,
+      "cartier": 245,
+      "non_cartier": 230,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 1,
+      "q": 4,
+      "cartier": 245,
+      "non_cartier": 225,
+      "removed": 20
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 1,
+      "q": 5,
+      "cartier": 147,
+      "non_cartier": 132,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 1,
+      "q": 6,
+      "cartier": 49,
+      "non_cartier": 43,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 2,
+      "q": 1,
+      "cartier": 147,
+      "non_cartier": 141,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 2,
+      "q": 2,
+      "cartier": 441,
+      "non_cartier": 405,
+      "removed": 36
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 2,
+      "q": 3,
+      "cartier": 735,
+      "non_cartier": 645,
+      "removed": 90
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 2,
+      "q": 4,
+      "cartier": 735,
+      "non_cartier": 615,
+      "removed": 120
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 2,
+      "q": 5,
+      "cartier": 441,
+      "non_cartier": 351,
+      "removed": 90
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 2,
+      "q": 6,
+      "cartier": 147,
+      "non_cartier": 111,
+      "removed": 36
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 3,
+      "q": 1,
+      "cartier": 245,
+      "non_cartier": 230,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 3,
+      "q": 2,
+      "cartier": 735,
+      "non_cartier": 645,
+      "removed": 90
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 3,
+      "q": 3,
+      "cartier": 1225,
+      "non_cartier": 1000,
+      "removed": 225
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 3,
+      "q": 4,
+      "cartier": 1225,
+      "non_cartier": 925,
+      "removed": 300
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 3,
+      "q": 5,
+      "cartier": 735,
+      "non_cartier": 510,
+      "removed": 225
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 3,
+      "q": 6,
+      "cartier": 245,
+      "non_cartier": 155,
+      "removed": 90
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 4,
+      "q": 1,
+      "cartier": 245,
+      "non_cartier": 225,
+      "removed": 20
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 4,
+      "q": 2,
+      "cartier": 735,
+      "non_cartier": 615,
+      "removed": 120
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 4,
+      "q": 3,
+      "cartier": 1225,
+      "non_cartier": 925,
+      "removed": 300
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 4,
+      "q": 4,
+      "cartier": 1225,
+      "non_cartier": 825,
+      "removed": 400
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 4,
+      "q": 5,
+      "cartier": 735,
+      "non_cartier": 435,
+      "removed": 300
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 4,
+      "q": 6,
+      "cartier": 245,
+      "non_cartier": 125,
+      "removed": 120
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 5,
+      "q": 1,
+      "cartier": 147,
+      "non_cartier": 132,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 5,
+      "q": 2,
+      "cartier": 441,
+      "non_cartier": 351,
+      "removed": 90
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 5,
+      "q": 3,
+      "cartier": 735,
+      "non_cartier": 510,
+      "removed": 225
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 5,
+      "q": 4,
+      "cartier": 735,
+      "non_cartier": 435,
+      "removed": 300
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 5,
+      "q": 5,
+      "cartier": 441,
+      "non_cartier": 216,
+      "removed": 225
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 5,
+      "q": 6,
+      "cartier": 147,
+      "non_cartier": 57,
+      "removed": 90
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 6,
+      "q": 1,
+      "cartier": 49,
+      "non_cartier": 43,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 6,
+      "q": 2,
+      "cartier": 147,
+      "non_cartier": 111,
+      "removed": 36
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 6,
+      "q": 3,
+      "cartier": 245,
+      "non_cartier": 155,
+      "removed": 90
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 6,
+      "q": 4,
+      "cartier": 245,
+      "non_cartier": 125,
+      "removed": 120
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 6,
+      "q": 5,
+      "cartier": 147,
+      "non_cartier": 57,
+      "removed": 90
+    },
+    {
+      "c": 7,
+      "r": 7,
+      "p": 6,
+      "q": 6,
+      "cartier": 49,
+      "non_cartier": 13,
+      "removed": 36
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 1,
+      "q": 1,
+      "cartier": 56,
+      "non_cartier": 55,
+      "removed": 1
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 1,
+      "q": 2,
+      "cartier": 196,
+      "non_cartier": 189,
+      "removed": 7
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 1,
+      "q": 3,
+      "cartier": 392,
+      "non_cartier": 371,
+      "removed": 21
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 1,
+      "q": 4,
+      "cartier": 490,
+      "non_cartier": 455,
+      "removed": 35
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 1,
+      "q": 5,
+      "cartier": 392,
+      "non_cartier": 357,
+      "removed": 35
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 1,
+      "q": 6,
+      "cartier": 196,
+      "non_cartier": 175,
+      "removed": 21
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 1,
+      "q": 7,
+      "cartier": 56,
+      "non_cartier": 49,
+      "removed": 7
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 2,
+      "q": 1,
+      "cartier": 168,
+      "non_cartier": 162,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 2,
+      "q": 2,
+      "cartier": 588,
+      "non_cartier": 546,
+      "removed": 42
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 2,
+      "q": 3,
+      "cartier": 1176,
+      "non_cartier": 1050,
+      "removed": 126
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 2,
+      "q": 4,
+      "cartier": 1470,
+      "non_cartier": 1260,
+      "removed": 210
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 2,
+      "q": 5,
+      "cartier": 1176,
+      "non_cartier": 966,
+      "removed": 210
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 2,
+      "q": 6,
+      "cartier": 588,
+      "non_cartier": 462,
+      "removed": 126
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 2,
+      "q": 7,
+      "cartier": 168,
+      "non_cartier": 126,
+      "removed": 42
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 3,
+      "q": 1,
+      "cartier": 280,
+      "non_cartier": 265,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 3,
+      "q": 2,
+      "cartier": 980,
+      "non_cartier": 875,
+      "removed": 105
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 3,
+      "q": 3,
+      "cartier": 1960,
+      "non_cartier": 1645,
+      "removed": 315
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 3,
+      "q": 4,
+      "cartier": 2450,
+      "non_cartier": 1925,
+      "removed": 525
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 3,
+      "q": 5,
+      "cartier": 1960,
+      "non_cartier": 1435,
+      "removed": 525
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 3,
+      "q": 6,
+      "cartier": 980,
+      "non_cartier": 665,
+      "removed": 315
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 3,
+      "q": 7,
+      "cartier": 280,
+      "non_cartier": 175,
+      "removed": 105
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 4,
+      "q": 1,
+      "cartier": 280,
+      "non_cartier": 260,
+      "removed": 20
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 4,
+      "q": 2,
+      "cartier": 980,
+      "non_cartier": 840,
+      "removed": 140
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 4,
+      "q": 3,
+      "cartier": 1960,
+      "non_cartier": 1540,
+      "removed": 420
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 4,
+      "q": 4,
+      "cartier": 2450,
+      "non_cartier": 1750,
+      "removed": 700
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 4,
+      "q": 5,
+      "cartier": 1960,
+      "non_cartier": 1260,
+      "removed": 700
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 4,
+      "q": 6,
+      "cartier": 980,
+      "non_cartier": 560,
+      "removed": 420
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 4,
+      "q": 7,
+      "cartier": 280,
+      "non_cartier": 140,
+      "removed": 140
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 5,
+      "q": 1,
+      "cartier": 168,
+      "non_cartier": 153,
+      "removed": 15
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 5,
+      "q": 2,
+      "cartier": 588,
+      "non_cartier": 483,
+      "removed": 105
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 5,
+      "q": 3,
+      "cartier": 1176,
+      "non_cartier": 861,
+      "removed": 315
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 5,
+      "q": 4,
+      "cartier": 1470,
+      "non_cartier": 945,
+      "removed": 525
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 5,
+      "q": 5,
+      "cartier": 1176,
+      "non_cartier": 651,
+      "removed": 525
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 5,
+      "q": 6,
+      "cartier": 588,
+      "non_cartier": 273,
+      "removed": 315
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 5,
+      "q": 7,
+      "cartier": 168,
+      "non_cartier": 63,
+      "removed": 105
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 6,
+      "q": 1,
+      "cartier": 56,
+      "non_cartier": 50,
+      "removed": 6
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 6,
+      "q": 2,
+      "cartier": 196,
+      "non_cartier": 154,
+      "removed": 42
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 6,
+      "q": 3,
+      "cartier": 392,
+      "non_cartier": 266,
+      "removed": 126
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 6,
+      "q": 4,
+      "cartier": 490,
+      "non_cartier": 280,
+      "removed": 210
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 6,
+      "q": 5,
+      "cartier": 392,
+      "non_cartier": 182,
+      "removed": 210
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 6,
+      "q": 6,
+      "cartier": 196,
+      "non_cartier": 70,
+      "removed": 126
+    },
+    {
+      "c": 7,
+      "r": 8,
+      "p": 6,
+      "q": 7,
+      "cartier": 56,
+      "non_cartier": 14,
+      "removed": 42
+    },
+    {
+      "c": 8,
+      "r": 2,
+      "p": 1,
+      "q": 1,
+      "cartier": 16,
+      "non_cartier": 15,
+      "removed": 1
+    },
+    {
+      "c": 8,
+      "r": 2,
+      "p": 2,
+      "q": 1,
+      "cartier": 56,
+      "non_cartier": 49,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 2,
+      "p": 3,
+      "q": 1,
+      "cartier": 112,
+      "non_cartier": 91,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 2,
+      "p": 4,
+      "q": 1,
+      "cartier": 140,
+      "non_cartier": 105,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 2,
+      "p": 5,
+      "q": 1,
+      "cartier": 112,
+      "non_cartier": 77,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 2,
+      "p": 6,
+      "q": 1,
+      "cartier": 56,
+      "non_cartier": 35,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 2,
+      "p": 7,
+      "q": 1,
+      "cartier": 16,
+      "non_cartier": 9,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 1,
+      "q": 1,
+      "cartier": 24,
+      "non_cartier": 23,
+      "removed": 1
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 1,
+      "q": 2,
+      "cartier": 24,
+      "non_cartier": 22,
+      "removed": 2
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 2,
+      "q": 1,
+      "cartier": 84,
+      "non_cartier": 77,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 2,
+      "q": 2,
+      "cartier": 84,
+      "non_cartier": 70,
+      "removed": 14
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 3,
+      "q": 1,
+      "cartier": 168,
+      "non_cartier": 147,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 3,
+      "q": 2,
+      "cartier": 168,
+      "non_cartier": 126,
+      "removed": 42
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 4,
+      "q": 1,
+      "cartier": 210,
+      "non_cartier": 175,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 4,
+      "q": 2,
+      "cartier": 210,
+      "non_cartier": 140,
+      "removed": 70
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 5,
+      "q": 1,
+      "cartier": 168,
+      "non_cartier": 133,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 5,
+      "q": 2,
+      "cartier": 168,
+      "non_cartier": 98,
+      "removed": 70
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 6,
+      "q": 1,
+      "cartier": 84,
+      "non_cartier": 63,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 6,
+      "q": 2,
+      "cartier": 84,
+      "non_cartier": 42,
+      "removed": 42
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 7,
+      "q": 1,
+      "cartier": 24,
+      "non_cartier": 17,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 3,
+      "p": 7,
+      "q": 2,
+      "cartier": 24,
+      "non_cartier": 10,
+      "removed": 14
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 1,
+      "q": 1,
+      "cartier": 32,
+      "non_cartier": 31,
+      "removed": 1
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 1,
+      "q": 2,
+      "cartier": 48,
+      "non_cartier": 45,
+      "removed": 3
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 1,
+      "q": 3,
+      "cartier": 32,
+      "non_cartier": 29,
+      "removed": 3
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 2,
+      "q": 1,
+      "cartier": 112,
+      "non_cartier": 105,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 2,
+      "q": 2,
+      "cartier": 168,
+      "non_cartier": 147,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 2,
+      "q": 3,
+      "cartier": 112,
+      "non_cartier": 91,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 3,
+      "q": 1,
+      "cartier": 224,
+      "non_cartier": 203,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 3,
+      "q": 2,
+      "cartier": 336,
+      "non_cartier": 273,
+      "removed": 63
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 3,
+      "q": 3,
+      "cartier": 224,
+      "non_cartier": 161,
+      "removed": 63
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 4,
+      "q": 1,
+      "cartier": 280,
+      "non_cartier": 245,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 4,
+      "q": 2,
+      "cartier": 420,
+      "non_cartier": 315,
+      "removed": 105
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 4,
+      "q": 3,
+      "cartier": 280,
+      "non_cartier": 175,
+      "removed": 105
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 5,
+      "q": 1,
+      "cartier": 224,
+      "non_cartier": 189,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 5,
+      "q": 2,
+      "cartier": 336,
+      "non_cartier": 231,
+      "removed": 105
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 5,
+      "q": 3,
+      "cartier": 224,
+      "non_cartier": 119,
+      "removed": 105
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 6,
+      "q": 1,
+      "cartier": 112,
+      "non_cartier": 91,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 6,
+      "q": 2,
+      "cartier": 168,
+      "non_cartier": 105,
+      "removed": 63
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 6,
+      "q": 3,
+      "cartier": 112,
+      "non_cartier": 49,
+      "removed": 63
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 7,
+      "q": 1,
+      "cartier": 32,
+      "non_cartier": 25,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 7,
+      "q": 2,
+      "cartier": 48,
+      "non_cartier": 27,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 4,
+      "p": 7,
+      "q": 3,
+      "cartier": 32,
+      "non_cartier": 11,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 1,
+      "q": 1,
+      "cartier": 40,
+      "non_cartier": 39,
+      "removed": 1
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 1,
+      "q": 2,
+      "cartier": 80,
+      "non_cartier": 76,
+      "removed": 4
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 1,
+      "q": 3,
+      "cartier": 80,
+      "non_cartier": 74,
+      "removed": 6
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 1,
+      "q": 4,
+      "cartier": 40,
+      "non_cartier": 36,
+      "removed": 4
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 2,
+      "q": 1,
+      "cartier": 140,
+      "non_cartier": 133,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 2,
+      "q": 2,
+      "cartier": 280,
+      "non_cartier": 252,
+      "removed": 28
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 2,
+      "q": 3,
+      "cartier": 280,
+      "non_cartier": 238,
+      "removed": 42
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 2,
+      "q": 4,
+      "cartier": 140,
+      "non_cartier": 112,
+      "removed": 28
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 3,
+      "q": 1,
+      "cartier": 280,
+      "non_cartier": 259,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 3,
+      "q": 2,
+      "cartier": 560,
+      "non_cartier": 476,
+      "removed": 84
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 3,
+      "q": 3,
+      "cartier": 560,
+      "non_cartier": 434,
+      "removed": 126
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 3,
+      "q": 4,
+      "cartier": 280,
+      "non_cartier": 196,
+      "removed": 84
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 4,
+      "q": 1,
+      "cartier": 350,
+      "non_cartier": 315,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 4,
+      "q": 2,
+      "cartier": 700,
+      "non_cartier": 560,
+      "removed": 140
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 4,
+      "q": 3,
+      "cartier": 700,
+      "non_cartier": 490,
+      "removed": 210
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 4,
+      "q": 4,
+      "cartier": 350,
+      "non_cartier": 210,
+      "removed": 140
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 5,
+      "q": 1,
+      "cartier": 280,
+      "non_cartier": 245,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 5,
+      "q": 2,
+      "cartier": 560,
+      "non_cartier": 420,
+      "removed": 140
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 5,
+      "q": 3,
+      "cartier": 560,
+      "non_cartier": 350,
+      "removed": 210
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 5,
+      "q": 4,
+      "cartier": 280,
+      "non_cartier": 140,
+      "removed": 140
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 6,
+      "q": 1,
+      "cartier": 140,
+      "non_cartier": 119,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 6,
+      "q": 2,
+      "cartier": 280,
+      "non_cartier": 196,
+      "removed": 84
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 6,
+      "q": 3,
+      "cartier": 280,
+      "non_cartier": 154,
+      "removed": 126
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 6,
+      "q": 4,
+      "cartier": 140,
+      "non_cartier": 56,
+      "removed": 84
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 7,
+      "q": 1,
+      "cartier": 40,
+      "non_cartier": 33,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 7,
+      "q": 2,
+      "cartier": 80,
+      "non_cartier": 52,
+      "removed": 28
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 7,
+      "q": 3,
+      "cartier": 80,
+      "non_cartier": 38,
+      "removed": 42
+    },
+    {
+      "c": 8,
+      "r": 5,
+      "p": 7,
+      "q": 4,
+      "cartier": 40,
+      "non_cartier": 12,
+      "removed": 28
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 1,
+      "q": 1,
+      "cartier": 48,
+      "non_cartier": 47,
+      "removed": 1
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 1,
+      "q": 2,
+      "cartier": 120,
+      "non_cartier": 115,
+      "removed": 5
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 1,
+      "q": 3,
+      "cartier": 160,
+      "non_cartier": 150,
+      "removed": 10
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 1,
+      "q": 4,
+      "cartier": 120,
+      "non_cartier": 110,
+      "removed": 10
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 1,
+      "q": 5,
+      "cartier": 48,
+      "non_cartier": 43,
+      "removed": 5
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 2,
+      "q": 1,
+      "cartier": 168,
+      "non_cartier": 161,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 2,
+      "q": 2,
+      "cartier": 420,
+      "non_cartier": 385,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 2,
+      "q": 3,
+      "cartier": 560,
+      "non_cartier": 490,
+      "removed": 70
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 2,
+      "q": 4,
+      "cartier": 420,
+      "non_cartier": 350,
+      "removed": 70
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 2,
+      "q": 5,
+      "cartier": 168,
+      "non_cartier": 133,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 3,
+      "q": 1,
+      "cartier": 336,
+      "non_cartier": 315,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 3,
+      "q": 2,
+      "cartier": 840,
+      "non_cartier": 735,
+      "removed": 105
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 3,
+      "q": 3,
+      "cartier": 1120,
+      "non_cartier": 910,
+      "removed": 210
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 3,
+      "q": 4,
+      "cartier": 840,
+      "non_cartier": 630,
+      "removed": 210
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 3,
+      "q": 5,
+      "cartier": 336,
+      "non_cartier": 231,
+      "removed": 105
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 4,
+      "q": 1,
+      "cartier": 420,
+      "non_cartier": 385,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 4,
+      "q": 2,
+      "cartier": 1050,
+      "non_cartier": 875,
+      "removed": 175
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 4,
+      "q": 3,
+      "cartier": 1400,
+      "non_cartier": 1050,
+      "removed": 350
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 4,
+      "q": 4,
+      "cartier": 1050,
+      "non_cartier": 700,
+      "removed": 350
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 4,
+      "q": 5,
+      "cartier": 420,
+      "non_cartier": 245,
+      "removed": 175
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 5,
+      "q": 1,
+      "cartier": 336,
+      "non_cartier": 301,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 5,
+      "q": 2,
+      "cartier": 840,
+      "non_cartier": 665,
+      "removed": 175
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 5,
+      "q": 3,
+      "cartier": 1120,
+      "non_cartier": 770,
+      "removed": 350
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 5,
+      "q": 4,
+      "cartier": 840,
+      "non_cartier": 490,
+      "removed": 350
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 5,
+      "q": 5,
+      "cartier": 336,
+      "non_cartier": 161,
+      "removed": 175
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 6,
+      "q": 1,
+      "cartier": 168,
+      "non_cartier": 147,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 6,
+      "q": 2,
+      "cartier": 420,
+      "non_cartier": 315,
+      "removed": 105
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 6,
+      "q": 3,
+      "cartier": 560,
+      "non_cartier": 350,
+      "removed": 210
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 6,
+      "q": 4,
+      "cartier": 420,
+      "non_cartier": 210,
+      "removed": 210
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 6,
+      "q": 5,
+      "cartier": 168,
+      "non_cartier": 63,
+      "removed": 105
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 7,
+      "q": 1,
+      "cartier": 48,
+      "non_cartier": 41,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 7,
+      "q": 2,
+      "cartier": 120,
+      "non_cartier": 85,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 7,
+      "q": 3,
+      "cartier": 160,
+      "non_cartier": 90,
+      "removed": 70
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 7,
+      "q": 4,
+      "cartier": 120,
+      "non_cartier": 50,
+      "removed": 70
+    },
+    {
+      "c": 8,
+      "r": 6,
+      "p": 7,
+      "q": 5,
+      "cartier": 48,
+      "non_cartier": 13,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 1,
+      "q": 1,
+      "cartier": 56,
+      "non_cartier": 55,
+      "removed": 1
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 1,
+      "q": 2,
+      "cartier": 168,
+      "non_cartier": 162,
+      "removed": 6
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 1,
+      "q": 3,
+      "cartier": 280,
+      "non_cartier": 265,
+      "removed": 15
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 1,
+      "q": 4,
+      "cartier": 280,
+      "non_cartier": 260,
+      "removed": 20
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 1,
+      "q": 5,
+      "cartier": 168,
+      "non_cartier": 153,
+      "removed": 15
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 1,
+      "q": 6,
+      "cartier": 56,
+      "non_cartier": 50,
+      "removed": 6
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 2,
+      "q": 1,
+      "cartier": 196,
+      "non_cartier": 189,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 2,
+      "q": 2,
+      "cartier": 588,
+      "non_cartier": 546,
+      "removed": 42
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 2,
+      "q": 3,
+      "cartier": 980,
+      "non_cartier": 875,
+      "removed": 105
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 2,
+      "q": 4,
+      "cartier": 980,
+      "non_cartier": 840,
+      "removed": 140
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 2,
+      "q": 5,
+      "cartier": 588,
+      "non_cartier": 483,
+      "removed": 105
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 2,
+      "q": 6,
+      "cartier": 196,
+      "non_cartier": 154,
+      "removed": 42
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 3,
+      "q": 1,
+      "cartier": 392,
+      "non_cartier": 371,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 3,
+      "q": 2,
+      "cartier": 1176,
+      "non_cartier": 1050,
+      "removed": 126
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 3,
+      "q": 3,
+      "cartier": 1960,
+      "non_cartier": 1645,
+      "removed": 315
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 3,
+      "q": 4,
+      "cartier": 1960,
+      "non_cartier": 1540,
+      "removed": 420
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 3,
+      "q": 5,
+      "cartier": 1176,
+      "non_cartier": 861,
+      "removed": 315
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 3,
+      "q": 6,
+      "cartier": 392,
+      "non_cartier": 266,
+      "removed": 126
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 4,
+      "q": 1,
+      "cartier": 490,
+      "non_cartier": 455,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 4,
+      "q": 2,
+      "cartier": 1470,
+      "non_cartier": 1260,
+      "removed": 210
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 4,
+      "q": 3,
+      "cartier": 2450,
+      "non_cartier": 1925,
+      "removed": 525
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 4,
+      "q": 4,
+      "cartier": 2450,
+      "non_cartier": 1750,
+      "removed": 700
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 4,
+      "q": 5,
+      "cartier": 1470,
+      "non_cartier": 945,
+      "removed": 525
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 4,
+      "q": 6,
+      "cartier": 490,
+      "non_cartier": 280,
+      "removed": 210
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 5,
+      "q": 1,
+      "cartier": 392,
+      "non_cartier": 357,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 5,
+      "q": 2,
+      "cartier": 1176,
+      "non_cartier": 966,
+      "removed": 210
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 5,
+      "q": 3,
+      "cartier": 1960,
+      "non_cartier": 1435,
+      "removed": 525
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 5,
+      "q": 4,
+      "cartier": 1960,
+      "non_cartier": 1260,
+      "removed": 700
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 5,
+      "q": 5,
+      "cartier": 1176,
+      "non_cartier": 651,
+      "removed": 525
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 5,
+      "q": 6,
+      "cartier": 392,
+      "non_cartier": 182,
+      "removed": 210
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 6,
+      "q": 1,
+      "cartier": 196,
+      "non_cartier": 175,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 6,
+      "q": 2,
+      "cartier": 588,
+      "non_cartier": 462,
+      "removed": 126
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 6,
+      "q": 3,
+      "cartier": 980,
+      "non_cartier": 665,
+      "removed": 315
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 6,
+      "q": 4,
+      "cartier": 980,
+      "non_cartier": 560,
+      "removed": 420
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 6,
+      "q": 5,
+      "cartier": 588,
+      "non_cartier": 273,
+      "removed": 315
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 6,
+      "q": 6,
+      "cartier": 196,
+      "non_cartier": 70,
+      "removed": 126
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 7,
+      "q": 1,
+      "cartier": 56,
+      "non_cartier": 49,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 7,
+      "q": 2,
+      "cartier": 168,
+      "non_cartier": 126,
+      "removed": 42
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 7,
+      "q": 3,
+      "cartier": 280,
+      "non_cartier": 175,
+      "removed": 105
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 7,
+      "q": 4,
+      "cartier": 280,
+      "non_cartier": 140,
+      "removed": 140
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 7,
+      "q": 5,
+      "cartier": 168,
+      "non_cartier": 63,
+      "removed": 105
+    },
+    {
+      "c": 8,
+      "r": 7,
+      "p": 7,
+      "q": 6,
+      "cartier": 56,
+      "non_cartier": 14,
+      "removed": 42
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 1,
+      "q": 1,
+      "cartier": 64,
+      "non_cartier": 63,
+      "removed": 1
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 1,
+      "q": 2,
+      "cartier": 224,
+      "non_cartier": 217,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 1,
+      "q": 3,
+      "cartier": 448,
+      "non_cartier": 427,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 1,
+      "q": 4,
+      "cartier": 560,
+      "non_cartier": 525,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 1,
+      "q": 5,
+      "cartier": 448,
+      "non_cartier": 413,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 1,
+      "q": 6,
+      "cartier": 224,
+      "non_cartier": 203,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 1,
+      "q": 7,
+      "cartier": 64,
+      "non_cartier": 57,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 2,
+      "q": 1,
+      "cartier": 224,
+      "non_cartier": 217,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 2,
+      "q": 2,
+      "cartier": 784,
+      "non_cartier": 735,
+      "removed": 49
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 2,
+      "q": 3,
+      "cartier": 1568,
+      "non_cartier": 1421,
+      "removed": 147
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 2,
+      "q": 4,
+      "cartier": 1960,
+      "non_cartier": 1715,
+      "removed": 245
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 2,
+      "q": 5,
+      "cartier": 1568,
+      "non_cartier": 1323,
+      "removed": 245
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 2,
+      "q": 6,
+      "cartier": 784,
+      "non_cartier": 637,
+      "removed": 147
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 2,
+      "q": 7,
+      "cartier": 224,
+      "non_cartier": 175,
+      "removed": 49
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 3,
+      "q": 1,
+      "cartier": 448,
+      "non_cartier": 427,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 3,
+      "q": 2,
+      "cartier": 1568,
+      "non_cartier": 1421,
+      "removed": 147
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 3,
+      "q": 3,
+      "cartier": 3136,
+      "non_cartier": 2695,
+      "removed": 441
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 3,
+      "q": 4,
+      "cartier": 3920,
+      "non_cartier": 3185,
+      "removed": 735
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 3,
+      "q": 5,
+      "cartier": 3136,
+      "non_cartier": 2401,
+      "removed": 735
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 3,
+      "q": 6,
+      "cartier": 1568,
+      "non_cartier": 1127,
+      "removed": 441
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 3,
+      "q": 7,
+      "cartier": 448,
+      "non_cartier": 301,
+      "removed": 147
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 4,
+      "q": 1,
+      "cartier": 560,
+      "non_cartier": 525,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 4,
+      "q": 2,
+      "cartier": 1960,
+      "non_cartier": 1715,
+      "removed": 245
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 4,
+      "q": 3,
+      "cartier": 3920,
+      "non_cartier": 3185,
+      "removed": 735
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 4,
+      "q": 4,
+      "cartier": 4900,
+      "non_cartier": 3675,
+      "removed": 1225
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 4,
+      "q": 5,
+      "cartier": 3920,
+      "non_cartier": 2695,
+      "removed": 1225
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 4,
+      "q": 6,
+      "cartier": 1960,
+      "non_cartier": 1225,
+      "removed": 735
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 4,
+      "q": 7,
+      "cartier": 560,
+      "non_cartier": 315,
+      "removed": 245
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 5,
+      "q": 1,
+      "cartier": 448,
+      "non_cartier": 413,
+      "removed": 35
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 5,
+      "q": 2,
+      "cartier": 1568,
+      "non_cartier": 1323,
+      "removed": 245
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 5,
+      "q": 3,
+      "cartier": 3136,
+      "non_cartier": 2401,
+      "removed": 735
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 5,
+      "q": 4,
+      "cartier": 3920,
+      "non_cartier": 2695,
+      "removed": 1225
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 5,
+      "q": 5,
+      "cartier": 3136,
+      "non_cartier": 1911,
+      "removed": 1225
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 5,
+      "q": 6,
+      "cartier": 1568,
+      "non_cartier": 833,
+      "removed": 735
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 5,
+      "q": 7,
+      "cartier": 448,
+      "non_cartier": 203,
+      "removed": 245
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 6,
+      "q": 1,
+      "cartier": 224,
+      "non_cartier": 203,
+      "removed": 21
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 6,
+      "q": 2,
+      "cartier": 784,
+      "non_cartier": 637,
+      "removed": 147
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 6,
+      "q": 3,
+      "cartier": 1568,
+      "non_cartier": 1127,
+      "removed": 441
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 6,
+      "q": 4,
+      "cartier": 1960,
+      "non_cartier": 1225,
+      "removed": 735
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 6,
+      "q": 5,
+      "cartier": 1568,
+      "non_cartier": 833,
+      "removed": 735
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 6,
+      "q": 6,
+      "cartier": 784,
+      "non_cartier": 343,
+      "removed": 441
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 6,
+      "q": 7,
+      "cartier": 224,
+      "non_cartier": 77,
+      "removed": 147
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 7,
+      "q": 1,
+      "cartier": 64,
+      "non_cartier": 57,
+      "removed": 7
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 7,
+      "q": 2,
+      "cartier": 224,
+      "non_cartier": 175,
+      "removed": 49
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 7,
+      "q": 3,
+      "cartier": 448,
+      "non_cartier": 301,
+      "removed": 147
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 7,
+      "q": 4,
+      "cartier": 560,
+      "non_cartier": 315,
+      "removed": 245
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 7,
+      "q": 5,
+      "cartier": 448,
+      "non_cartier": 203,
+      "removed": 245
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 7,
+      "q": 6,
+      "cartier": 224,
+      "non_cartier": 77,
+      "removed": 147
+    },
+    {
+      "c": 8,
+      "r": 8,
+      "p": 7,
+      "q": 7,
+      "cartier": 64,
+      "non_cartier": 15,
+      "removed": 49
+    }
+  ],
+  "example": [
+    {
+      "left": [],
+      "right": [],
+      "deleted": false,
+      "degree": 0
+    },
+    {
+      "left": [],
+      "right": [
+        1
+      ],
+      "deleted": false,
+      "degree": 1
+    },
+    {
+      "left": [],
+      "right": [
+        1,
+        1
+      ],
+      "deleted": false,
+      "degree": 2
+    },
+    {
+      "left": [],
+      "right": [
+        2
+      ],
+      "deleted": false,
+      "degree": 2
+    },
+    {
+      "left": [],
+      "right": [
+        2,
+        1
+      ],
+      "deleted": false,
+      "degree": 3
+    },
+    {
+      "left": [],
+      "right": [
+        2,
+        2
+      ],
+      "deleted": false,
+      "degree": 4
+    },
+    {
+      "left": [
+        1
+      ],
+      "right": [],
+      "deleted": false,
+      "degree": 1
+    },
+    {
+      "left": [
+        1
+      ],
+      "right": [
+        1
+      ],
+      "deleted": false,
+      "degree": 2
+    },
+    {
+      "left": [
+        1
+      ],
+      "right": [
+        1,
+        1
+      ],
+      "deleted": false,
+      "degree": 3
+    },
+    {
+      "left": [
+        1
+      ],
+      "right": [
+        2
+      ],
+      "deleted": false,
+      "degree": 3
+    },
+    {
+      "left": [
+        1
+      ],
+      "right": [
+        2,
+        1
+      ],
+      "deleted": false,
+      "degree": 4
+    },
+    {
+      "left": [
+        1
+      ],
+      "right": [
+        2,
+        2
+      ],
+      "deleted": false,
+      "degree": 5
+    },
+    {
+      "left": [
+        1,
+        1
+      ],
+      "right": [],
+      "deleted": false,
+      "degree": 2
+    },
+    {
+      "left": [
+        1,
+        1
+      ],
+      "right": [
+        1
+      ],
+      "deleted": false,
+      "degree": 3
+    },
+    {
+      "left": [
+        1,
+        1
+      ],
+      "right": [
+        1,
+        1
+      ],
+      "deleted": false,
+      "degree": 4
+    },
+    {
+      "left": [
+        1,
+        1
+      ],
+      "right": [
+        2
+      ],
+      "deleted": false,
+      "degree": 4
+    },
+    {
+      "left": [
+        1,
+        1
+      ],
+      "right": [
+        2,
+        1
+      ],
+      "deleted": false,
+      "degree": 5
+    },
+    {
+      "left": [
+        1,
+        1
+      ],
+      "right": [
+        2,
+        2
+      ],
+      "deleted": false,
+      "degree": 6
+    },
+    {
+      "left": [
+        2
+      ],
+      "right": [],
+      "deleted": false,
+      "degree": 2
+    },
+    {
+      "left": [
+        2
+      ],
+      "right": [
+        1
+      ],
+      "deleted": false,
+      "degree": 3
+    },
+    {
+      "left": [
+        2
+      ],
+      "right": [
+        1,
+        1
+      ],
+      "deleted": false,
+      "degree": 4
+    },
+    {
+      "left": [
+        2
+      ],
+      "right": [
+        2
+      ],
+      "deleted": true,
+      "degree": 4
+    },
+    {
+      "left": [
+        2
+      ],
+      "right": [
+        2,
+        1
+      ],
+      "deleted": true,
+      "degree": 5
+    },
+    {
+      "left": [
+        2
+      ],
+      "right": [
+        2,
+        2
+      ],
+      "deleted": true,
+      "degree": 6
+    },
+    {
+      "left": [
+        2,
+        1
+      ],
+      "right": [],
+      "deleted": false,
+      "degree": 3
+    },
+    {
+      "left": [
+        2,
+        1
+      ],
+      "right": [
+        1
+      ],
+      "deleted": false,
+      "degree": 4
+    },
+    {
+      "left": [
+        2,
+        1
+      ],
+      "right": [
+        1,
+        1
+      ],
+      "deleted": false,
+      "degree": 5
+    },
+    {
+      "left": [
+        2,
+        1
+      ],
+      "right": [
+        2
+      ],
+      "deleted": true,
+      "degree": 5
+    },
+    {
+      "left": [
+        2,
+        1
+      ],
+      "right": [
+        2,
+        1
+      ],
+      "deleted": true,
+      "degree": 6
+    },
+    {
+      "left": [
+        2,
+        1
+      ],
+      "right": [
+        2,
+        2
+      ],
+      "deleted": true,
+      "degree": 7
+    },
+    {
+      "left": [
+        2,
+        2
+      ],
+      "right": [],
+      "deleted": false,
+      "degree": 4
+    },
+    {
+      "left": [
+        2,
+        2
+      ],
+      "right": [
+        1
+      ],
+      "deleted": false,
+      "degree": 5
+    },
+    {
+      "left": [
+        2,
+        2
+      ],
+      "right": [
+        1,
+        1
+      ],
+      "deleted": false,
+      "degree": 6
+    },
+    {
+      "left": [
+        2,
+        2
+      ],
+      "right": [
+        2
+      ],
+      "deleted": true,
+      "degree": 6
+    },
+    {
+      "left": [
+        2,
+        2
+      ],
+      "right": [
+        2,
+        1
+      ],
+      "deleted": true,
+      "degree": 7
+    },
+    {
+      "left": [
+        2,
+        2
+      ],
+      "right": [
+        2,
+        2
+      ],
+      "deleted": true,
+      "degree": 8
+    }
+  ],
+  "fitting_powers": {
+    "28": 9,
+    "29": 8,
+    "30": 7,
+    "31": 6,
+    "32": 5,
+    "33": 4,
+    "34": 3,
+    "35": 2,
+    "36": 1
+  }
+}

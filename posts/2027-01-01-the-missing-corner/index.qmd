@@ -207,19 +207,20 @@ The paper hasn't been peer reviewed. I haven't found the result in the literatur
 ## Files {#files}
 
 - [Paper (PDF)](mckay_moduli_v7.pdf) and its [LaTeX source](mckay_moduli_v7.tex)
-- [Lean project (zip)](mckay-lean-v7.zip), for Lean 4.37.0 and mathlib v4.37.0
-- [Macaulay2 and Python checks (zip)](mckay-macaulay2-v7.zip), with saved logs
+- [Everything in one zip](mckay-moduli.zip): the paper, the Lean project, the Macaulay2 and Python checks, the figures and a README
+- The same files on GitHub: [README](https://github.com/ehsanmok/blog/tree/main/code/mckay-moduli#readme), [Lean proofs](https://github.com/ehsanmok/blog/tree/main/code/mckay-moduli/lean), [Macaulay2 and Python checks](https://github.com/ehsanmok/blog/tree/main/code/mckay-moduli/checks)
 - [My 2013 thesis](https://open.library.ubc.ca/soa/cIRcle/collections/ubctheses/24/items/1.0074268) at the UBC Library
 
-To check the Lean proofs, unzip the project and run these in its folder:
+To reproduce everything, install [pixi](https://pixi.sh), unzip the package and run these in its folder:
 
 ```bash
-lake exe cache get         # download compiled mathlib
-lake build                 # check every proof
-lake env lean Audit.lean   # list the axioms each theorem uses
+pixi run checks    # 16 Macaulay2 and Python checks
+pixi run lean      # build the Lean proofs and audit their axioms
+pixi run paper     # compile the PDF
+pixi run figures   # export the figures
 ```
 
-For the computer algebra checks, install Macaulay2 1.22 and Python 3, then run `python3 run_all.py`. It takes about half a minute.
+The checks take about half a minute. The Lean build downloads several GB the first time, and everything together needs about 13 GB of disk space. It has only been tested on Linux x86-64. On Windows, the Macaulay2 checks need WSL.
 
 ## The paper
 

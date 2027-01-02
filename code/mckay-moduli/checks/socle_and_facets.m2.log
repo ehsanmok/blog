@@ -1,0 +1,19 @@
+({{1, 1}},{4, 4},{2, 2}) socle 1 = blocks OK
+({{1, 0}, {0, 1}},{4, 4},{2, 2}) socle 2 = blocks OK
+({{1, 0}, {0, 1}},{5, 3},{3, 1}) socle 2 = blocks OK
+({{1, 1, 1}, {0, 0, 0}},{3, 3, 2},{2, 1, 1}) socle 1 = blocks OK
+({{1, 1, 1}, {0, 0, 1}},{3, 3, 2},{2, 1, 1}) socle 2 = blocks OK
+({{1, 1, 0}, {0, 1, 1}},{3, 3, 3},{2, 1, 2}) socle 3 = blocks OK
+({{1, 1, 0, 0}, {0, 0, 1, 1}},{2, 3, 2, 2},{1, 2, 1, 1}) socle 2 = blocks OK
+({{1, 1, 1, 1}, {0, 0, 1, 2}},{2, 2, 2, 2},{1, 1, 1, 1}) socle 3 = blocks OK
+d=2 n=2 facets 5 OK
+d=3 n=2 facets 6 OK
+d=4 n=2 facets 7 OK
+d=3 n=3 facets 10 OK
+d=4 n=3 facets 11 OK
+d=4 n=4 facets 19 OK
+d=5 n=4 facets 20 OK
+(5,2) betti {4, 9, 5} OK
+(5,3) betti {4, 8, 4} OK
+(4,2) betti {5, 10, 5} OK
+(6,3) betti {5, 11, 6} OK

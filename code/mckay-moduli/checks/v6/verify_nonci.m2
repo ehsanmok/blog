@@ -1,0 +1,27 @@
+R=QQ[b,c,e,f,h,i,x,y];
+a=e*c+f^2-b*f-c*i;
+d=c*h-e*f;
+g=e^2+f*h-b*h-e*i;
+U=matrix{{0,a,d},{1,b,e},{0,c,f}};
+V=matrix{{0,d,g},{0,e,h},{1,f,i}};
+assert(U*V==V*U);
+inc=ideal(x^2-a-b*x,a+c*y,d+e*x,d+f*y,g+h*x,y^2-g-i*y);
+L=saturate(inc,ideal(x*y));
+print("marked mixed incidence at m^2");print trim L;
+print(dim(R/L),betti res(coker gens L));
+singular=radical(L+minors(4,jacobian gens L));
+assert(singular==ideal(b,c,e,f,h,i,x,y));
+print("singular radical");print trim singular;
+fiber=L+ideal(b,c,e,f,h,i);
+assert(fiber==ideal(b,c,e,f,h,i,x^2,x*y,y^2));
+print("fiber");print trim fiber;print degree(R/fiber);
+print("image"); print eliminate({x,y},L);
+-- Three flattenings of a 2 x 2 x 2 tensor in independent linear coordinates.
+T1=matrix{{b-x,e,c,f},{e-y,h,f-x,i-y}};
+T2=matrix{{b-x,e-y,c,f-x},{e,h,f,i-y}};
+T3=matrix{{b-x,e,e-y,h},{c,f,f-x,i-y}};
+tensorIdeal=minors(2,T1)+minors(2,T2)+minors(2,T3);
+assert(L==tensorIdeal);
+assert(degree(R/L)==6);
+print("EXACT IDENTIFICATION: cone over P1 x P1 x P1");
+print("ALL NON-COMPLETE-INTERSECTION CHECKS PASSED");

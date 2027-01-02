@@ -1,0 +1,35 @@
+S=QQ[A,B,C,E,F,G];
+J=E^2+B*E*F-A*F^2;
+K=C^2*E-A^2-A*C*G;
+Z=C^2*F^2-(E+B*F)*(A+C*G);
+M=ideal(J,K,Z);
+T=QQ[b,c,f,g,y,x];
+W=matrix{{b,c},{f,g},{y,x}};
+IT=minors(2,W);
+TT=T/IT;
+phi=map(TT,S,{-c*y,b+x,c,-f*x,f,g+y});
+assert(ker phi==M);
+use T;
+assert(dim TT==4);
+assert(dim(T/(IT+minors(2,jacobian gens IT)))==0);
+print("normalization kernel and isolated singularity verified");
+print betti res(coker gens IT);
+fiber=IT+ideal(x+b,g+y,c,f,c*y,f*x);
+assert(degree(T/fiber)==3);
+assert(fiber==ideal(c,f,b+x,g+y,x^2,x*y,y^2));
+print("origin fiber length");print degree(T/fiber);
+-- Generic B3 point on C=0 component: A=C=0, B=F=G=1, E=-1.
+fiberB3=IT+ideal(-c*y,b+x-1,c,-f*x+1,f-1,g+y-1);
+assert(degree(T/fiberB3)==2);
+assert(fiberB3==radical fiberB3);
+print("generic deepest-stratum fiber: two reduced points");
+-- Ordinary mixed point with C,F nonzero has a unique lift.
+fiberMixed=IT+ideal(-c*y-1,b+x,c+1,-f*x-1,f+1,g+y);
+assert(degree(T/fiberMixed)==1);
+print("generic mixed fiber length one verified");
+R=QQ[x,y,B,C,F,G];
+inc=ideal(x*(x-B)+C*y,F*x+y*(y-G));
+residual=ideal(x*(x-B)+C*y,F*x+y*(y-G),(x-B)*(y-G)-C*F);
+assert(saturate(inc,ideal(x,y))==residual);
+print("residual incidence equals determinantal normalization");
+print("ALL NORMALIZATION CHECKS PASSED");
